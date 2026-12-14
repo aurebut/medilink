@@ -32,8 +32,7 @@ for (const path of publicPages) {
   assert.match(html, /property="og:image"/, `${path}: social image`);
   assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/, `${path}: indexable`);
   assert.doesNotMatch(html, /landing(?:-medecin|-etablissement)?\.html/, `${path}: no legacy links`);
-  // The home page intentionally preserves the user's original contributor placeholders.
-  if (path !== '/') assert.doesNotMatch(html, /\[Prénom Nom\]|Dr \[/, `${path}: no editorial placeholders`);
+  assert.doesNotMatch(html, /\[Prénom Nom\]|Dr \[/, `${path}: no editorial placeholders`);
   assert.match(html, /<main id="main-content"/, `${path}: server-rendered main`);
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
   for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(match[1]), `${path}: missing anchor #${match[1]}`);
@@ -70,7 +69,7 @@ for (const path of publicPages) {
   }
   console.log(`PASS ${path}`);
 }
-for (const [source, destination] of [['/landing.html', '/'], ['/landing-medecin.html', '/remplacement-medical'], ['/landing-etablissement.html', '/trouver-medecin-remplacant']]) {
+for (const [source, destination] of [['/signature', '/'], ['/landing.html', '/'], ['/landing-medecin.html', '/remplacement-medical'], ['/landing-etablissement.html', '/trouver-medecin-remplacant']]) {
   const { response } = await read(source, { redirect: 'manual' });
   assert.ok([301, 308].includes(response.status), `${source}: permanent redirect`);
   assert.equal(new URL(response.headers.get('location'), base).pathname, destination);

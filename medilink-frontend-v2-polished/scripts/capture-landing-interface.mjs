@@ -31,7 +31,7 @@ const mobileContentHeightRatio = 19.5 / 9 - .15 - .075;
 const forbiddenRequests = [];
 assert.ok(!(process.env.CAPTURE_ONLY || process.env.CAPTURE_DEVICE) || process.env.CAPTURE_OUTPUT_DIR,
   'Partial review runs require CAPTURE_OUTPUT_DIR so the complete public manifest cannot be replaced.');
-// Native mobile views for /signature and /variante.
+// Native mobile views for the homepage and /variante.
 // CAPTURE_OUTPUT_DIR=public/landing-assets/walkthrough CAPTURE_WALKTHROUGH=1 CAPTURE_DEVICE=mobile node scripts/capture-landing-interface.mjs
 const walkthrough = process.env.CAPTURE_WALKTHROUGH === '1';
 if (walkthrough) {

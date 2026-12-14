@@ -36,6 +36,7 @@ const nextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
+      { source: '/signature', destination: '/', permanent: true },
       { source: '/landing.html', destination: '/', permanent: true },
       { source: '/landing-medecin.html', destination: '/remplacement-medical', permanent: true },
       { source: '/landing-etablissement.html', destination: '/trouver-medecin-remplacant', permanent: true },
