@@ -1,0 +1,187 @@
+/* Each illustration scales with its column, independently of the page typography. */
+.scene {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 26px;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 86% 96%, #cde2ff, transparent 64%),
+              radial-gradient(ellipse at 10% 12%, #d7edff, transparent 60%), #eef6ff;
+}
+.scene::before, .scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.scene::before {
+  background: radial-gradient(circle, #407fd038 .9px, transparent 1.1px) 0 0/17px 17px;
+  mask-image: linear-gradient(120deg, #0009, transparent 44%, #0009);
+}
+.scene::after { border: 1px solid #154a8e0d; border-radius: inherit; }
+.film { font-size: 3.33333cqw; line-height: 1.35; letter-spacing: -.02em; }
+.film [data-frame] { position: absolute; inset: 0; display: grid; place-items: center; }
+.scene:not([data-ready]) [data-frame]:not(:first-child) { visibility: hidden; }
+.film svg { width: 1.23em; height: 1.23em; stroke-width: 1.8; flex: none; }
+.scene figcaption, .ml-sequence-control {
+  position: absolute;
+  bottom: 3.6%;
+  background: #ffffffda;
+  box-shadow: 0 2px 6px #143d800e;
+  border-radius: 50px;
+}
+.scene figcaption { left: 3.6%; padding: 5px 11px; color: #485e7b; font-size: 12px; }
+.ml-sequence-control { right: 3.6%; width: 40px; height: 40px; }
+.ml-sequence-control:hover { background: white; }
+.ml-sequence-control svg { display: none; width: 17px; margin: auto; }
+.ml-sequence-control[data-mode=playing] svg:first-child,
+.ml-sequence-control[data-mode=paused] svg:nth-child(2),
+.ml-sequence-control[data-mode=static] svg:last-child { display: block; }
+.ml-sequence-control:not([data-mode=static]) svg { fill: currentColor; }
+.film .portrait { object-fit: cover; border: .17em solid white; border-radius: 50%; width: 3em; height: 3em; box-shadow: 0 .25em .6em #183e6e1f; }
+
+/* Two locations, joined by the line traced over the neighbourhood. */
+.area-map > svg { position: absolute; width: 100%; height: 100%; stroke-width: 1; }
+.area-map::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 62%, #dbeaff 100%);
+}
+.pin { position: absolute; display: grid; justify-items: center; translate: -50% -100%; z-index: 1; }
+.doctor-pin { left: 21.67%; top: 54.2%; }
+.office-pin { left: 76.33%; top: 27.4%; }
+.pin .portrait { width: 4.1em; height: 4.1em; box-shadow: 0 .12em .65em #15418b33, 0 0 0 .5em #2174e018; }
+.pin::after {
+  content: '';
+  margin-top: .24em;
+  width: .56em;
+  height: .56em;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 .15em white, 0 0 0 .42em #1762c629;
+  translate: 0 50%;
+}
+.pin b, .map-date, .bubble > div, .resolution, .sheet {
+  background: white;
+  box-shadow: 0 .8em 2em -.7em #13468b2e, 0 .16em .4em #1b457810;
+}
+.pin b { position: absolute; top: calc(100% + 1.4em); padding: .48em .82em; border-radius: .75em; white-space: nowrap; font-size: .99em; font-weight: 600; }
+.map-date, .resolution, .paid {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  border-radius: 2em;
+  padding: .72em 1.2em;
+  font-weight: 600;
+}
+.map-date { position: absolute; z-index: 1; top: 74%; }
+.map-date svg, .fact > svg, .paper > svg { color: var(--blue); }
+.map-date span { color: #7194c2; }
+
+/* Shared paper, list and conversation treatments. */
+.sheet { width: 79%; padding: 1.35em 1.55em .65em; border-radius: 1.24em; margin-bottom: 1em; }
+.sheet-heading, .fact, .receipt > div, .total, .paper, .cover { display: flex; align-items: center; gap: .68em; }
+.sheet-heading { font-size: 1.24em; font-weight: 650; letter-spacing: -.035em; padding-bottom: .95em; }
+.sheet-heading img { object-fit: cover; border-radius: .65em; width: 2.65em; height: 2.65em; }
+.sheet-heading small { display: block; font-size: .76em; font-weight: 400; color: var(--muted); letter-spacing: -.01em; margin-top: .12em; }
+.fact { padding: .98em 0; border-top: 1px solid #e3ebf5; color: var(--muted); }
+.film strong { margin-left: auto; color: var(--ink); font-weight: 600; }
+.tick, .paid, .resolution { background: #e1f6ef; color: #08775e; }
+.tick { display: grid; place-items: center; width: 1.36em; height: 1.36em; border-radius: 50%; margin-left: .1em; }
+.tick svg { width: .9em; stroke-width: 3; }
+.exchange { position: relative; width: 84%; display: grid; gap: 1.25em; margin-bottom: 1em; }
+.typing {
+  position: absolute;
+  right: 3.8em;
+  top: 50%;
+  display: flex;
+  gap: .28em;
+  padding: .8em 1em;
+  background: white;
+  border-radius: 2em;
+  opacity: 0;
+}
+.typing i { width: .44em; height: .44em; border-radius: 50%; background: #6592d2; }
+.bubble { display: flex; align-items: end; gap: .62em; font-size: 1.08em; }
+.bubble > div { max-width: 75%; border-radius: 1.05em 1.05em 1.05em .2em; padding: .85em 1em; }
+.bubble b { display: block; color: var(--blue); font-size: .87em; font-weight: 600; margin-bottom: .22em; }
+.bubble.reply { flex-direction: row-reverse; }
+.reply > div { background: var(--blue); color: white; border-radius: 1.05em 1.05em .2em 1.05em; }
+.reply b { color: #d7e9ff; }
+.resolution { justify-self: center; background: white; margin-top: .32em; }
+
+/* Staggered documents slide into the open folder. */
+.folder {
+  position: relative;
+  width: 72%;
+  height: 52%;
+  margin-top: 3.7em;
+  background: linear-gradient(125deg,#0f448f,#568fed);
+  border-radius: 1.2em;
+  box-shadow: 0 1.25em 2.1em -.75em #1755ae40;
+}
+.folder::before { content: ''; position: absolute; bottom: 91%; width: 43%; left: 0; height: 2.4em; border-radius: 1.2em 1.2em 0 0; background: #144b9c; }
+.paper {
+  position: absolute;
+  width: 94%;
+  height: 7em;
+  left: 3%;
+  top: -5.3em;
+  align-items: flex-start;
+  padding: .87em 1em;
+  font-weight: 600;
+  background: linear-gradient(white 35%,#e0ebfa);
+  box-shadow: 0 -.16em .5em #193f7621, inset 0 0 0 1px #dce8f8;
+  border-radius: .95em;
+}
+.paper .tick { margin-left: auto; }
+.paper[data-file="1"] { margin-top: 3.2em; }
+.paper[data-file="2"] { margin-top: 6.4em; }
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: 3.3em 1.2em .5em;
+  background: repeating-linear-gradient(#d5e0ee 0 .11em, transparent .11em .85em);
+}
+.cover {
+  position: absolute;
+  inset: auto -.32em 0;
+  padding: 0 1.35em;
+  height: 5.25em;
+  border-radius: .85em .85em 1.2em 1.2em;
+  background: linear-gradient(155deg,#4087ec,#1856bc 85%);
+  box-shadow: inset 0 .08em .06em #ffffff69, 0 -.4em .9em #1958b922;
+  font-weight: 600;
+  color: white;
+}
+.cover div { margin-left: auto; display: flex; }
+.cover .portrait { width: 2.34em; height: 2.34em; margin-left: -.55em; border-width: .12em; }
+
+/* Example calculation and final statement. */
+.receipt { width: 73%; padding: 1.85em; color: var(--muted); }
+.receipt > div + div { margin-top: 1.15em; }
+.receipt .gauge { height: .42em; border-radius: 1em; background: #e8f0fb; }
+.gauge span { width: 70%; height: 100%; background: #2764c4; border-radius: inherit; transform-origin: left; }
+.receipt .amount { margin-top: .9em; }
+.amount strong { font-size: 1.95em; letter-spacing: -.05em; color: var(--blue); }
+.paid { justify-content: center; }
+.summary { padding: 1.5em; }
+.week { display: flex; gap: .45em; }
+.week > div { flex: 1; display: grid; justify-items: center; gap: .42em; padding: .6em 0; background: #eff5ff; border-radius: .65em; font-weight: 600; }
+.week svg { width: 1em; color: #09785b; stroke-width: 2.6; }
+.total { border-top: 1px solid var(--line); margin-top: 1.25em; padding-top: 1.05em; color: var(--muted); }
+.total strong { color: var(--blue); font-size: 1.45em; }
+@container (max-width: 420px) {
+  .scene figcaption { font-size: 10px; padding: 3px 8px; }
+  .ml-sequence-control { bottom: 2%; right: 2%; width: 34px; height: 34px; }
+  .ml-sequence-control::before { content: ''; position: absolute; inset: -5px; }
+  .sheet { width: 86%; }
+  .sheet-heading { padding-bottom: .75em; }
+  .fact { padding-block: .89em; }
+  .receipt { width: 80%; padding: 1.5em; }
+  .pin b, .fact, .paper, .resolution, .map-date { font-size: 1.07em; }
+  .paper { padding-inline: .75em; }
+}

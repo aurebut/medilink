@@ -1,6 +1,6 @@
-import { LandingProcess } from '@/components/marketing/LandingProcess';
-import { processIllustrations } from '@/content/landing-process-art';
-import '../(public-home)/process-art.css';
+import { Scenes } from './Scenes';
+import { ScenePlayer } from './ScenePlayer';
+import './scenes.css';
 import './process.css';
 
 const stages = [
@@ -50,11 +50,10 @@ export default function Process() {
             <p>{text}</p>
             <p>{detail}</p>
           </div>
-          {/* Static SVG scenes authored in the repository and driven by LandingProcess. */}
-          <div className="scene" dangerouslySetInnerHTML={{ __html: processIllustrations[key] }} />
+          <Scenes stage={key} />
         </div>
       ))}
-      <LandingProcess />
+      <ScenePlayer />
     </section>
   );
 }
