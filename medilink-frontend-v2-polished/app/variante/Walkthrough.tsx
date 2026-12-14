@@ -24,10 +24,10 @@ const steps = [
   },
 ];
 
-export default function Walkthrough({ initialPreview = 'messages' }: { initialPreview?: 'messages' | 'mission' }) {
+export default function Walkthrough({ id = 'plateforme', initialPreview = 'messages' }: { id?: string; initialPreview?: 'messages' | 'mission' }) {
   const [active, setActive] = useState(() => steps.findIndex(step => step.image === initialPreview));
   return (
-    <section className="wrap flow" id="plateforme" aria-labelledby="platform-title">
+    <section className="wrap flow" id={id} aria-labelledby="platform-title">
       <p className="label">La plateforme</p>
       <h2 id="platform-title">Mely <em>en pratique.</em></h2>
       <div className="phone-switch" role="group" aria-label="Écrans de la plateforme">

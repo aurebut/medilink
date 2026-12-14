@@ -88,7 +88,7 @@ function assertHomepage(html) {
   assert.doesNotMatch(html, /(?:href|src)="\/(?:signature|landing-process\.js|landing-special\.js)"/);
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
   assert.equal(visibleText(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] || ''), 'Le remplacement médical, simplifié.');
-  assert.match(html, /<img\b[^>]*class="consultation"[^>]*src="[^"]*cabinet\.[^"]+\.webp"/);
+  assert.match(html, /<img\b[^>]*class="consultation"[^>]*src="[^"]*hero-medecin\.[^"]+\.png[^"]*"/);
   const links = [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(match => match[1]);
   for (const href of ['/', '/demo', '/guides', '/tarifs', '/login', '/remplacement-medical', '/trouver-medecin-remplacant', '#fonctionnement', '#plateforme']) {
     assert.ok(links.includes(href), `homepage link to ${href}`);
@@ -98,9 +98,17 @@ function assertHomepage(html) {
   assert.equal([...process.matchAll(/role="tab"/g)].length, 3);
   assert.equal([...process.matchAll(/role="tabpanel"/g)].length, 3);
   const walkthrough = sectionMarkup(html, 'plateforme', '/');
-  for (const view of ['messages', 'documents', 'mission']) {
-    assert.ok(walkthrough.includes(`/landing-assets/walkthrough/${view}-mobile@2x.webp`));
-    assert.ok(walkthrough.includes(`/landing-assets/interface/${view}-desktop@2x.webp`));
+  const mobile = sectionMarkup(walkthrough, 'mobile-tour', '/');
+  const sections = { continuite: 'mission', communication: 'messages', dossier: 'documents' };
+  const ids = [...walkthrough.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(ids, ['plateforme', ...Object.keys(sections), 'mobile-tour']);
+  for (const [id, view] of Object.entries(sections)) {
+    const desktop = sectionMarkup(walkthrough, id, '/');
+    assert.match(desktop, /<h2\b/);
+    assert.equal([...desktop.matchAll(/<li>/g)].length, 3);
+    assert.ok(desktop.includes(`/landing-assets/interface/${view}-desktop@2x.webp`));
+    assert.ok(mobile.includes(`/landing-assets/walkthrough/${view}-mobile@2x.webp`));
+    assert.ok(mobile.includes(`/landing-assets/interface/${view}-desktop@2x.webp`));
   }
   assert.ok([...sectionMarkup(html, 'faq', '/').matchAll(/<details\b/g)].length >= 3);
   assert.match(html, /© 2026 Mely/);

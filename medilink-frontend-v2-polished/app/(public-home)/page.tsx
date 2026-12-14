@@ -6,7 +6,8 @@ import Navigation, { Logo, Profiles } from '../variante/Navigation';
 import Process from '../variante/Process';
 import Walkthrough from '../variante/Walkthrough';
 import Questions from '../variante/Questions';
-import photo from './cabinet.webp';
+import PlatformSections from './PlatformSections';
+import photo from '@/public/landing-assets/hero-medecin.png';
 import sarah from '@/public/landing-assets/temoignage-sarah-bernard.png';
 import claire from '@/public/landing-assets/temoignage-claire-martin.png';
 import juliette from '@/public/landing-assets/temoignage-juliette-moreau.png';
@@ -36,7 +37,7 @@ export default function Page() {
       <Navigation home="/" />
       <main id="main-content">
         <section className="cover-story" aria-labelledby="headline">
-          <Image className="consultation" src={photo} alt="Une médecin généraliste échange avec son confrère au cabinet" unoptimized priority />
+          <Image className="consultation" src={photo} alt="Une médecin généraliste échange avec une patiente dans son cabinet" sizes="(max-width: 600px) 200vw, 1217px" priority />
           <div className="wrap cover-content">
             <div className="headline">
               <p className="label">Médecine générale</p>
@@ -55,7 +56,10 @@ export default function Page() {
           </div>
         </section>
         <div id="matching"><Process /></div>
-        <div className="tour"><Walkthrough initialPreview="mission" /></div>
+        <section className="tour" id="plateforme" aria-label="Mely en pratique">
+          <PlatformSections />
+          <Walkthrough id="mobile-tour" initialPreview="mission" />
+        </section>
         <Questions />
         <section className="invitation">
           <svg viewBox="0 0 1200 480" fill="none" aria-hidden="true">

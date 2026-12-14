@@ -25,18 +25,16 @@
   overflow: hidden;
   background: var(--mist);
 }
-.consultation, .cover-story::before {
+.consultation {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -2;
-}
-.consultation { object-fit: cover; object-position: 61% 16%; }
-.cover-story::before {
-  content: '';
   z-index: -1;
-  background: linear-gradient(90deg, #f8fcfffa, #f4faffec 26%, #eaf5ffb8 42%, transparent 65%);
+  top: calc(var(--bar-height) - 3px);
+  right: -4px;
+  width: 61%;
+  height: calc(100% - var(--bar-height) + 7px);
+  object-fit: cover;
+  object-position: center 12%;
+  mask-image: linear-gradient(90deg, transparent, #0001 11%, #0009 28%, black 47%);
 }
 .cover-content {
   display: flex;
@@ -164,12 +162,74 @@
 .tour .step button > svg:first-child { width: 40px; height: 40px; padding: 9px; background: white; border-radius: 12px; }
 .tour .step button[aria-expanded=true] > svg:first-child { background: var(--ink); color: var(--sky); }
 .tour .step p { padding-left: 56px; }
-.signature #plateforme { position: relative; }
-.signature #plateforme h2 { margin-bottom: 32px; }
-.signature .steps { min-height: min(39vw + 32px, 585px); }
+.signature #mobile-tour h2 { margin-bottom: 32px; }
+@media (width > 850px) {
+  #mobile-tour { display: none; }
+}
 .signature .step { border-color: #ccd9e6; }
 .signature .step button[aria-expanded=true] { color: var(--ink); }
 .signature .step button { font-weight: 550; }
+.platform-sections section {
+  padding-block: clamp(64px, 6vw, 94px);
+  color: var(--muted);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.platform-sections h2 {
+  font-size: clamp(32px, 2.85vw, 44px);
+  margin: 16px 0 20px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.platform-sections h2 + p { font-size: clamp(16px, 1.16vw, 18px); }
+.platform-sections figcaption { margin-top: 12px; font-size: 13px; text-align: center; }
+.platform-sections ol {
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 22px;
+}
+.platform-sections li { display: flex; gap: 16px; font-size: 15px; }
+.platform-sections li > span {
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 13px;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.platform-sections h3 { font-size: 17px; font-weight: 600; margin-bottom: 3px; color: var(--ink); }
+.platform-overview { text-align: center; }
+.platform-overview .label { justify-content: center; }
+.platform-overview h2 {
+  font-size: clamp(40px, 3.45vw, 52px);
+  max-width: 17em;
+  margin-inline: auto;
+}
+.platform-overview h2 + p { max-width: 43em; margin-inline: auto; }
+.platform-overview figure { width: min(90%, 950px); margin: 42px auto 0; }
+.platform-overview ol { grid-template-columns: repeat(3, 1fr); gap: 5%; text-align: left; }
+.platform-split {
+  border-top: 1px solid #ceddeb;
+  display: grid;
+  gap: 5%;
+  grid-template-columns: 39% 56%;
+  align-items: center;
+}
+.platform-dossier { grid-template-columns: 56% 39%; }
+.platform-dossier figure { order: -1; }
+
+@media (max-width: 1120px) {
+  .platform-split { grid-template-columns: 58% 38%; gap: 24px 4%; }
+  .platform-split > div { display: contents; }
+  .platform-split :is(.label, h2, h2 + p) { grid-column: 1 / -1; justify-content: center; text-align: center; }
+  .platform-split h2 { max-width: 22em; margin: -8px auto; font-size: 38px; }
+  .platform-split h2 + p { max-width: 42em; margin: 0 auto 12px; }
+  .platform-split figure { grid-area: 4 / 1; order: initial; }
+  .platform-split ol { grid-area: 4 / 2; margin: 0; gap: 18px; }
+  .platform-split li { gap: 10px; font-size: 14px; }
+  .platform-split h3 { font-size: 16px; }
+}
 .signature .faq h2 { font-weight: 500; }
 .signature summary { font-weight: 550; }
 .invitation {
@@ -204,12 +264,12 @@
   }
   .headline { width: 100%; }
   .consultation {
-    top: var(--bar-height);
+    width: calc(100% + 8px);
     height: min(92vw, 540px);
-    object-position: 85% center;
+    object-position: 58% center;
     mask-image: linear-gradient(black 65%, transparent 99%);
   }
-  .cover-story::before { background: linear-gradient(transparent 62%, #fff); }
+  .cover-story { background: linear-gradient(var(--mist) 62%, #fff); }
   .headline .label { display: none; }
   .signature .booking { grid-row: 1; justify-self: end; margin: 0; }
   .signature h1 { font-size: min(10.3vw, 68px); margin-block: 0 21px; }
@@ -223,6 +283,7 @@
   .signature .ml-process-panel:not([hidden]) { margin-top: 24px; grid-template-columns: 100%; }
   .signature .story p { max-width: none; font-size: 16px; }
   .signature .steps { min-height: 0; }
+  .platform-sections { display: none; }
   .tour .step p { padding-left: 0; }
   .tour picture { border-width: 1px; }
   .invitation .wrap { padding-block: 64px; }
