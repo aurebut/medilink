@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, CalendarCheck2, Plus } from 'lucide-react';
 import Navigation, { Logo, Profiles } from './Navigation';
+import Process from './Process';
 import Walkthrough from './Walkthrough';
 import photo from './passation.webp';
 import sarah from '@/public/landing-assets/temoignage-sarah-bernard.png';
@@ -46,6 +47,7 @@ export default function Page() {
             </div>
           </div>
         </section>
+        <Process />
         <Walkthrough />
         <section className="demo">
           <div className="wrap">

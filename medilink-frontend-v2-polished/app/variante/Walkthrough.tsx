@@ -25,9 +25,9 @@ const steps = [
 export default function Walkthrough() {
   const [active, setActive] = useState(0);
   return (
-    <section className="wrap flow" id="fonctionnement" aria-labelledby="process">
-      <p className="label">Comment ça marche</p>
-      <h2 id="process">Un seul espace, <em>à chaque étape.</em></h2>
+    <section className="wrap flow" id="plateforme" aria-labelledby="platform-title">
+      <p className="label">La plateforme</p>
+      <h2 id="platform-title">MédiLink <em>en pratique.</em></h2>
       <div className="steps">
         {steps.map(({ icon: Icon, image, title, text, alt }, index) => {
           const selected = index === active;

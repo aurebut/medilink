@@ -15,7 +15,7 @@ a:hover, button:hover, summary:hover { color: var(--blue); }
 h1, h2, h3, figure, p { margin: 0; }
 h1, h2 { font: 400 clamp(44px, 4.3vw, 64px)/1.07 var(--brand-serif); letter-spacing: -.025em; }
 em { color: var(--blue); }
-svg { flex-shrink: 0; stroke-width: 1.8; }
+svg:where(:not(.scene *)) { flex-shrink: 0; stroke-width: 1.8; }
 .wrap { width: min(87%, 1240px); margin-inline: auto; }
 .button {
   display: inline-flex;
@@ -139,10 +139,10 @@ h1 { margin: 23px 0; font-size: min(6.6vw, 96px); line-height: .99; letter-spaci
 .step button[aria-expanded=true] { color: var(--blue); cursor: default; }
 .step button[aria-expanded=true] svg:last-child { transform: rotate(180deg); }
 .step p, details p { padding: 0 0 26px; color: var(--muted); line-height: 1.7; }
-figure { position: absolute; width: 57%; top: 50%; right: 0; transform: translateY(-50%); }
+.steps figure { position: absolute; width: 57%; top: 50%; right: 0; transform: translateY(-50%); }
 picture { display: block; border-radius: 18px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 10px 40px #12427e0e; }
 picture img { display: block; width: 100%; height: auto; }
-figcaption { margin-top: 12px; text-align: center; font-size: 13px; color: var(--muted); }
+.steps figcaption { margin-top: 12px; text-align: center; font-size: 13px; color: var(--muted); }
 .demo { background: #edf5ff; padding: 60px 0; }
 .demo .wrap, footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 26px; flex-wrap: wrap; }
 .demo h2, .faq h2 { font-size: clamp(40px, 3.8vw, 56px); }
@@ -202,7 +202,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px
   .waves { width: 180%; }
   .flow h2 { margin-bottom: 30px; }
   .step { width: 100%; }
-  figure { position: static; transform: none; width: 100%; margin-bottom: 24px; }
+  .steps figure { position: static; transform: none; width: 100%; margin-bottom: 24px; }
   picture { max-width: 100%; margin: auto; }
   footer .wrap { flex-direction: column; align-items: flex-start; gap: 17px; }
 }
