@@ -98,17 +98,17 @@ function assertHomepage(html) {
   assert.equal([...process.matchAll(/role="tab"/g)].length, 3);
   assert.equal([...process.matchAll(/role="tabpanel"/g)].length, 3);
   const walkthrough = sectionMarkup(html, 'plateforme', '/');
-  const mobile = sectionMarkup(walkthrough, 'mobile-tour', '/');
+  assert.doesNotMatch(walkthrough, /mobile-tour|phone-switch|<button\b/);
   const sections = { continuite: 'mission', communication: 'messages', dossier: 'documents' };
   const ids = [...walkthrough.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(ids, ['plateforme', ...Object.keys(sections), 'mobile-tour']);
+  assert.deepEqual(ids, ['plateforme', ...Object.keys(sections)]);
   for (const [id, view] of Object.entries(sections)) {
-    const desktop = sectionMarkup(walkthrough, id, '/');
-    assert.match(desktop, /<h2\b/);
-    assert.equal([...desktop.matchAll(/<li>/g)].length, 3);
-    assert.ok(desktop.includes(`/landing-assets/interface/${view}-desktop@2x.webp`));
-    assert.ok(mobile.includes(`/landing-assets/walkthrough/${view}-mobile@2x.webp`));
-    assert.ok(mobile.includes(`/landing-assets/interface/${view}-desktop@2x.webp`));
+    const section = sectionMarkup(walkthrough, id, '/');
+    assert.match(section, /<h2\b[^>]*>.+?<\/h2><p>.+?<\/p>/);
+    assert.equal([...section.matchAll(/<li>/g)].length, 3);
+    assert.match(section, /<source media="\(max-width: 600px\)"/);
+    assert.ok(section.includes(`/landing-assets/interface/${view}-desktop@2x.webp`));
+    assert.ok(section.includes(`/landing-assets/walkthrough/${view}-mobile@2x.webp`));
   }
   assert.ok([...sectionMarkup(html, 'faq', '/').matchAll(/<details\b/g)].length >= 3);
   assert.match(html, /© 2026 Mely/);

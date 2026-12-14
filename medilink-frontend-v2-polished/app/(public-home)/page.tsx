@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, MapPin } from 'lucide-react';
 import Navigation, { Logo, Profiles } from '../variante/Navigation';
 import Process from '../variante/Process';
-import Walkthrough from '../variante/Walkthrough';
 import Questions from '../variante/Questions';
 import PlatformSections from './PlatformSections';
 import photo from '@/public/landing-assets/hero-medecin.png';
@@ -58,7 +57,6 @@ export default function Page() {
         <div id="matching"><Process /></div>
         <section className="tour" id="plateforme" aria-label="Mely en pratique">
           <PlatformSections />
-          <Walkthrough id="mobile-tour" initialPreview="mission" />
         </section>
         <Questions />
         <section className="invitation">

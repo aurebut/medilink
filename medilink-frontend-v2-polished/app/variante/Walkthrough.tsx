@@ -1,10 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { BatteryFull, ChevronDown, FileText, MessagesSquare, Route, Signal, Wifi } from 'lucide-react';
-import './phone.css';
-import mobileCaptures from '@/public/landing-assets/walkthrough/manifest.json';
-import captures from '@/public/landing-assets/interface/manifest.json';
+import { ChevronDown, FileText, MessagesSquare, Route } from 'lucide-react';
+import PlatformPreview from './PlatformPreview';
 
 const steps = [
   {
@@ -22,12 +20,12 @@ const steps = [
     text: 'Retrouvez les consignes du cabinet et les coordonnées utiles. À la fin de la mission, validez ensemble les dates réalisées et suivez le règlement de la rétrocession.',
     alt: 'Étapes de la mission, de la confirmation au règlement',
   },
-];
+] as const;
 
-export default function Walkthrough({ id = 'plateforme', initialPreview = 'messages' }: { id?: string; initialPreview?: 'messages' | 'mission' }) {
-  const [active, setActive] = useState(() => steps.findIndex(step => step.image === initialPreview));
+export default function Walkthrough() {
+  const [active, setActive] = useState(0);
   return (
-    <section className="wrap flow" id={id} aria-labelledby="platform-title">
+    <section className="wrap flow" id="plateforme" aria-labelledby="platform-title">
       <p className="label">La plateforme</p>
       <h2 id="platform-title">Mely <em>en pratique.</em></h2>
       <div className="phone-switch" role="group" aria-label="Écrans de la plateforme">
@@ -40,10 +38,6 @@ export default function Walkthrough({ id = 'plateforme', initialPreview = 'messa
       <div className="steps">
         {steps.map(({ icon: Icon, image, title, text, alt }, index) => {
           const selected = index === active;
-          const desktop = captures.assets.find(asset => asset.name === image && asset.device === 'desktop')!;
-          const mobile = mobileCaptures.assets.find(asset => asset.name === image && asset.device === 'mobile')!;
-          const path = '/landing-assets/interface/' + image;
-          const mobilePath = '/landing-assets/walkthrough/' + image;
           return (
             <div className="step" key={image}>
               <h3>
@@ -60,26 +54,7 @@ export default function Walkthrough({ id = 'plateforme', initialPreview = 'messa
               </h3>
               <div id={image} hidden={!selected}>
                 <p>{text}</p>
-                <figure>
-                  <div className="handset">
-                    <div className="phone-screen">
-                      <div className="phone-status" aria-hidden="true">
-                        9:41
-                        <span><Signal /><Wifi /><BatteryFull /></span>
-                      </div>
-                      <div className="phone-content" {...(image === 'documents' && {
-                        tabIndex: 0, role: 'region', 'aria-label': 'Aperçu des documents du remplacement',
-                      })}>
-                        <picture>
-                          <source media="(max-width: 600px)" srcSet={mobilePath + '-mobile.webp 1x, ' + mobilePath + '-mobile@2x.webp 2x'} width={mobile.width} height={mobile.height} />
-                          <img width={desktop.width} height={desktop.height} src={path + '-desktop.webp'} srcSet={path + '-desktop.webp 1x, ' + path + '-desktop@2x.webp 2x'} alt={alt} loading="lazy" />
-                        </picture>
-                      </div>
-                    </div>
-                  </div>
-                  {image === 'documents' && <span className="phone-hint">Faites défiler le dossier dans l’écran.</span>}
-                  <figcaption>Aperçu de Mely · Données fictives</figcaption>
-                </figure>
+                <PlatformPreview name={image} alt={alt} />
               </div>
             </div>
           );

@@ -61,8 +61,8 @@
     background: #10151c;
   }
   .phone-status span { display: flex; align-items: center; gap: .9cqw; }
-  .steps .phone-status svg { width: 4.5cqw; height: auto; stroke-width: 2.5; color: inherit; }
-  .steps .phone-status svg:last-child { width: 6cqw; }
+  .handset .phone-status svg { width: 4.5cqw; height: auto; stroke-width: 2.5; color: inherit; }
+  .handset .phone-status svg:last-child { width: 6cqw; }
   .phone-screen::after {
     content: '';
     background: #121b26;
@@ -90,10 +90,10 @@
     border-radius: 0;
     box-shadow: none;
   }
-  #documents .phone-content {
+  .phone-content[role="region"] {
     mask-image: linear-gradient(black calc(100% - 18px), transparent);
   }
-  #documents picture { padding-bottom: 18px; }
+  .phone-content[role="region"] picture { padding-bottom: 18px; }
   .phone-hint { display: block; margin-top: 16px; text-align: center; font-size: 14px; }
-  .steps .phone-hint + figcaption { margin-top: 4px; }
+  figure .phone-hint + figcaption { margin-top: 4px; }
 }

@@ -158,17 +158,9 @@
 .signature .scene { border-radius: 24px; }
 
 .tour { background: radial-gradient(ellipse at 10% 85%, #dfedfb 0, transparent 55%), #f4f8fc; }
-.tour picture { border: 5px solid white; box-shadow: 0 22px 48px -20px #0f416a3b, 0 2px 6px #1833560b; }
-.tour .step button > svg:first-child { width: 40px; height: 40px; padding: 9px; background: white; border-radius: 12px; }
-.tour .step button[aria-expanded=true] > svg:first-child { background: var(--ink); color: var(--sky); }
-.tour .step p { padding-left: 56px; }
-.signature #mobile-tour h2 { margin-bottom: 32px; }
-@media (width > 850px) {
-  #mobile-tour { display: none; }
+@media (width > 600px) {
+  .tour picture { border: 5px solid white; box-shadow: 0 22px 48px -20px #0f416a3b, 0 2px 6px #1833560b; }
 }
-.signature .step { border-color: #ccd9e6; }
-.signature .step button[aria-expanded=true] { color: var(--ink); }
-.signature .step button { font-weight: 550; }
 .platform-sections section {
   padding-block: clamp(64px, 6vw, 94px);
   color: var(--muted);
@@ -219,7 +211,7 @@
 .platform-dossier { grid-template-columns: 56% 39%; }
 .platform-dossier figure { order: -1; }
 
-@media (max-width: 1120px) {
+@media (850px < width <= 1120px) {
   .platform-split { grid-template-columns: 58% 38%; gap: 24px 4%; }
   .platform-split > div { display: contents; }
   .platform-split :is(.label, h2, h2 + p) { grid-column: 1 / -1; justify-content: center; text-align: center; }
@@ -282,10 +274,26 @@
   .signature .ml-process-tabs { margin: 30px auto 0; max-width: 420px; }
   .signature .ml-process-panel:not([hidden]) { margin-top: 24px; grid-template-columns: 100%; }
   .signature .story p { max-width: none; font-size: 16px; }
-  .signature .steps { min-height: 0; }
-  .platform-sections { display: none; }
-  .tour .step p { padding-left: 0; }
-  .tour picture { border-width: 1px; }
+  .platform-sections section {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding-block: 48px;
+  }
+  .platform-split > div { display: contents; }
+  .platform-sections .label { justify-content: center; letter-spacing: .12em; }
+  .platform-sections h2 { font-size: clamp(29px, 8.3vw, 38px); margin: 14px auto 16px; }
+  .platform-sections figure { width: 100%; margin: 28px auto 0; order: initial; }
+  .platform-sections ol {
+    order: 1;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: left;
+    width: min(100%, 440px);
+    margin: 28px auto 0;
+  }
+  .platform-sections li { gap: 12px; }
+  .platform-sections h3 { line-height: 1.35; }
   .invitation .wrap { padding-block: 64px; }
   .invitation .button { margin-top: 28px; }
   .invitation > svg { width: 175%; bottom: -12%; }
