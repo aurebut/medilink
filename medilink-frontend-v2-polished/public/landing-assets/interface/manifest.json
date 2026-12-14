@@ -47,7 +47,8 @@
         "messages-desktop@2x.webp"
       ],
       "sourceScale": 2,
-      "sha256": "7a25df82b39056ae323a50440723d1f4d55412d5fd558006e42684d5ff5c3c35"
+      "sha256": "075a19e3cf5410d8e4f4065f2a1aa850a648782822f9b1751ce86f5192be2b11",
+      "browser": "156.0.8078.79"
     },
     {
       "name": "messages",
@@ -87,22 +88,23 @@
       },
       "crop": {
         "x": 349,
-        "y": 352,
+        "y": 459,
         "width": 1146,
-        "height": 670,
-        "scrollY": 134,
+        "height": 557,
+        "scrollY": 27,
         "selector": ".candidate-current-route",
         "clippedBottom": false
       },
       "width": 1146,
-      "height": 670,
-      "previewHeight": 670,
+      "height": 557,
+      "previewHeight": 557,
       "files": [
         "mission-desktop.webp",
         "mission-desktop@2x.webp"
       ],
       "sourceScale": 2,
-      "sha256": "9a1dc33f06cc32259b3d096d6c171478bd9434a2fd8795857a80ed82603e8723"
+      "sha256": "d7195b58cda1bc6dd4bcd85ea0063a9d0e535ee0aef79363657498c249e73b02",
+      "browser": "156.0.8078.79"
     },
     {
       "name": "mission",
@@ -141,22 +143,23 @@
       },
       "crop": {
         "x": 369,
-        "y": 118,
+        "y": 153,
         "width": 1106,
-        "height": 825,
-        "scrollY": 166,
+        "height": 790,
+        "scrollY": 131,
         "selector": ".replacement-dossier",
         "clippedBottom": false
       },
       "width": 1106,
-      "height": 825,
-      "previewHeight": 825,
+      "height": 790,
+      "previewHeight": 790,
       "files": [
         "documents-desktop.webp",
         "documents-desktop@2x.webp"
       ],
       "sourceScale": 2,
-      "sha256": "5c12582c5ddfa0913b848819a5f1ba7311fe857df3547ea1e395ad97267f45d0"
+      "sha256": "06aa12b3d60b603ab1c65b2fb50c31582d9daf8399f6081d483682942bcdd8db",
+      "browser": "156.0.8078.79"
     },
     {
       "name": "documents",

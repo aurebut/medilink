@@ -24,7 +24,7 @@ const origin = new URL(base).origin;
 const channel = process.env.CAPTURE_BROWSER_CHANNEL || (process.platform === 'win32' ? 'msedge' : undefined);
 const apiPaths = new Set();
 const assets = [];
-// Same 16:10 screen and width/25 macOS toolbar as interface-previews.css.
+// Keep the conversation viewport wide enough to show the full exchange.
 const desktopContentHeightRatio = 10 / 16 - 1 / 25;
 // Shared 9:19.5 phone screen minus its 15% status and 7.5% home areas.
 const mobileContentHeightRatio = 19.5 / 9 - .15 - .075;
@@ -55,7 +55,7 @@ async function capture(name, device) {
     const url = new URL(route.request().url());
     if (url.pathname.startsWith('/api/') || url.port === '4000') {
       const endpoint = url.pathname.replace(/^\/api/, '');
-      const result = fixtureResponse(endpoint, route.request().method(), mobile && name === 'messages' ? 'walkthrough' : name);
+      const result = fixtureResponse(endpoint, route.request().method(), name === 'messages' ? 'walkthrough' : name);
       apiPaths.add(endpoint);
       if (!result) {
         forbiddenRequests.push(`${route.request().method()} ${endpoint}`);
@@ -111,7 +111,7 @@ async function capture(name, device) {
       await page.waitForTimeout(120);
     }
     if (!mobile) {
-      // Fill the shared laptop content area by resizing the actual app viewport.
+      // Fit the conversation and composer by adjusting the browser, never the bitmap.
       const box = await subject.boundingBox();
       const captureWidth = Math.ceil(box.x + box.width) - Math.floor(box.x);
       const captureHeight = Math.ceil(box.y + box.height) - Math.floor(box.y);
@@ -183,16 +183,16 @@ async function capture(name, device) {
     if (!mobile && name === 'mission') {
       const columns = await subject.evaluate(element => getComputedStyle(element).gridTemplateColumns.split(' ').length);
       assert.equal(columns, 2, 'mission/desktop: the native timeline keeps its two-column layout');
+      assert.equal(await subject.locator('[data-mission-step]:visible').count(), 5);
+      await subject.locator('.mission-folio-progress svg').waitFor();
     }
     // Scroll the actual component into view, leaving real fixed navigation outside the crop.
     await subject.evaluate(element => window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY - 90, behavior: 'instant' }));
     const box = await subject.boundingBox();
     const padding = name === 'mission' ? 20 : 0;
     const width = Math.ceil(box.width) + padding * 2;
-    const height = name === 'mission' ? Math.round(width * desktopContentHeightRatio) : Math.ceil(box.height);
-    assert.ok(height >= Math.ceil(box.height), `${name}/${device}: the full native component fits the capture`);
-    // The route's outer section divider is not part of the mission interface.
-    // Start below it so it cannot double the laptop toolbar's own separator.
+    const height = Math.ceil(box.height);
+    // Omit the route divider and keep the natural height of the timeline.
     const topBorder = name === 'mission'
       ? await subject.evaluate(element => parseFloat(getComputedStyle(element).borderTopWidth) || 0)
       : 0;

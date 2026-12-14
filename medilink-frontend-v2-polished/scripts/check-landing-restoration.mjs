@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 
 // The approved Signature homepage replaces the old home. The persona pages and shared public assets still use the original styling.
 const reference = '60c8e06';
@@ -111,6 +113,8 @@ function assertHomepage(html) {
   }
   const walkthrough = sectionMarkup(html, 'plateforme', '/');
   assert.doesNotMatch(walkthrough, /mobile-tour|phone-switch|<button\b/);
+  const directory = new URL('../public/landing-assets/interface/', import.meta.url);
+  const { assets } = JSON.parse(readFileSync(new URL('manifest.json', directory), 'utf8'));
   const sections = { continuite: 'mission', communication: 'messages', dossier: 'documents' };
   const ids = [...walkthrough.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]);
   assert.deepEqual(ids, ['plateforme', ...Object.keys(sections)]);
@@ -119,7 +123,12 @@ function assertHomepage(html) {
     assert.match(section, /<h2\b[^>]*>.+?<\/h2><p>.+?<\/p>/);
     assert.equal([...section.matchAll(/<li>/g)].length, 3);
     assert.match(section, /<source media="\(max-width: 600px\)"/);
-    assert.ok(section.includes(`/landing-assets/interface/${view}-desktop@2x.webp`));
+    const desktop = assets.find(asset => asset.name === view && asset.device === 'desktop');
+    assert.equal(desktop.sourceScale, 2);
+    assert.equal(desktop.crop.clippedBottom, false);
+    const digest = createHash('sha256').update(readFileSync(new URL(desktop.files[1], directory))).digest('hex');
+    assert.equal(digest, desktop.sha256);
+    for (const file of desktop.files) assert.ok(section.includes(`/landing-assets/interface/${file}?v=${digest.slice(0, 12)}`));
     assert.ok(section.includes(`/landing-assets/walkthrough/${view}-mobile@2x.webp`));
   }
   assert.ok([...sectionMarkup(html, 'faq', '/').matchAll(/<details\b/g)].length >= 3);

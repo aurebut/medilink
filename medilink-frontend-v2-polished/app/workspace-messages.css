@@ -117,7 +117,7 @@
   font-weight: 500;
   box-shadow: none;
 }
-.workspace-design .message-layout--editorial .conversation-action-toggle > span { padding-left: 7px; }
+.workspace-design .message-layout--editorial .conversation-action-toggle { gap: 7px; }
 .workspace-design .conversation-context {
   display: flex;
   align-items: center;
@@ -193,7 +193,7 @@
 .workspace-design .message-layout--editorial .workflow-card { padding: 22px; border-radius: 12px; box-shadow: none; }
 
 @media (min-width: 981px) {
-  .workspace-design .message-layout.message-layout--editorial { grid-template-columns: 265px minmax(0, 1fr); }
+  .workspace-design .message-layout.message-layout--editorial { grid-template-columns: clamp(250px, 22vw, 325px) minmax(0, 1fr); }
 }
 @media (min-width: 621px) {
   .workspace-design .message-layout.message-layout--editorial {
@@ -201,20 +201,35 @@
     min-height: min(360px, var(--message-layout-height, 360px));
   }
   .workspace-design .message-layout--editorial .card.conversation-list {
-    background: var(--brand-primary);
-    border-right: 0;
-    color: var(--brand-paper);
+    background: #f4f8fe;
+    border-right: 1px solid var(--rule);
+    color: var(--ink);
   }
-  .workspace-design .message-layout--editorial .conversation-list :is(h2, .conversation-mobile-head strong) { color: var(--brand-paper); }
-  .workspace-design .message-layout--editorial .conversation-list :is(.conversation-list-eyebrow, .toolbar .small, .conversation-mobile-head > span, .conversation-mobile-mission, .conversation-mobile-preview, .conversation-mobile-empty) { color: #dbe7fa; }
-  .workspace-design .message-layout--editorial .conversation-list .conversation-mobile-search { border-bottom-color: #ffffff40; }
-  .workspace-design .message-layout--editorial .conversation-list .conversation-mobile-search :is(svg, input) { color: var(--brand-paper); }
-  .workspace-design .message-layout--editorial .conversation-list input::placeholder { color: #dbe7fa; opacity: 1; }
-  .workspace-design .message-layout--editorial .conversation-list .conversation-mobile-avatar { color: var(--brand-paper); }
-  .workspace-design .message-layout--editorial .conversation-list .conversation-button.active { background: #ffffff12; border-color: #ffffff36; }
-  .workspace-design .message-layout--editorial .conversation-list .conversation-button:hover { background: #ffffff1c; }
-  .workspace-design .message-layout--editorial .conversation-list :is(input, button):focus-visible { outline-color: var(--brand-paper) !important; }
-  .workspace-design .message-layout--editorial .conversation-list .conversation-mobile-search:focus-within { outline-color: var(--brand-paper); }
+  .workspace-design .message-layout--editorial .conversation-list h2 {
+    color: var(--ink);
+    font: 550 clamp(25px, 2.2vw, 32px)/1.14 var(--brand-sans);
+    letter-spacing: -.04em;
+  }
+  .workspace-design .message-layout--editorial .conversation-list h2 em {
+    font: italic 400 1.18em/.95 var(--brand-serif);
+    color: var(--accent);
+  }
+  .workspace-design .conversation-list-eyebrow { color: var(--accent); font-size: 10px; font-weight: 650; }
+  .workspace-design .message-layout--editorial .conversation-list .conversation-mobile-search {
+    border: 1px solid var(--rule);
+    border-radius: 24px;
+    background: white;
+  }
+  .workspace-design .message-layout--editorial .conversation-list .conversation-button.active {
+    border-color: #bed5fa;
+    background: white;
+    box-shadow: 0 5px 16px #274f890b;
+  }
+  .workspace-design .message-layout--editorial .conversation-list .conversation-button:hover { background: #e8f1ff; }
+  .workspace-design .message-layout--editorial .conversation-mobile-head strong { color: var(--ink); }
+  .workspace-design .message-layout--editorial .conversation-mobile-preview { color: var(--slate); }
+  .workspace-design .message-layout--editorial .conversation-list .conversation-button { grid-template-columns: 44px minmax(0, 1fr); }
+  .workspace-design .message-layout--editorial .conversation-list .conversation-mobile-avatar { width: 44px; height: 44px; }
 }
 @media (min-width: 621px) and (max-width: 980px) {
   .workspace-design .message-layout.message-layout--editorial { grid-template-columns: 215px minmax(0, 1fr); }

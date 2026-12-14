@@ -142,14 +142,16 @@ export function fixtureResponse(path, method = 'GET', scenario) {
   if (path === '/conversations/events') return { eventStream: true };
   if (method === 'POST' && path === '/conversations/c1/read') return { data: {} };
   if (method !== 'GET') return null;
-  // A standalone conversation keeps the phone preview free of partial system events.
-  if (scenario === 'walkthrough' && path === '/conversations/c1/messages') {
+  // Both previews show the same thread, including the last message in the desktop list.
+  if (scenario === 'walkthrough' && (path === '/conversations/c1/messages' || path === '/conversations')) {
     const day = '2026-09-10';
-    return { data: [
+    const thread = [
       textMessage('question', 'preview-recruiter', 'Bonjour Sarah, seriez-vous disponible du 14 au 18 septembre pour le remplacement ?', '12:05', day),
       textMessage('answer', profile.userId, 'Bonjour Thomas, oui ! À quelle heure commencent les consultations ?', '12:15', day),
       textMessage('schedule', 'preview-recruiter', 'À 8 h 30. Le secrétariat sera là dès 8 h pour vous accueillir.', '12:20', day),
-    ] };
+    ];
+    const last = thread.at(-1);
+    return { data: path === '/conversations' ? [{ ...conversation, lastMessageAt: last.createdAt, messages: [last] }] : thread };
   }
   const data = {
     '/auth/me': { id: profile.userId, email: 'sarah.bernard@example.test', role: 'CANDIDATE', status: 'ACTIVE', emailVerified: true },

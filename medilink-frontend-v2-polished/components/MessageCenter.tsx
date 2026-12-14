@@ -822,7 +822,7 @@ export function MessageCenter({ establishmentId }: { establishmentId?: string })
         <div className="toolbar">
           <div>
             <span className="conversation-list-eyebrow">Votre messagerie</span>
-            <h2>Les échanges.</h2>
+            <h2>Les <em>échanges.</em></h2>
             <div className="small">
               {conversations.length} {conversations.length === 1 ? 'échange' : 'échanges'}
             </div>
@@ -900,8 +900,8 @@ export function MessageCenter({ establishmentId }: { establishmentId?: string })
               ) : null}
               {active ? <ProfileAvatar src={activeConversationPhoto} name={activeConversationName} className={`conversation-photo conversation-header-photo${recruiter ? '' : ' conversation-photo--establishment'}`} decorative /> : null}
               <div className="conversation-title-meta">
-                <h2 id={conversationTitleId}>{isMobile && active ? activeConversationName : active?.mission?.title || 'Conversation'}</h2>
-                <div className="conversation-subtitle">{[isMobile ? active?.mission?.title : active?.establishment?.name, active?.mission?.city].filter(Boolean).join(' · ')}</div>
+                <h2 id={conversationTitleId}>{active ? activeConversationName : 'Conversation'}</h2>
+                <div className="conversation-subtitle">{[active?.mission?.title, active?.mission?.city].filter(Boolean).join(' · ')}</div>
               </div>
             </div>
             
@@ -920,7 +920,7 @@ export function MessageCenter({ establishmentId }: { establishmentId?: string })
                 aria-expanded={desktopTimelineOpen}
                 onClick={() => setDesktopTimelineOpen(true)}
               >
-                Voir le suivi <span aria-hidden="true">↗</span>
+                Voir le suivi <ChevronDown size={16} aria-hidden="true" />
               </Button>
             ) : null}
           </div>
@@ -1019,7 +1019,7 @@ export function MessageCenter({ establishmentId }: { establishmentId?: string })
                 || (m.senderUserId === active?.candidateUserId ? activeCandidateProfile : null)
                 || messages.find((message) => message.senderUserId === m.senderUserId && message.sender?.profile)?.sender?.profile;
               const senderName = profileName(senderProfile) || (mine ? 'Vous' : active?.establishment?.name || 'Interlocuteur');
-              const date = isMobile && !system ? new Date(m.createdAt) : null;
+              const date = !system ? new Date(m.createdAt) : null;
               const bubble = (
                 <div key={m.id} className={`message ${mine ? 'mine' : ''} ${system ? 'system' : ''} ${m.localStatus === 'pending' ? 'pending' : ''}`}>
                   <div>{m.body}</div>
@@ -1054,12 +1054,12 @@ export function MessageCenter({ establishmentId }: { establishmentId?: string })
             value={body}
             aria-describedby={composerHelpId}
             onChange={(e) => setBody(e.target.value)}
-            placeholder={isMobile ? 'Écrire un message…' : 'Écrire un message...'}
+            placeholder="Écrire un message…"
           />
           <span id={composerHelpId} className="sr-only">Saisissez votre message, puis activez Envoyer.</span>
           <Button disabled={!body.trim() || sendingMessage}>
-            {isMobile && <ArrowUp aria-hidden="true" size={21} />}
-            <span className={isMobile ? 'sr-only' : undefined}>{sendingMessage ? 'Envoi…' : 'Envoyer'}</span>
+            <ArrowUp aria-hidden="true" size={21} />
+            <span className="sr-only">{sendingMessage ? 'Envoi…' : 'Envoyer'}</span>
           </Button>
         </form>
       </Card> : null}

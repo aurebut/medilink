@@ -8,7 +8,7 @@ type PreviewProps = { name: 'mission' | 'messages' | 'documents'; alt: string };
 export default function PlatformPreview({ name, alt }: PreviewProps) {
   const desktop = captures.assets.find(asset => asset.name === name && asset.device === 'desktop')!;
   const mobile = mobileCaptures.assets.find(asset => asset.name === name && asset.device === 'mobile')!;
-  const [normal, retina] = desktop.files.map(file => '/landing-assets/interface/' + file);
+  const [normal, retina] = desktop.files.map(file => `/landing-assets/interface/${file}?v=${desktop.sha256.slice(0, 12)}`);
   const [phone, phoneRetina] = mobile.files.map(file => '/landing-assets/walkthrough/' + file);
   const dossier = name === 'documents';
 
