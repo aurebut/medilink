@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, CalendarCheck2, Plus } from 'lucide-react';
+import { Activity, ArrowRight, CalendarCheck2, Plus } from 'lucide-react';
 import Navigation, { Logo, Profiles } from './Navigation';
 import Process from './Process';
 import Walkthrough from './Walkthrough';
@@ -16,20 +16,26 @@ const questions = [
   ['Que reste-t-il dans le dossier après la mission ?', 'Vous retrouvez les conditions convenues, les échanges et les documents partagés. Vous pouvez aussi suivre la validation de la fin de mission et le règlement de la rétrocession.'],
 ];
 
+function Waves() {
+  return (
+    <svg className="waves" viewBox="0 0 1200 500" fill="none" aria-hidden="true">
+      {Array.from({ length: 24 }, (_, i) =>
+        <path key={i} d={`M-20 ${290 + i * 8} C365 ${480 - i * 12} 460 ${665 - i * 11} 760 ${248 + i * 6} S1140 ${100 + i * 7} 1250 ${104 + i * 9}`} />
+      )}
+    </svg>
+  );
+}
+
 export default function Page() {
   return (
     <>
       <Navigation />
       <main>
         <section className="hero">
-          <svg className="waves" viewBox="0 0 1100 460" fill="none" aria-hidden="true">
-            {Array.from({ length: 19 }, (_, i) =>
-              <path key={i} d={`M0 ${480+i*5} C320 ${525-i*13} 630 ${500+i*10} 1100 ${10+i*13}`} />
-            )}
-          </svg>
+          <Waves />
           <div className="wrap intro">
             <div>
-              <p className="label">Médecine générale</p>
+              <p className="label"><Activity aria-hidden="true" />Médecine générale</p>
               <h1>Le remplacement<br /> médical, <em>simplifié.</em></h1>
               <p className="lead">MédiLink réunit médecins remplaçants et cabinets pour trouver, organiser et suivre chaque remplacement au même endroit.</p>
               <div className="actions"><Profiles /></div>
@@ -50,8 +56,9 @@ export default function Page() {
         <Process />
         <Walkthrough />
         <section className="demo">
+          <Waves />
           <div className="wrap">
-            <h2>Découvrez MédiLink en pratique.</h2>
+            <h2>Préparons votre prochain remplacement.</h2>
             <a className="button primary" href="/demo">Demander une démo <ArrowRight /></a>
           </div>
         </section>

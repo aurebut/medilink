@@ -58,6 +58,9 @@ export default function Navigation() {
     }}>
       <div className="wrap bar">
         <Logo />
+        <a className="mobile-demo button primary" href="/demo" aria-label="Demander une démo">
+          <span>Demander une démo</span><span>Démo <ArrowUpRight /></span>
+        </a>
         <button className="toggle" ref={toggle} aria-controls="navigation" aria-expanded={open}
           aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
