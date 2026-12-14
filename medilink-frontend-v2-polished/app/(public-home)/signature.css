@@ -37,9 +37,6 @@
   mask-image: linear-gradient(90deg, transparent, #0001 11%, #0009 28%, black 47%);
 }
 .cover-content {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
   padding-top: calc(var(--bar-height) + clamp(72px, 7vw, 114px));
   padding-bottom: clamp(70px, 6.7vw, 108px);
 }
@@ -84,46 +81,6 @@
 }
 .explore svg { border: 1px solid #a9beda; border-radius: 50%; width: 32px; height: 32px; padding: 7px; }
 .explore a:hover { color: var(--blue); }
-
-/* Link from the fictional booking to the product walkthrough. */
-.booking {
-  display: block;
-  width: 330px;
-  padding: 20px 22px 15px;
-  border-radius: 22px;
-  background: linear-gradient(115deg,#fffffff5,#f5faffde);
-  border: 1px solid #ffffffbb;
-  box-shadow: 0 18px 56px #01101c2b, inset 0 1px #ffffff18;
-  backdrop-filter: blur(24px) saturate(130%);
-  margin: 0 2% -25px 0;
-}
-.booking:hover { color: var(--ink); border-color: white; }
-.booking:hover .booking-status svg:last-child { color: var(--blue); }
-.booking-info, .booking-status, .place { display: flex; align-items: center; }
-.booking-info { gap: 16px; }
-.booking-info strong { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
-.date {
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 57px;
-  padding: 5px 0 7px;
-  font-size: 11px;
-  line-height: 1;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  border-radius: 13px;
-  background: #e4efff;
-  border: 1px solid #cbdefb;
-  color: var(--blue);
-}
-.date strong { font-size: 24px; color: var(--blue); }
-.place { gap: 6px; margin-top: 3px; font-size: 14px; color: var(--muted); }
-.place svg { width: 15px; height: 15px; }
-.booking-status { border-top: 1px solid #132a4629; margin-top: 16px; padding-top: 12px; gap: 9px; font-size: 14px; font-weight: 500; }
-.booking-status svg:first-child { background: #108564; color: white; width: 18px; height: 18px; padding: 3px; stroke-width: 3; border-radius: 50%; }
-.booking-status svg:last-child { margin-left: auto; width: 18px; }
 
 /* The process title and controls share a single row on large screens. */
 .signature .ml-process {
@@ -242,28 +199,21 @@
 @media (max-width: 1060px) {
   .signature .actions .button { padding-inline: 13px; font-size: 14px; }
   .signature .actions { gap: 10px; }
-  .signature .booking { margin-right: 0; width: 300px; }
   .signature .ml-process-tabs button { font-size: 14px; padding: 12px 15px; }
 }
 @media (max-width: 850px) {
-  .signature { --bar-height: 72px; }
+  .signature { --bar-height: 72px; --photo-height: min(92vw, 540px); }
   .signature .wrap { width: min(89%, 620px); }
-  .cover-content {
-    display: grid;
-    grid-template-columns: 100%;
-    padding-block: calc(var(--bar-height) + min(60vw, 350px)) 40px;
-    gap: 30px;
-  }
+  .cover-content { padding-block: calc(var(--bar-height) + var(--photo-height)) 40px; }
   .headline { width: 100%; }
   .consultation {
     width: calc(100% + 8px);
-    height: min(92vw, 540px);
+    height: var(--photo-height);
     object-position: 58% center;
     mask-image: linear-gradient(black 65%, transparent 99%);
   }
   .cover-story { background: linear-gradient(var(--mist) 62%, #fff); }
   .headline .label { display: none; }
-  .signature .booking { grid-row: 1; justify-self: end; margin: 0; }
   .signature h1 { font-size: min(10.3vw, 68px); margin-block: 0 21px; }
   .signature .actions { margin-block: 24px; }
   .signature .actions .button { font-size: 15px; min-height: 50px; }
@@ -299,27 +249,8 @@
   .invitation > svg { width: 175%; bottom: -12%; }
 }
 @media (max-width: 600px) {
-  .signature .booking { width: auto; max-width: 89%; padding: 10px 15px; border-radius: 15px; }
-  .booking-info { gap: 10px; }
-  .booking-info strong { font-size: 15px; }
-  .booking .date { width: 42px; height: 44px; font-size: 9px; }
-  .date strong { font-size: 18px; }
-  .place { font-size: 12px; margin-top: 2px; }
-  .booking-status { font-size: 12px; margin-top: 8px; padding-top: 6px; }
-  .booking-status svg:first-child { width: 15px; height: 15px; }
-  .booking-status svg:last-child { margin-left: 12px; }
   .signature .contributors { font-size: 13px; }
   .signature .label { font-size: 11px; }
   .signature .lead { font-size: 16px; }
   .signature .ml-process-tabs button { padding: 10px 6px; font-size: 13px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .signature .booking-status svg:first-child { animation: confirm 480ms 350ms ease-out backwards; }
-  .booking, .booking-status svg:last-child { transition: transform .25s ease, border-color .25s ease; }
-  .booking:hover { transform: translateY(-4px); }
-  .booking:hover .booking-status svg:last-child { transform: translate(2px,-2px); }
-}
-@keyframes confirm {
-  from { transform: scale(.65); opacity: 0; }
-  65% { transform: scale(1.15); }
 }

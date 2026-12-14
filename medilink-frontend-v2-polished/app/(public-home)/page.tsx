@@ -1,7 +1,7 @@
 import { pageMetadata } from '@/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, MapPin } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import Navigation, { Logo, Profiles } from '../variante/Navigation';
 import Process from '../variante/Process';
 import Questions from '../variante/Questions';
@@ -12,23 +12,6 @@ import claire from '@/public/landing-assets/temoignage-claire-martin.png';
 import juliette from '@/public/landing-assets/temoignage-juliette-moreau.png';
 
 export const metadata = pageMetadata("Remplacement médical pour médecins et cabinets", "Préparez vos remplacements en médecine générale avec Mely : disponibilités, conditions d’exercice et échanges entre médecins remplaçants et cabinets.", "/");
-
-function MissionExample() {
-  return (
-    <a className="booking" href="#plateforme" aria-label="Exemple de remplacement confirmé. Découvrir Mely en pratique.">
-      <span className="booking-info">
-        <span className="date"><strong>14</strong>Sept.</span>
-        <span>
-          <strong>Cabinet des Tilleuls</strong>
-          <span className="place"><MapPin />Paris 11ᵉ <span>·</span> 5 jours</span>
-        </span>
-      </span>
-      <span className="booking-status">
-        <Check /> Remplacement confirmé <ArrowUpRight />
-      </span>
-    </a>
-  );
-}
 
 export default function Page() {
   return (
@@ -48,7 +31,6 @@ export default function Page() {
                 Conçu avec des médecins généralistes
               </div>
             </div>
-            <MissionExample />
           </div>
           <div className="wrap explore">
             <a href="#fonctionnement"><ArrowDown />Découvrir la plateforme</a>

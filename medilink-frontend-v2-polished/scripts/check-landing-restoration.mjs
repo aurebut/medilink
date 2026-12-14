@@ -89,8 +89,11 @@ function assertHomepage(html) {
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
   assert.equal(visibleText(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] || ''), 'Le remplacement médical, simplifié.');
   assert.match(html, /<img\b[^>]*class="consultation"[^>]*src="[^"]*hero-medecin\.[^"]+\.png[^"]*"/);
+  const hero = html.match(/<section class="cover-story"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(hero);
+  assert.doesNotMatch(hero, /class="booking"|Cabinet des Tilleuls|Remplacement confirmé/i);
   const links = [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(match => match[1]);
-  for (const href of ['/', '/demo', '/guides', '/tarifs', '/login', '/remplacement-medical', '/trouver-medecin-remplacant', '#fonctionnement', '#plateforme']) {
+  for (const href of ['/', '/demo', '/guides', '/tarifs', '/login', '/remplacement-medical', '/trouver-medecin-remplacant', '#fonctionnement']) {
     assert.ok(links.includes(href), `homepage link to ${href}`);
   }
   assert.match(html, /id="matching"/, 'legacy pricing footer links still reach the process');
