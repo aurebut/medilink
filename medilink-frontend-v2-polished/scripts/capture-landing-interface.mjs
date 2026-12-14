@@ -55,7 +55,7 @@ async function capture(name, device) {
     const url = new URL(route.request().url());
     if (url.pathname.startsWith('/api/') || url.port === '4000') {
       const endpoint = url.pathname.replace(/^\/api/, '');
-      const result = fixtureResponse(endpoint, route.request().method(), walkthrough && name === 'messages' ? 'walkthrough' : name);
+      const result = fixtureResponse(endpoint, route.request().method(), mobile && name === 'messages' ? 'walkthrough' : name);
       apiPaths.add(endpoint);
       if (!result) {
         forbiddenRequests.push(`${route.request().method()} ${endpoint}`);
@@ -225,7 +225,7 @@ try {
   for (const name of selectedNames) for (const device of selectedDevices) await capture(name, device);
   assert.deepEqual(forbiddenRequests, [], 'All backend requests must be explicitly mocked; no other external services');
   await writeFile(path.join(output, 'manifest.json'), JSON.stringify({
-    description: 'Actual MédiLink application UI, rendered with fictional API fixtures. No interface reconstruction or restyling.',
+    description: 'Actual Mely application UI, rendered with fictional API fixtures. No interface reconstruction or restyling.',
     capturedAt, timezone: 'Europe/Paris', locale: 'fr-FR', browser: await browser.version(),
     format: 'lossless WebP', source: 'scripts/capture-landing-interface.mjs', fixture: 'scripts/fixtures/landing-interface.mjs',
     apiPaths: [...apiPaths].sort(), assets,

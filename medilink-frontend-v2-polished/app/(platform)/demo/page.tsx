@@ -4,21 +4,21 @@ import DemoForm from './DemoForm';
 import './demo.css';
 
 export const metadata: Metadata = {
-  title: 'Demander une démo — MédiLink',
-  description: 'Découvrez comment MédiLink simplifie vos remplacements médicaux. Demandez une présentation adaptée à votre activité.',
+  title: 'Demander une démo — Mely',
+  description: 'Découvrez comment Mely simplifie vos remplacements médicaux. Demandez une présentation adaptée à votre activité.',
 };
 
 export default function DemoPage() {
   return <div className="demo-page">
     <header className="demo-nav">
-      <a className="demo-logo" href="/" aria-label="MédiLink — Accueil">Médi<em>Link</em></a>
+      <a className="demo-logo" href="/" aria-label="Mely — Accueil">Me<em>ly</em></a>
       <a className="demo-back" href="/">← <span>Retour à l’accueil</span></a>
     </header>
     <main className="demo-layout">
       <section className="demo-intro" aria-labelledby="demo-title">
-        <p className="demo-eyebrow"><span /> DÉCOUVRONS MÉDILINK ENSEMBLE</p>
+        <p className="demo-eyebrow"><span /> DÉCOUVRONS MELY ENSEMBLE</p>
         <h1 id="demo-title">Vos remplacements,<br /><em>l’esprit plus libre.</em></h1>
-        <p className="demo-lead">Et si l’on vous montrait comment simplifier votre quotidien ? Découvrez MédiLink à travers une démo adaptée à votre façon d’exercer.</p>
+        <p className="demo-lead">Et si l’on vous montrait comment simplifier votre quotidien ? Découvrez Mely à travers une démo adaptée à votre façon d’exercer.</p>
         <ol className="demo-benefits">
           <li><span>01</span><div><h2>Partons de vos besoins</h2><p>Votre activité, votre organisation, vos attentes.</p></div></li>
           <li><span>02</span><div><h2>Découvrez votre futur quotidien</h2><p>Matching, échanges et suivi : un parcours concret, de bout en bout.</p></div></li>
@@ -33,6 +33,6 @@ export default function DemoPage() {
         <DemoForm />
       </section>
     </main>
-    <footer className="demo-footer"><span>MédiLink · Le remplacement médical, simplement.</span><a href="/">Découvrir la plateforme ↗</a></footer>
+    <footer className="demo-footer"><span>Mely · Le remplacement médical, simplement.</span><a href="/">Découvrir la plateforme ↗</a></footer>
   </div>;
 }

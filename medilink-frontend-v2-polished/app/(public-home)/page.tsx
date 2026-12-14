@@ -12,6 +12,6 @@ import './interface-previews.css';
 import './preview-layouts.css';
 import './contributors-carousel.css';
 
-export const metadata = pageMetadata("Remplacement médical pour médecins et cabinets", "Préparez vos remplacements en médecine générale avec MédiLink : disponibilités, conditions d’exercice et échanges entre médecins remplaçants et cabinets.", "/");
+export const metadata = pageMetadata("Remplacement médical pour médecins et cabinets", "Préparez vos remplacements en médecine générale avec Mely : disponibilités, conditions d’exercice et échanges entre médecins remplaçants et cabinets.", "/");
 
 export default function Page() { return <LandingContent variant="home" />; }

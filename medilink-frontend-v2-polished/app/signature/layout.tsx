@@ -4,7 +4,7 @@ import '../variante/variante.css';
 import './signature.css';
 
 export const metadata = {
-  title: 'MédiLink — Remplacements en médecine générale',
+  title: 'Mely — Remplacements en médecine générale',
   robots: { index: false, follow: false },
 };
 

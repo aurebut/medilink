@@ -54,7 +54,7 @@ export default function DemoForm() {
     <fieldset><legend>Ce qui vous intéresse <span className="demo-optional">(facultatif)</span></legend><div className="demo-interests">{['Trouver une mission', 'Trouver un remplaçant', 'Organiser et suivre les remplacements'].map(interest => <label key={interest}><input type="checkbox" name="interests" value={interest} />{interest}</label>)}</div></fieldset>
     <label>Parlez-nous de vos besoins <span className="demo-optional">(facultatif)</span><textarea name="message" rows={3} maxLength={3000} placeholder="Votre organisation, vos attentes, les questions que vous aimeriez aborder…" /></label>
     <div className="demo-honeypot" aria-hidden="true"><label>Site internet<input name="website" tabIndex={-1} autoComplete="off" maxLength={200} /></label></div>
-    <label className="demo-consent"><input name="consent" type="checkbox" required /><span>J’accepte que MédiLink utilise mes coordonnées pour me recontacter au sujet de ma demande de démo. *</span></label>
+    <label className="demo-consent"><input name="consent" type="checkbox" required /><span>J’accepte que Mely utilise mes coordonnées pour me recontacter au sujet de ma demande de démo. *</span></label>
     <p className="demo-privacy">Ces informations servent uniquement au traitement de votre demande. Ne renseignez aucune donnée de patient.</p>
     {status === 'error' && <p className="demo-error" role="alert">{error}</p>}
     <button className="demo-submit" disabled={status === 'sending'} type="submit">{status === 'sending' ? 'Envoi en cours…' : 'Être recontacté(e)'}<span aria-hidden="true">↗</span></button>

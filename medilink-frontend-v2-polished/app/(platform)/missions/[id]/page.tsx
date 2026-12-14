@@ -99,7 +99,7 @@ export default function MissionPage() {
       <div className="container">
         <nav className="public-nav">
           <Link href={homeHref} className="brand">
-            <span>Médi<em style={{ fontStyle: 'italic' }}>Link</em></span>
+            <span>Me<em style={{ fontStyle: 'italic' }}>ly</em></span>
           </Link>
           <div className="nav-actions">
             {authLoading ? null : user ? (

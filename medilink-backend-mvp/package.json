@@ -5,7 +5,7 @@
   "engines": {
     "node": "24.x"
   },
-  "description": "Backend MVP Médilink - NestJS, Prisma, PostgreSQL",
+  "description": "Backend MVP Mely - NestJS, Prisma, PostgreSQL",
   "scripts": {
     "start": "nest start",
     "start:dev": "nest start --watch",

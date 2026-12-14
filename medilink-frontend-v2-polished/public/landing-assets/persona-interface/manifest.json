@@ -1,5 +1,5 @@
 {
-  "description": "Actual MédiLink application UI rendered with isolated fictional API fixtures. No screenshot-specific UI reconstruction or restyling.",
+  "description": "Actual Mely application UI rendered with isolated fictional API fixtures. No screenshot-specific UI reconstruction or restyling.",
   "captureMethod": "Playwright native PNG screenshot at deviceScaleFactor 2",
   "capturedAt": "2026-09-22T10:00:00.000Z",
   "timezone": "Europe/Paris",

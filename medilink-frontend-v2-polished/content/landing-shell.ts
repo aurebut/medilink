@@ -5,7 +5,7 @@ import { personaShell } from './persona-shell';
 export const landingShell = {
   home: {
     navigation: `
-    <a class="nav-logo" href="/" aria-label="MédiLink — Accueil">Médi<em>Link</em></a>
+    <a class="nav-logo" href="/" aria-label="Mely — Accueil">Me<em>ly</em></a>
     <div class="nav-links">
       <a class="nav-link" href="/remplacement-medical">Médecin remplaçant</a>
       <a class="nav-link" href="/trouver-medecin-remplacant">Cabinet / médecin installé</a>
@@ -26,11 +26,11 @@ export const landingShell = {
     </div>
   `,
     footer: `<div class="footer-inner"><div class="footer-top">
-    <div class="footer-brand"><strong>Médi<em>Link</em></strong><p>MédiLink réunit médecins remplaçants et cabinets pour trouver, préparer et suivre leurs remplacements.</p></div>
+    <div class="footer-brand"><strong>Me<em>ly</em></strong><p>Mely réunit médecins remplaçants et cabinets pour trouver, préparer et suivre leurs remplacements.</p></div>
     <div class="footer-col"><h4>Médecin remplaçant</h4><a href="/remplacement-medical">Découvrir le parcours</a><a href="/search">Voir les missions</a><a href="/register?type=candidate">Créer un profil</a></div>
     <div class="footer-col"><h4>Cabinet / médecin installé</h4><a href="/trouver-medecin-remplacant">Découvrir le parcours</a><a href="/register?type=establishment">Créer un espace</a><a href="/login">Se connecter</a></div>
-    <div class="footer-col"><h4>MédiLink</h4><a href="#matching">Comment ça marche</a><a href="#matching">Le matching</a><a href="#faq">Questions fréquentes</a></div>
-  </div><div class="footer-bottom"><span>© 2026 MédiLink</span><span>Remplacements médicaux · France</span></div></div>`,
+    <div class="footer-col"><h4>Mely</h4><a href="#matching">Comment ça marche</a><a href="#matching">Le matching</a><a href="#faq">Questions fréquentes</a></div>
+  </div><div class="footer-bottom"><span>© 2026 Mely</span><span>Remplacements médicaux · France</span></div></div>`,
   },
   candidate: personaShell('candidate'),
   establishment: personaShell('establishment'),

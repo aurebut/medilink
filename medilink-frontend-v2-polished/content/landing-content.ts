@@ -15,7 +15,7 @@ export const landingContent = {
         <div class="hero-copy">
           <p class="hero-eyebrow">Le remplacement médical, de la recherche à la transmission.</p>
           <h1 id="hero-title"><span>La plateforme de remplacement</span> <em>conçue <span class="title-accent">avec</span> et <span class="title-accent">pour</span> <span class="hero-title-audience">les médecins généralistes</span></em></h1>
-          <p class="hero-sub">MédiLink rapproche médecins remplaçants et cabinets selon leurs disponibilités et leurs conditions d’exercice. Comparez les possibilités, convenez des modalités et retrouvez les échanges et les transmissions dans le dossier du remplacement.</p>
+          <p class="hero-sub">Mely rapproche médecins remplaçants et cabinets selon leurs disponibilités et leurs conditions d’exercice. Comparez les possibilités, convenez des modalités et retrouvez les échanges et les transmissions dans le dossier du remplacement.</p>
           <div class="hero-ctas"><a class="btn btn-primary btn-lg" href="/demo">Demander une démo <span aria-hidden="true"><svg class="landing-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a></div>
         </div>
         <div class="hero-human-wrap">
@@ -98,7 +98,7 @@ export const landingContent = {
         <header class="ml-testimonials-heading">
           <span class="ml-testimonials-kicker">Les médecins contributeurs</span>
           <h2 id="ml-testimonials-title">Des médecins ont participé <em>au <span class="title-accent">développement de la plateforme.</span></em></h2>
-          <p>Quels critères comparer avant un remplacement ? Quelles informations partager avant le premier jour ? Que transmettre à la reprise ? Les médecins qui ont contribué à MédiLink ont aidé à préciser ces besoins.</p>
+          <p>Quels critères comparer avant un remplacement ? Quelles informations partager avant le premier jour ? Que transmettre à la reprise ? Les médecins qui ont contribué à Mely ont aidé à préciser ces besoins.</p>
         </header>
         <div class="ml-testimonials-grid" role="region" aria-label="Médecins contributeurs" tabindex="0"><figure class="ml-contributor"><div class="ml-contributor-photo"><img src="/landing-assets/temoignage-sarah-bernard.png" width="314" height="218" alt="Portrait d’illustration à remplacer par celui du médecin contributeur" loading="lazy" decoding="async"><span>Portrait d’illustration</span></div><figcaption><span class="ml-contributor-label">Médecin contributeur <span aria-hidden="true">01</span></span><h3>Dr [Prénom Nom]</h3><p class="ml-contributor-specialty">Spécialité · Mode d’exercice à renseigner</p><div class="ml-contributor-contribution"><h4>Ce qu’il ou elle a aidé à définir</h4><p>À compléter avec son rôle dans la conception et les besoins du terrain qu’il ou elle a contribué à préciser.</p></div></figcaption></figure>
 <figure class="ml-contributor"><div class="ml-contributor-photo"><img src="/landing-assets/temoignage-claire-martin.png" width="314" height="218" alt="Portrait d’illustration à remplacer par celui du médecin contributeur" loading="lazy" decoding="async"><span>Portrait d’illustration</span></div><figcaption><span class="ml-contributor-label">Médecin contributeur <span aria-hidden="true">02</span></span><h3>Dr [Prénom Nom]</h3><p class="ml-contributor-specialty">Spécialité · Mode d’exercice à renseigner</p><div class="ml-contributor-contribution"><h4>Ce qu’il ou elle a aidé à définir</h4><p>À compléter avec son rôle dans la conception et les besoins du terrain qu’il ou elle a contribué à préciser.</p></div></figcaption></figure>
@@ -147,13 +147,13 @@ export const landingContent = {
       </div>
     </div></section>
 
-    <section class="cta-band" aria-labelledby="cta-title"><h2 id="cta-title">Découvrez comment préparer votre prochain remplacement avec MédiLink.</h2><p>De vos premiers critères aux transmissions, parcourez les étapes de la plateforme lors d’une démonstration.</p><div class="cta-actions"><a class="btn btn-primary btn-lg" href="/demo">Demander une démo</a></div></section>
+    <section class="cta-band" aria-labelledby="cta-title"><h2 id="cta-title">Découvrez comment préparer votre prochain remplacement avec Mely.</h2><p>De vos premiers critères aux transmissions, parcourez les étapes de la plateforme lors d’une démonstration.</p><div class="cta-actions"><a class="btn btn-primary btn-lg" href="/demo">Demander une démo</a></div></section>
 
     <section class="faq" id="faq" aria-labelledby="faq-title"><div class="faq-inner">
       <header class="section-head reveal"><div class="section-kicker">Questions fréquentes</div><h2 class="section-h" id="faq-title">Vos questions avant de commencer.</h2></header>
       <div class="faq-content">
         <h3 class="faq-group-title">Pour les médecins remplaçants</h3><div class="faq-list">
-          <details class="faq-item reveal"><summary>Pourquoi MédiLink me propose-t-il cette mission&nbsp;?</summary><div class="faq-answer">MédiLink vérifie d’abord les critères indispensables, puis compare notamment les créneaux, la mobilité, le cadre d’exercice, le logiciel, la patientèle et les actes renseignés. Le détail du score explique les points de compatibilité.</div></details>
+          <details class="faq-item reveal"><summary>Pourquoi Mely me propose-t-il cette mission&nbsp;?</summary><div class="faq-answer">Mely vérifie d’abord les critères indispensables, puis compare notamment les créneaux, la mobilité, le cadre d’exercice, le logiciel, la patientèle et les actes renseignés. Le détail du score explique les points de compatibilité.</div></details>
           <details class="faq-item reveal"><summary>Quelles informations le cabinet voit-il sur mon profil&nbsp;?</summary><div class="faq-answer">Le cabinet voit votre profil professionnel et les éléments utiles pour comprendre la recommandation. Vos préférences servent au filtrage et au calcul de compatibilité : leur liste complète et vos refus ne sont pas visibles par le cabinet.</div></details>
         </div>
         <h3 class="faq-group-title">Pour les cabinets et médecins installés</h3><div class="faq-list">

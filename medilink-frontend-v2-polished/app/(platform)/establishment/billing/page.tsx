@@ -141,12 +141,12 @@ function agreementNextStepRecruiter(status?: string | null) {
   if (status === 'PAYMENT_RELEASED') return 'Facture disponible';
   if (status === 'REJECTED') return 'Reprendre l’échange';
   if (status === 'CANCELLED' || status === 'EXPIRED') return 'Clôturée';
-  if (status === 'DISPUTED') return 'Suivi MédiLink requis';
+  if (status === 'DISPUTED') return 'Suivi Mely requis';
   return 'Continuer la discussion';
 }
 
 function statusCopy(row: AccountingRow) {
-  if (row.source === 'MANUAL') return row.hasReceipt ? 'Hors MédiLink classable' : 'Facture manquante';
+  if (row.source === 'MANUAL') return row.hasReceipt ? 'Hors Mely classable' : 'Facture manquante';
   if (row.agreement?.status === 'PAYMENT_RELEASED') return 'Facture disponible';
   return agreementNextStepRecruiter(row.agreement?.status);
 }
@@ -171,7 +171,7 @@ function buildCsv(rows: AccountingRow[]) {
     row.mission,
     row.amount,
     row.currency,
-    row.source === 'MEDILINK' ? agreementLabelRecruiter(row.agreement?.status) : 'Hors MédiLink',
+    row.source === 'MEDILINK' ? agreementLabelRecruiter(row.agreement?.status) : 'Hors Mely',
     row.paymentMethod,
     row.hasReceipt ? 'Oui' : 'Non',
     row.notes || '',
@@ -314,11 +314,11 @@ export default function RecruiterBillingPage() {
           source: 'MEDILINK' as const,
           date: agreement?.payment?.releasedAt || agreement?.completedAt || agreement?.startDate || conversation.mission?.startDate,
           remplacant: candidateName(conversation.application),
-          mission: conversation.mission?.title || 'Mission MédiLink',
+          mission: conversation.mission?.title || 'Mission Mely',
           amount: releasedOrSecured ? amount : 0,
           currency: agreement?.currency || 'EUR',
           status: rowStatusFromAgreement(agreement),
-          paymentMethod: releasedOrSecured ? 'Prélèvement MédiLink' : 'À régler',
+          paymentMethod: releasedOrSecured ? 'Prélèvement Mely' : 'À régler',
           conversationId: conversation.id,
           agreement,
           hasReceipt: agreement?.status === 'PAYMENT_RELEASED' || Boolean(agreement?.invoices?.some((invoice) => invoice.type === 'RECRUITER_INVOICE')),
@@ -354,7 +354,7 @@ export default function RecruiterBillingPage() {
         id: rowId,
         source: 'MEDILINK' as const,
         date: purchase.date,
-        remplacant: 'MédiLink (Plateforme)',
+        remplacant: 'Mely (Plateforme)',
         mission: purchase.description,
         amount: purchase.amount,
         currency: 'EUR',
@@ -411,7 +411,7 @@ export default function RecruiterBillingPage() {
       ...yearRows.filter(row => row.source === 'MEDILINK' && row.agreement?.status === 'PAYMENT_REQUIRED').map((row) => ({ tone: 'warning' as const, title: 'Accord candidat à confirmer', row })),
       ...completedRows.map((row) => ({ tone: 'warning' as const, title: 'Mission réalisée, versement à libérer', row })),
       ...unclassifiedRows.slice(0, 4).map((row) => ({ tone: 'success' as const, title: 'Facture disponible à classer', row })),
-      ...missingInvoiceRows.filter((row) => row.source === 'MANUAL').map((row) => ({ tone: 'warning' as const, title: 'Dépense hors MédiLink sans justificatif', row })),
+      ...missingInvoiceRows.filter((row) => row.source === 'MANUAL').map((row) => ({ tone: 'warning' as const, title: 'Dépense hors Mely sans justificatif', row })),
       ...(budgetProgress >= 85 ? [{ tone: 'warning' as const, title: 'Budget cible annuel presque atteint', row: null }] : []),
     ].slice(0, 8);
 
@@ -522,7 +522,7 @@ export default function RecruiterBillingPage() {
 
   function exportCsv(scope: 'year' | 'filtered') {
     const rows = scope === 'year' ? yearRows : filteredRows;
-    downloadTextFile(`medilink-etablissement-compta-${selectedYear}${scope === 'filtered' ? '-filtre' : ''}.csv`, buildCsv(rows));
+    downloadTextFile(`mely-etablissement-compta-${selectedYear}${scope === 'filtered' ? '-filtre' : ''}.csv`, buildCsv(rows));
   }
 
   async function openBillingPortal() {
@@ -819,7 +819,7 @@ function OverviewTab({
           <div className="billing-hero-copy">
             <span>Exercice {selectedYear}</span>
             <h2>{formatMoney(dashboard.totalExpenses)}</h2>
-            <p>Dépenses engagées connues dans MédiLink et ajoutées manuellement.</p>
+            <p>Dépenses engagées connues dans Mely et ajoutées manuellement.</p>
           </div>
           <div className="billing-overview-kpis">
             <div>
@@ -910,7 +910,7 @@ function MissionsTab({
   const missionRows = rows.filter((row) => row.source === 'MEDILINK' && row.agreement);
 
   if (missionRows.length === 0) {
-    return <EmptyState title="Aucune mission comptable" description="Les accords MédiLink apparaîtront ici dès qu'un recrutement sera validé." action={<LinkButton href="/establishment/messages">Ouvrir la messagerie</LinkButton>} />;
+    return <EmptyState title="Aucune mission comptable" description="Les accords Mely apparaîtront ici dès qu'un recrutement sera validé." action={<LinkButton href="/establishment/messages">Ouvrir la messagerie</LinkButton>} />;
   }
 
   return (
@@ -995,7 +995,7 @@ function ExpensesTab({
         <div className="toolbar">
           <div>
             <h2>Registre des dépenses</h2>
-            <p className="small">Base exportable avec les factures MédiLink et les dépenses hors plateforme.</p>
+            <p className="small">Base exportable avec les factures Mely et les dépenses hors plateforme.</p>
           </div>
           <div className="billing-filters">
             <Select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as typeof statusFilter)} aria-label="Filtre statut">
@@ -1004,7 +1004,7 @@ function ExpensesTab({
               <option value="COMPLETED">À valider</option>
               <option value="PENDING">À régler / En cours</option>
               <option value="PROPOSED">Propositions</option>
-              <option value="MANUAL">Hors MédiLink</option>
+              <option value="MANUAL">Hors Mely</option>
             </Select>
             <Button type="button" variant="light" onClick={onExportFiltered}>Exporter la vue</Button>
           </div>
@@ -1013,7 +1013,7 @@ function ExpensesTab({
         {rows.length === 0 ? (
           <EmptyState
             title="Aucune dépense sur cette vue"
-            description="Ajoutez une dépense hors MédiLink ou attendez qu'une mission facturée apparaisse ici."
+            description="Ajoutez une dépense hors Mely ou attendez qu'une mission facturée apparaisse ici."
             action={<LinkButton href="/establishment/messages">Voir les échanges</LinkButton>}
           />
         ) : (
@@ -1058,7 +1058,7 @@ function ExpenseTable({
               <td>{formatDate(row.date)}</td>
               <td>
                 <strong>{row.remplacant}</strong>
-                <div className="small">{row.source === 'MEDILINK' ? 'MédiLink' : row.paymentMethod}</div>
+                <div className="small">{row.source === 'MEDILINK' ? 'Mely' : row.paymentMethod}</div>
               </td>
               <td>
                 <strong>{row.mission}</strong>
@@ -1070,7 +1070,7 @@ function ExpenseTable({
               <td>
                 {row.source === 'MEDILINK'
                   ? <Badge tone={agreementTone(row.agreement?.status)}>{agreementLabelRecruiter(row.agreement?.status)}</Badge>
-                  : <Badge tone={row.hasReceipt ? 'neutral' : 'warning'}>Hors MédiLink</Badge>}
+                  : <Badge tone={row.hasReceipt ? 'neutral' : 'warning'}>Hors Mely</Badge>}
               </td>
               <td className="actions">
                 {row.conversationId && row.hasReceipt ? (
@@ -1096,7 +1096,7 @@ function ManualExpenseCard({ onAddManual }: { onAddManual: (event: React.FormEve
     <Card className="dashboard-panel billing-manual-card">
       <div className="toolbar compact">
         <div>
-          <h2>Ajouter hors MédiLink</h2>
+          <h2>Ajouter hors Mely</h2>
           <p className="small">Vacation, remplacement ou garde géré en dehors de la plateforme.</p>
         </div>
       </div>
@@ -1143,7 +1143,7 @@ function DocumentsTab({
       <div className="toolbar">
         <div>
           <h2>Factures et pièces</h2>
-          <p className="small">Coffre des factures MédiLink et des pièces justificatives hors plateforme.</p>
+          <p className="small">Coffre des factures Mely et des pièces justificatives hors plateforme.</p>
         </div>
       </div>
       {documentRows.length === 0 ? (
@@ -1158,7 +1158,7 @@ function DocumentsTab({
                 <p>{row.remplacant} · {formatDate(row.date)}</p>
               </div>
               <div className="billing-doc-meta">
-                <span>{row.source === 'MEDILINK' ? 'Facture MédiLink' : 'Pièce hors MédiLink'}</span>
+                <span>{row.source === 'MEDILINK' ? 'Facture Mely' : 'Pièce hors Mely'}</span>
                 <strong>{row.amount > 0 ? formatMoney(row.amount, row.currency) : 'Montant à régulariser'}</strong>
               </div>
               <div className="actions">
@@ -1261,7 +1261,7 @@ function ExportsTab({
         <div>
           <Badge tone="success">CSV</Badge>
           <h2>Export annuel {selectedYear}</h2>
-          <p>Inclut toutes les dépenses MédiLink et hors plateforme validées pour cet exercice.</p>
+          <p>Inclut toutes les dépenses Mely et hors plateforme validées pour cet exercice.</p>
         </div>
         <div className="billing-export-stats">
           <div><span>Lignes</span><strong>{yearRows.length}</strong></div>

@@ -16,6 +16,6 @@ export const documentsSection = `<section class="ml-documents" id="documents" ar
           <div class="ml-documents-connection">${syncIcon}<p>Pour vos remplacements en exercice libéral individuel.<br><strong>De la préparation du contrat au dossier transmis.</strong></p></div>
         </div>
 
-        ${interfacePreview('documents', 'ml-documents-preview', 'Le dossier du remplacement', 'Dossier partagé MédiLink : contrat de remplacement à signer, déclaration à l’Ordre et justificatifs professionnels.')}
+        ${interfacePreview('documents', 'ml-documents-preview', 'Le dossier du remplacement', 'Dossier partagé Mely : contrat de remplacement à signer, déclaration à l’Ordre et justificatifs professionnels.')}
       </div>
     </section>`;

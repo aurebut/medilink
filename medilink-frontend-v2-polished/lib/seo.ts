@@ -6,23 +6,23 @@ export const isPreview = process.env.VERCEL_ENV === 'preview';
 
 export const publicMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'MédiLink — Remplacement médical', template: '%s — MédiLink' },
-  applicationName: 'MédiLink',
+  title: { default: 'Mely — Remplacement médical', template: '%s — Mely' },
+  applicationName: 'Mely',
   icons: { icon: '/favicon.svg' },
   robots: { index: !isPreview, follow: true, googleBot: { index: !isPreview, follow: true, 'max-image-preview': 'large' } },
 };
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {
   return {
-    title: { absolute: `${title} — MédiLink` },
+    title: { absolute: `${title} — Mely` },
     description,
     alternates: { canonical: path },
     openGraph: {
-      title: `${title} — MédiLink`, description, url: path,
-      type: 'website', siteName: 'MédiLink', locale: 'fr_FR',
-      images: [{ url: '/landing-assets/seo-social.jpg', width: 1200, height: 630, alt: 'MédiLink — Préparer ses remplacements médicaux' }],
+      title: `${title} — Mely`, description, url: path,
+      type: 'website', siteName: 'Mely', locale: 'fr_FR',
+      images: [{ url: '/landing-assets/seo-social.jpg', width: 1200, height: 630, alt: 'Mely — Préparer ses remplacements médicaux' }],
     },
-    twitter: { card: 'summary_large_image', title: `${title} — MédiLink`, description, images: ['/landing-assets/seo-social.jpg'] },
+    twitter: { card: 'summary_large_image', title: `${title} — Mely`, description, images: ['/landing-assets/seo-social.jpg'] },
   };
 }
 

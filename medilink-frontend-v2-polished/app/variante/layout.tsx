@@ -3,7 +3,7 @@ import '../brand-tokens.css';
 import './variante.css';
 
 export const metadata = {
-  title: 'MédiLink — Le remplacement médical, simplifié',
+  title: 'Mely — Le remplacement médical, simplifié',
   robots: { index: false, follow: false },
 };
 

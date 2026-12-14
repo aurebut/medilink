@@ -876,8 +876,7 @@ export class ConversationsService {
 
     rect(0, 687, 595, 155, '#102A43');
     rect(0, 687, 12, 155, '#15B8A6');
-    text('Medi', 46, 782, 25, '#FFFFFF', 'F2');
-    text('Link', 102, 782, 25, '#15B8A6', 'F2');
+    text('Mely', 46, 782, 25, '#FFFFFF', 'F2');
     text('REMPLACEMENTS MÉDICAUX', 47, 760, 8, '#A9C3D6', 'F2');
     text(data.title.toUpperCase(), 548, 790, 17, '#FFFFFF', 'F2', 'right');
     text(`N. ${data.number}`, 548, 766, 10, '#C9D8E5', 'F1', 'right');
@@ -924,7 +923,7 @@ export class ConversationsService {
       : 'Le taux contractuel est validé. Le montant réel reste à compléter après encaissement.', 62, 269, 9, '#315A63', 'F1', 'left', 88);
 
     line(46, 117, 549, 117, '#D9E4EC');
-    text('Document généré automatiquement par MédiLink', 46, 91, 8, '#678198');
+    text('Document généré automatiquement par Mely', 46, 91, 8, '#678198');
     text('Référence mission et historique disponibles dans votre espace sécurisé.', 46, 75, 8, '#8AA0B2');
     text('medilink.fr', 549, 91, 8, '#128578', 'F2', 'right');
     text('Page 1 / 1', 549, 75, 8, '#8AA0B2', 'F1', 'right');

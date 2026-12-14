@@ -1,5 +1,5 @@
 {
-  "description": "Actual MédiLink application UI, rendered with fictional API fixtures. No interface reconstruction or restyling.",
+  "description": "Actual Mely application UI, rendered with fictional API fixtures. No interface reconstruction or restyling.",
   "capturedAt": "2026-09-16T10:00:00.000Z",
   "timezone": "Europe/Paris",
   "locale": "fr-FR",
@@ -74,7 +74,8 @@
         "messages-mobile@2x.webp"
       ],
       "sourceScale": 2,
-      "sha256": "f10d68339d71561cc0026cd451ea331b0b42a5179a0a510bf92736535db3eedf"
+      "sha256": "382a8db7e35739ba6957bca20a65eea2766a9b4bbf6fd4465adeb2d949c14ffa",
+      "browser": "156.0.8078.79"
     },
     {
       "name": "mission",

@@ -54,7 +54,7 @@ export async function generateDossierPdf(
   const doc = new PDFDocument({
     size: 'A4', margins: { top: 80, bottom: 80, left: MARGIN, right: MARGIN },
     bufferPages: true, autoFirstPage: false,
-    info: { Title: title, Author: 'MédiLink', Subject: `${DOSSIER_TEMPLATE_VERSION} - version ${metadata.version}`, CreationDate: metadata.generatedAt },
+    info: { Title: title, Author: 'Mely', Subject: `${DOSSIER_TEMPLATE_VERSION} - version ${metadata.version}`, CreationDate: metadata.generatedAt },
   });
   const chunks: Buffer[] = [];
   doc.registerFont('DossierSans', DOSSIER_FONT_PATH);
@@ -69,7 +69,7 @@ export async function generateDossierPdf(
     if (doc.y + height > bottom()) doc.addPage();
   };
   doc.on('pageAdded', () => {
-    doc.font('Helvetica-Bold').fontSize(12).fillColor(BLUE).text('MédiLink', MARGIN, 31, { lineBreak: false });
+    doc.font('Helvetica-Bold').fontSize(12).fillColor(BLUE).text('Mely', MARGIN, 31, { lineBreak: false });
     doc.font('DossierSans').fontSize(8).fillColor(MUTED).text(title, MARGIN + 100, 34, { width: width - 100, align: 'right', lineBreak: false });
     doc.moveTo(MARGIN, 56).lineTo(MARGIN + width, 56).strokeColor(RULE).lineWidth(0.6).stroke();
     doc.x = MARGIN;
@@ -136,7 +136,7 @@ export async function generateDossierPdf(
   doc.y += 7;
   p(subtitle);
   p(`Préparé le ${date(metadata.generatedAt.toISOString().slice(0, 10))} - version ${metadata.version}`, true);
-  p(kind === 'FEE_STATEMENT' ? 'Montants déclarés par les parties, à rapprocher des justificatifs du cabinet. Ce récapitulatif ne constitue pas une preuve de paiement.' : compact ? 'Document prérempli à relire et signer. Les informations sont déclarées par les parties.' : 'Document prérempli à relire et adapter avant signature. Les informations sont déclarées par les parties ; MédiLink ne certifie ni leur exactitude ni la validité juridique du dossier.', true);
+  p(kind === 'FEE_STATEMENT' ? 'Montants déclarés par les parties, à rapprocher des justificatifs du cabinet. Ce récapitulatif ne constitue pas une preuve de paiement.' : compact ? 'Document prérempli à relire et signer. Les informations sont déclarées par les parties.' : 'Document prérempli à relire et adapter avant signature. Les informations sont déclarées par les parties ; Mely ne certifie ni leur exactitude ni la validité juridique du dossier.', true);
 
   const holder = `${d.holderName}, médecin remplacé${d.holderRpps ? `, RPPS ${d.holderRpps}` : ''}${d.holderOrderNumber ? `, inscription ordinale ${d.holderOrderNumber}` : ''}.\nAdresse : ${d.holderAddress}${d.holderSiret ? `\nSIRET : ${d.holderSiret}` : ''}${!compact && d.holderEmail ? `\nCourriel : ${d.holderEmail}` : ''}`;
   const replacement = kind === 'FEE_STATEMENT' ? `${d.replacementName}, remplaçant${d.replacementRpps ? `, RPPS ${d.replacementRpps}` : ''}${d.replacementSiret ? `, SIRET ${d.replacementSiret}` : ''}.` : (student
@@ -255,8 +255,8 @@ export async function generateDossierPdf(
     ]);
   }
   if (kind !== 'FEE_STATEMENT') p(compact
-    ? `Gabarit MédiLink ${DOSSIER_TEMPLATE_VERSION}. Document préparatoire, sans validation automatique de l’Ordre.`
-    : `Gabarit MédiLink ${DOSSIER_TEMPLATE_VERSION}. Références : code de la santé publique, articles R. 4127-65, R. 4127-66, R. 4127-86, R. 4127-91, L. 4113-9 et L. 1142-2${student ? ', L. 4131-2 et D. 4131-2' : ''}. Sources vérifiées le 3 novembre 2026. Ce document ne constitue pas un modèle homologué par l’Ordre.`, true);
+    ? `Gabarit Mely ${DOSSIER_TEMPLATE_VERSION}. Document préparatoire, sans validation automatique de l’Ordre.`
+    : `Gabarit Mely ${DOSSIER_TEMPLATE_VERSION}. Références : code de la santé publique, articles R. 4127-65, R. 4127-66, R. 4127-86, R. 4127-91, L. 4113-9 et L. 1142-2${student ? ', L. 4131-2 et D. 4131-2' : ''}. Sources vérifiées le 3 novembre 2026. Ce document ne constitue pas un modèle homologué par l’Ordre.`, true);
 
   const range = doc.bufferedPageRange();
   for (let i = range.start; i < range.start + range.count; i++) {
@@ -268,7 +268,7 @@ export async function generateDossierPdf(
     const y = doc.page.height - 47;
     doc.moveTo(MARGIN, y - 9).lineTo(MARGIN + width, y - 9).strokeColor(RULE).lineWidth(0.6).stroke();
     doc.font('DossierSans').fontSize(7.5).fillColor(MUTED)
-      .text(`MédiLink - ${DOSSIER_TEMPLATE_VERSION} - v${metadata.version}`, MARGIN, y, { lineBreak: false });
+      .text(`Mely - ${DOSSIER_TEMPLATE_VERSION} - v${metadata.version}`, MARGIN, y, { lineBreak: false });
     doc.text(`${i - range.start + 1} / ${range.count}`, MARGIN + width - 45, y, { width: 45, align: 'right', lineBreak: false });
     doc.page.margins.bottom = originalBottomMargin;
   }

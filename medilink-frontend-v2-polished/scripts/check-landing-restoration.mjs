@@ -150,7 +150,7 @@ function normalizeEditorialPreviews(html, updated) {
     assert.ok(end > start, `${id}: preview has a matching closing tag`);
     const markup = html.slice(start, end);
     if (updated) {
-      assert.doesNotMatch(markup, /<figcaption\b|Interface MédiLink · Données de démonstration/, `${id}: requested preview captions removed`);
+      assert.doesNotMatch(markup, /<figcaption\b|Interface Mely · Données de démonstration/, `${id}: requested preview captions removed`);
       assert.match(markup, /<figure\b[^>]*aria-label="[^"]+"/, `${id}: preview retains its accessible name`);
       if (tag === 'figure') assert.match(matches[0][0], /aria-label="L’avancement de votre mission"/, `${id}: mission preview keeps its accessible name`);
       else assert.match(matches[0][0], /aria-label="Exemple du dossier partagé d’un remplacement"/, `${id}: shared dossier retains its accessible label`);
@@ -225,7 +225,7 @@ function normalizeDocumentsSection(html) {
   assert.ok(heading && heading.replace(/<[^>]+>/g, '').trim().length > 10, 'documents: meaningful visible section heading');
   const figures = [...markup.matchAll(/<figure class="ml-documents-preview ml-interface-preview ml-interface-preview--documents" aria-label="Le dossier du remplacement"(?: style="--ml-documents-preview-ratio:\d+\/\d+")?>[\s\S]*?<\/figure>/g)];
   assert.equal(figures.length, 1, 'documents: exactly one accessible interface preview');
-  assert.doesNotMatch(figures[0][0], /<figcaption\b|Interface MédiLink · Données de démonstration/, 'documents: requested preview caption removed');
+  assert.doesNotMatch(figures[0][0], /<figcaption\b|Interface Mely · Données de démonstration/, 'documents: requested preview caption removed');
 
   // Remove only the new section and its added separator; all surrounding markup remains compared verbatim.
   return html.slice(0, start) + html.slice(end).replace(separator, '');
@@ -335,7 +335,10 @@ for (const [path, file] of Object.entries(pages)) {
   for (const tag of ['nav', 'main', 'footer']) {
     const pattern = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`);
     let rendered = actual.match(pattern)?.[1] || '';
-    let expected = original.match(pattern)?.[1] || '';
+    // Keep the historical comparison strict, applying the rebrand only to the baseline.
+    let expected = (original.match(pattern)?.[1] || '')
+      .replaceAll('Médi<em>Link</em>', 'Me<em>ly</em>')
+      .replaceAll('MédiLink', 'Mely');
     if (tag === 'nav') {
       if (path === '/') {
         const removedLinks = /<a\b[^>]*href="#(?:matching|faq)"[^>]*>[\s\S]*?<\/a>/g;
@@ -382,7 +385,7 @@ for (const [path, file] of Object.entries(pages)) {
       rendered = normalizeDocumentsSection(rendered);
     }
     if (path === '/') {
-      assert.equal(normalize(rendered), normalize(expected), `${path}: original ${tag} preserved outside requested header links, process illustrations, interface previews and documents section`);
+      assert.equal(normalize(rendered), normalize(expected), `${path}: original ${tag} preserved outside the Mely rebrand, requested header links, process illustrations, interface previews and documents section`);
     }
   }
   const styles = html => [...html.matchAll(/<link\b[^>]*>/g)].map(match => match[0]).filter(tag => /rel="stylesheet"/.test(tag)).flatMap(tag => tag.match(/href="(\/landing-[^"]+\.css)"/)?.[1] || []);
@@ -392,7 +395,7 @@ for (const [path, file] of Object.entries(pages)) {
   assert.doesNotMatch(actual, /seo-launch-note|seo-resources|href="\/landing-seo\.css"/, `${path}: no SEO layout additions`);
   assert.match(actual, /href="\/landing-special\.js" as="script"/, `${path}: original reveal script queued by Next.js`);
   console.log(path === '/'
-    ? `PASS ${path}: original landing matches ${reference} outside requested header links, homepage illustrations, interface previews and documents section`
+    ? `PASS ${path}: original landing matches ${reference} outside the Mely rebrand, requested header links, homepage illustrations, interface previews and documents section`
     : `PASS ${path}: requested sections, demo actions, preserved photograph, responsive native screenshots with mobile phones and FAQ verified`);
 }
 for (const asset of originalAssets) {

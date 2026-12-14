@@ -231,7 +231,7 @@ function areaLabel(
 ) {
   if (area === 'candidate') return candidateAreaLabel(profile);
   if (area === 'establishment') return 'Espace établissement';
-  if (role === 'MEDILINK_SUPPORT') return 'Support MédiLink';
+  if (role === 'MEDILINK_SUPPORT') return 'Support Mely';
   return 'Administration';
 }
 
@@ -675,7 +675,7 @@ export function AppShell({
             onMouseEnter={() => warmRoute(userHomeHref)}
           >
             <span>
-              Medi<em>Link</em>
+              Me<em>ly</em>
             </span>
           </Link>
           {area !== 'admin' ? (
@@ -1061,7 +1061,7 @@ export function AppShell({
           <header className="topbar">
             <div className="topbar-title">
               <strong>{areaLabel(area, candidateProfile, user?.role)}</strong>
-              <div className="small">Plateforme MédiLink</div>
+              <div className="small">Plateforme Mely</div>
             </div>
           </header>
         ) : null}

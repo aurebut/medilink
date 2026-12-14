@@ -19,7 +19,7 @@ async function read(path, options = {}) {
 for (const path of publicPages) {
   const { response, html } = await read(path);
   assert.equal(response.status, 200, path);
-  assert.match(html, /<title>[^<]+ — MédiLink<\/title>/, `${path}: branded title`);
+  assert.match(html, /<title>[^<]+ — Mely<\/title>/, `${path}: branded title`);
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
   assert.ok(!titles.has(title), `${path}: unique title`);
   titles.add(title);
@@ -46,7 +46,7 @@ for (const path of publicPages) {
     const breadcrumb = schemas.find(schema => schema['@type'] === 'BreadcrumbList');
     assert.ok(article && breadcrumb, `${path}: article and breadcrumb`);
     assert.equal(article.url, `${site}${path}`);
-    assert.equal(article.author.name, 'Équipe MédiLink');
+    assert.equal(article.author.name, 'Équipe Mely');
     assert.match(html, new RegExp(`dateTime="${article.datePublished}"`, 'i'));
     assert.equal(breadcrumb.itemListElement.at(-1).item, article.url);
     assert.ok(!articleImages.has(article.image), `${path}: distinct article image`);

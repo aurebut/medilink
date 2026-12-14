@@ -133,7 +133,7 @@ export function ReplacementDossier({ applicationId, viewer, conversationId, paym
       if (!response.ok) throw new Error('Le justificatif de règlement n’est pas disponible. Réessayez depuis le suivi du paiement.');
       const url = URL.createObjectURL(await response.blob());
       const link = document.createElement('a');
-      link.href = url; link.download = `justificatif-medilink-${applicationId}.pdf`;
+      link.href = url; link.download = `justificatif-mely-${applicationId}.pdf`;
       document.body.appendChild(link); link.click(); link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
     });
@@ -319,8 +319,8 @@ export function ReplacementDossier({ applicationId, viewer, conversationId, paym
       {visibleRows.map((row) => {
         if (row.kind === 'PLATFORM_RECEIPT') return <li className="rd-document-row" data-kind="PLATFORM_RECEIPT" key={row.kind}>
           <span className="rd-document-icon" aria-hidden="true"><FileCheck2 size={21} strokeWidth={1.35} /></span>
-          <div className="rd-document-description"><span className="rd-document-name">Justificatif MediLink</span><span className="rd-status is-ready"><span />Émis après règlement</span></div>
-          <div className="rd-row-actions" role="group" aria-label="Actions : justificatif MediLink"><button className="rd-row-action" disabled={disabled} aria-label="Télécharger le justificatif MediLink" onClick={() => void downloadPaymentReceipt()}><ArrowDownToLine size={14} aria-hidden="true" /><span>{busy === 'payment-receipt' ? 'Chargement…' : 'Télécharger'}</span></button><a className="rd-row-action rd-more-action" href={`/${viewer === 'candidate' ? 'app' : 'establishment'}/billing`}>Mes règlements<ArrowUpRight size={14} aria-hidden="true" /></a></div>
+          <div className="rd-document-description"><span className="rd-document-name">Justificatif Mely</span><span className="rd-status is-ready"><span />Émis après règlement</span></div>
+          <div className="rd-row-actions" role="group" aria-label="Actions : justificatif Mely"><button className="rd-row-action" disabled={disabled} aria-label="Télécharger le justificatif Mely" onClick={() => void downloadPaymentReceipt()}><ArrowDownToLine size={14} aria-hidden="true" /><span>{busy === 'payment-receipt' ? 'Chargement…' : 'Télécharger'}</span></button><a className="rd-row-action rd-more-action" href={`/${viewer === 'candidate' ? 'app' : 'establishment'}/billing`}>Mes règlements<ArrowUpRight size={14} aria-hidden="true" /></a></div>
         </li>;
         const { kind, document } = row;
         const current = document && dossierDocumentIsCurrent(document, dossier);

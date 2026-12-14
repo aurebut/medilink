@@ -161,7 +161,7 @@ try {
   assert.deepEqual(forbiddenRequests, [], 'No unmocked backend or external request');
   // Validate the whole batch before replacing any public asset or its manifest.
   const manifest = {
-    description: 'Actual MédiLink application UI rendered with isolated fictional API fixtures. No screenshot-specific UI reconstruction or restyling.',
+    description: 'Actual Mely application UI rendered with isolated fictional API fixtures. No screenshot-specific UI reconstruction or restyling.',
     captureMethod: 'Playwright native PNG screenshot at deviceScaleFactor 2',
     capturedAt, timezone: 'Europe/Paris', locale: 'fr-FR', browser: await browser.version(),
     format: 'lossless WebP; native 2x image and downsampled 1x fallback',

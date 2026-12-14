@@ -248,7 +248,7 @@ try {
     const receipt = subject.locator('[data-kind="PLATFORM_RECEIPT"]');
     await receipt.waitFor();
     const downloadEvent = page.waitForEvent('download');
-    await receipt.getByRole('button', { name: 'Télécharger le justificatif MediLink', exact: true }).click();
+    await receipt.getByRole('button', { name: 'Télécharger le justificatif Mely', exact: true }).click();
     assert.equal(await (await downloadEvent).failure(), null);
     const type = role === 'candidate' ? 'candidate' : 'recruiter';
     assert.ok(requests.some(request => request.endpoint === `/conversations/c1/invoices/${type}.pdf`));

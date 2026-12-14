@@ -34,7 +34,7 @@ function Features({ items }: { items: string[][] }) {
 export default function PricingPage() {
   return <main id="main-content" className="pricing-main">
     <header className="pricing-intro">
-      <p className="pricing-eyebrow">Les tarifs MédiLink</p>
+      <p className="pricing-eyebrow">Les tarifs Mely</p>
       <h1>Le bon match.<br /><em>Le juste prix.</em></h1>
       <p>Gratuit pour les remplaçants.<br />Deux formules pour les médecins remplacés.</p>
     </header>
@@ -83,7 +83,7 @@ export default function PricingPage() {
       </div>
     </section>
 
-    <p className="pricing-note">Un match réussi, c’est un remplaçant trouvé pour votre mission.<br />Les frais MédiLink sont distincts de la rétrocession versée au médecin.</p>
+    <p className="pricing-note">Un match réussi, c’est un remplaçant trouvé pour votre mission.<br />Les frais Mely sont distincts de la rétrocession versée au médecin.</p>
     <p className="pricing-help">Envie de découvrir la plateforme ? <a href="/demo">Demander une démo <ArrowUpRight aria-hidden="true" /></a></p>
   </main>;
 }

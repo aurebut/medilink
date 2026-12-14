@@ -49,7 +49,7 @@ function ResetPasswordForm() {
     <AuthPage
       eyebrow="Sécurité"
       title="Nouveau mot de passe"
-      description="Définissez un mot de passe robuste pour protéger l'accès à votre espace MédiLink."
+      description="Définissez un mot de passe robuste pour protéger l'accès à votre espace Mely."
       onSubmit={submit}
       footer={(
         <Link href="/login" className="small">

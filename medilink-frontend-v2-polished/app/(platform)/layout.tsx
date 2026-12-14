@@ -13,9 +13,9 @@ import { AuthProvider } from '@/components/AuthProvider';
 
 export const metadata: Metadata = {
   robots: { index: false, follow: true },
-  title: 'MédiLink — Missions médicales courtes',
+  title: 'Mely — Missions médicales courtes',
   description:
-    'MédiLink centralise les missions courtes, candidatures, documents et suivi des rétrocessions entre établissements et professionnels de santé.',
+    'Mely centralise les missions courtes, candidatures, documents et suivi des rétrocessions entre établissements et professionnels de santé.',
 };
 
 export const viewport: Viewport = {

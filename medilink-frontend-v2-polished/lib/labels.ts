@@ -71,8 +71,8 @@ export function roleLabel(role?: UserRole, profile?: CandidateAgreement) {
     ESTABLISHMENT_ADMIN: 'Établissement - admin',
     ESTABLISHMENT_RECRUITER: 'Établissement - recruteur',
     ESTABLISHMENT_VIEWER: 'Établissement - lecture',
-    MEDILINK_ADMIN: 'Admin MédiLink',
-    MEDILINK_SUPPORT: 'Support MédiLink',
+    MEDILINK_ADMIN: 'Admin Mely',
+    MEDILINK_SUPPORT: 'Support Mely',
   };
   return role ? map[role] : '—';
 }

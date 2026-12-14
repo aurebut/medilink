@@ -235,7 +235,7 @@ export function PlatformSplash({ label = 'Préparation de votre espace' }: { lab
     <div className="platform-splash" role="status" aria-label={label}>
       <div className="platform-splash-panel">
         <div className="platform-splash-brand">
-          <span>Médi<em>Link</em></span>
+          <span>Me<em>ly</em></span>
         </div>
         <LoadingEmblem />
         <div className="platform-splash-copy">

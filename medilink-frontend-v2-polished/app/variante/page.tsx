@@ -31,7 +31,7 @@ export default function Page() {
             <div>
               <p className="label"><Activity aria-hidden="true" />Médecine générale</p>
               <h1>Le remplacement<br /> médical, <em>simplifié.</em></h1>
-              <p className="lead">MédiLink réunit médecins remplaçants et cabinets pour trouver, organiser et suivre chaque remplacement au même endroit.</p>
+              <p className="lead">Mely réunit médecins remplaçants et cabinets pour trouver, organiser et suivre chaque remplacement au même endroit.</p>
               <div className="actions"><Profiles /></div>
               <div className="contributors">
                 <div>{[sarah, claire, juliette].map(person => <Image key={person.src} src={person} width={40} height={40} alt="" />)}</div>
@@ -65,7 +65,7 @@ export default function Page() {
           <a href="/trouver-medecin-remplacant">Cabinet / médecin installé</a>
           <a href="/tarifs">Tarifs</a>
           <Link href="/guides">Guides pratiques</Link>
-          <span>© 2026 MédiLink</span>
+          <span>© 2026 Mely</span>
         </div>
       </footer>
     </>

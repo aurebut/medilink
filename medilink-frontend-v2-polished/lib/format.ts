@@ -45,7 +45,7 @@ export function formatCompensation({
   return formatMoney(compensationAmount, compensationCurrency || 'EUR');
 }
 
-export function initials(first?: string | null, last?: string | null, fallback = 'ML') {
+export function initials(first?: string | null, last?: string | null, fallback = 'M') {
   const a = first?.[0] || '';
   const b = last?.[0] || '';
   return (a + b || fallback).toUpperCase();

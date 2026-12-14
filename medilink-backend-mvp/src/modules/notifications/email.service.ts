@@ -78,7 +78,7 @@ export class EmailService {
       }
       if (this.resend) {
         const result = await this.resend.emails.send({
-          from: this.config.get<string>('EMAIL_FROM') || 'MédiLink <no-reply@example.com>',
+          from: this.config.get<string>('EMAIL_FROM') || 'Mely <no-reply@example.com>',
           to: params.to,
           subject: params.subject,
           html: params.html,
@@ -131,11 +131,11 @@ export class EmailService {
     return this.sendEmail({
       userId: params.userId,
       to: params.to,
-      subject: 'Dossier de remplacement médical — MédiLink',
+      subject: 'Dossier de remplacement médical — Mely',
       type: 'replacement_dossier.sent',
       html: this.wrapInLayout('Dossier de remplacement', `<h1>Dossier de remplacement médical</h1>
         <p>Bonjour ${this.escapeHtml(params.recipientName)},</p>
-        <p>Vous trouverez en pièces jointes les documents sélectionnés par votre interlocuteur sur MédiLink.</p>
+        <p>Vous trouverez en pièces jointes les documents sélectionnés par votre interlocuteur sur Mely.</p>
         ${params.message ? `<p style="white-space:pre-line">${this.escapeHtml(params.message)}</p>` : ''}
         <p>Cet envoi ne constitue ni un accusé de réception, ni une signature, ni une autorisation de remplacement. Les démarches requises auprès du conseil de l’Ordre restent à vérifier par les médecins concernés.</p>`, params.createdAt),
       attachments: params.attachments,
@@ -278,7 +278,7 @@ export class EmailService {
           <tr>
             <td style="padding: 40px 48px 32px 48px; text-align: center;">
               <span style="font-family: 'DM Sans', sans-serif; font-size: 26px; font-weight: 500; color: #0B1929; letter-spacing: -0.5px;">
-                Médi<span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #0E8A7A; font-size: 29px; margin-left: 1px;">Link</span>
+                Me<span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #0E8A7A; font-size: 29px; margin-left: 1px;">ly</span>
               </span>
             </td>
           </tr>
@@ -300,8 +300,8 @@ export class EmailService {
           <!-- Footer -->
           <tr>
             <td style="padding: 32px 48px 40px 48px; text-align: center; font-size: 13px; color: #6A7A92; line-height: 1.6; font-family: 'DM Sans', sans-serif;">
-              <p style="margin: 0 0 8px 0;">Vous recevez cet e-mail dans le cadre de votre activité sur MédiLink.</p>
-              <p style="margin: 0 0 16px 0;">© ${generatedAt.getFullYear()} MédiLink. Tous droits réservés.</p>
+              <p style="margin: 0 0 8px 0;">Vous recevez cet e-mail dans le cadre de votre activité sur Mely.</p>
+              <p style="margin: 0 0 16px 0;">© ${generatedAt.getFullYear()} Mely. Tous droits réservés.</p>
               <p style="margin: 0;">
                 <a href="${this.getFrontendUrl()}" style="color: #0E8A7A; text-decoration: none; font-weight: 600;">Accéder à la plateforme</a>
               </p>
@@ -324,7 +324,7 @@ export class EmailService {
     const bodyHtml = `
       <h1 style="font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 700; color: #0B1929; margin-top: 0; margin-bottom: 16px; letter-spacing: -0.5px;">Confirmez votre adresse email</h1>
       <p style="font-size: 15px; line-height: 1.6; color: #0F1E32; margin-top: 0; margin-bottom: 24px;">
-        Bienvenue sur <strong>MédiLink</strong> ! Nous sommes ravis de vous compter parmi nous.
+        Bienvenue sur <strong>Mely</strong> ! Nous sommes ravis de vous compter parmi nous.
         Pour finaliser votre inscription et activer pleinement votre compte, veuillez confirmer votre adresse email en cliquant sur le bouton ci-dessous.
       </p>
       <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 30px;">
@@ -346,8 +346,8 @@ export class EmailService {
       userId,
       to,
       type: 'auth.verify_email',
-      subject: 'Confirmez votre email MédiLink',
-      html: this.wrapInLayout('Confirmez votre email MédiLink', bodyHtml),
+      subject: 'Confirmez votre email Mely',
+      html: this.wrapInLayout('Confirmez votre email Mely', bodyHtml),
     });
   }
 
@@ -358,7 +358,7 @@ export class EmailService {
     const bodyHtml = `
       <h1 style="font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 700; color: #0B1929; margin-top: 0; margin-bottom: 16px; letter-spacing: -0.5px;">Réinitialisation de votre mot de passe</h1>
       <p style="font-size: 15px; line-height: 1.6; color: #0F1E32; margin-top: 0; margin-bottom: 24px;">
-        Vous avez demandé la réinitialisation du mot de passe de votre compte MédiLink.
+        Vous avez demandé la réinitialisation du mot de passe de votre compte Mely.
         Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe. Ce lien expire dans 1 heure.
       </p>
       <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 30px;">
@@ -379,7 +379,7 @@ export class EmailService {
       userId,
       to,
       type: 'auth.reset_password',
-      subject: 'Réinitialisation de votre mot de passe MédiLink',
+      subject: 'Réinitialisation de votre mot de passe Mely',
       html: this.wrapInLayout('Réinitialisation de votre mot de passe', bodyHtml),
     });
   }
@@ -388,7 +388,7 @@ export class EmailService {
     const bodyHtml = `
       <h1 style="font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 700; color: #0B1929; margin-top: 0; margin-bottom: 16px; letter-spacing: -0.5px;">Votre mot de passe a été modifié</h1>
       <p style="font-size: 15px; line-height: 1.6; color: #0F1E32; margin-top: 0; margin-bottom: 24px;">
-        Nous vous informons que le mot de passe de votre compte MédiLink a été modifié avec succès.
+        Nous vous informons que le mot de passe de votre compte Mely a été modifié avec succès.
       </p>
       <p style="font-size: 13px; line-height: 1.6; color: #B42318; margin-top: 0; margin-bottom: 0; background-color: #FEF2F2; border-radius: 8px; padding: 16px; border: 1px solid rgba(180, 35, 24, 0.15); font-family: 'DM Sans', sans-serif;">
         <strong>Important :</strong> Si vous n'êtes pas à l'origine de cette modification, veuillez contacter immédiatement notre équipe d'assistance pour sécuriser votre compte.
@@ -399,7 +399,7 @@ export class EmailService {
       userId,
       to,
       type: 'auth.password_changed',
-      subject: 'Modification de votre mot de passe MédiLink',
+      subject: 'Modification de votre mot de passe Mely',
       html: this.wrapInLayout('Modification de votre mot de passe', bodyHtml),
     });
   }
@@ -432,9 +432,9 @@ export class EmailService {
       to,
       type: 'message.new',
       subject: this.subjectText(context.workflowAction
-        ? `${context.workflowAction} - MédiLink`
-        : `Nouveau message de ${senderName} - MédiLink`),
-      html: this.wrapInLayout('Nouveau message sur MédiLink', bodyHtml),
+        ? `${context.workflowAction} - Mely`
+        : `Nouveau message de ${senderName} - Mely`),
+      html: this.wrapInLayout('Nouveau message sur Mely', bodyHtml),
     });
   }
 
@@ -543,7 +543,7 @@ export class EmailService {
       userId,
       to,
       type: 'document.status_changed',
-      subject: `${approved ? 'Document validé' : 'Document refusé'} - MédiLink`,
+      subject: `${approved ? 'Document validé' : 'Document refusé'} - Mely`,
       html: this.wrapInLayout('Statut de votre document mis à jour', bodyHtml),
     });
   }

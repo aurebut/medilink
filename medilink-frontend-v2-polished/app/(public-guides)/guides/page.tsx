@@ -21,6 +21,6 @@ export default function GuidesPage() {
       <div className="guide-collection-heading"><span className="guide-collection-number" aria-hidden="true">0{index + 1}</span><div><h2 id={`${collection.id}-title`}>{collection.title}</h2><p>{collection.description}</p></div></div>
       <div className="editorial-grid">{guides.filter(guide => collection.topics.includes(guide.topic)).map(guide => <GuideCard guide={guide} key={guide.slug} />)}</div>
     </section>)}
-    <aside className="guide-editorial-note"><strong>Des ressources pour préparer vos échanges.</strong><p>Les guides sont rédigés par l’équipe MédiLink. Les sujets réglementaires renvoient vers l’Ordre des médecins et l’Assurance Maladie ; les exemples sont signalés comme fictifs. Retrouvez les sources et la date de mise à jour dans chaque article.</p></aside>
+    <aside className="guide-editorial-note"><strong>Des ressources pour préparer vos échanges.</strong><p>Les guides sont rédigés par l’équipe Mely. Les sujets réglementaires renvoient vers l’Ordre des médecins et l’Assurance Maladie ; les exemples sont signalés comme fictifs. Retrouvez les sources et la date de mise à jour dans chaque article.</p></aside>
   </main>;
 }

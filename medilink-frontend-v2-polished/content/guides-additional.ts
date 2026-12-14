@@ -51,7 +51,7 @@ export const additionalGuides: Guide[] = [
       { question: 'Puis-je proposer seulement une partie des dates ?', answer: 'Vous pouvez préciser les jours que vous êtes en mesure de couvrir et demander si une couverture partielle convient. Le cabinet reste libre de retenir une autre organisation.' },
     ],
     related: ['retrocession-remplacement-medecine-generale', 'contrat-remplacement-medical-points-a-verifier', 'premier-remplacement-medical-checklist'],
-    cta: { label: 'Préparer mon profil remplaçant', href: '/register?type=candidate', text: 'Renseignez vos disponibilités et vos critères pour préparer vos prochaines candidatures sur MédiLink.' },
+    cta: { label: 'Préparer mon profil remplaçant', href: '/register?type=candidate', text: 'Renseignez vos disponibilités et vos critères pour préparer vos prochaines candidatures sur Mely.' },
   },
   {
     slug: 'contrat-remplacement-medical-points-a-verifier',
@@ -86,12 +86,12 @@ export const additionalGuides: Guide[] = [
       ] },
       { id: 'signature', title: '6. Conserver le contrat et vérifier les formalités', paragraphs: [
         'L’Ordre rappelle qu’un contrat signé doit être communiqué au conseil départemental, quelle que soit la durée du remplacement. Vérifiez les démarches adaptées à la situation avec le cabinet et le conseil concerné.',
-        'Conservez un exemplaire facilement retrouvable, ainsi que les pièces nécessaires aux formalités. Dans MédiLink, la proposition liée à une mission récapitule des modalités : son acceptation ne se substitue pas au contrat de remplacement ni aux démarches ordinales.',
+        'Conservez un exemplaire facilement retrouvable, ainsi que les pièces nécessaires aux formalités. Dans Mely, la proposition liée à une mission récapitule des modalités : son acceptation ne se substitue pas au contrat de remplacement ni aux démarches ordinales.',
       ], sources: [ordre] },
     ],
     faq: [
       { question: 'Où trouver un modèle de contrat de remplacement médical ?', answer: 'Sur la page « Modèles de contrats » du Conseil national de l’Ordre des médecins, citée dans ce guide. Choisissez le modèle correspondant au statut du remplaçant.' },
-      { question: 'L’accord dans MédiLink suffit-il pour commencer ?', answer: 'L’acceptation d’une proposition sur la plateforme ne remplace pas le contrat ni les formalités ordinales. Vérifiez votre dossier avec le cabinet avant le début du remplacement.' },
+      { question: 'L’accord dans Mely suffit-il pour commencer ?', answer: 'L’acceptation d’une proposition sur la plateforme ne remplace pas le contrat ni les formalités ordinales. Vérifiez votre dossier avec le cabinet avant le début du remplacement.' },
     ],
     related: ['retrocession-remplacement-medecine-generale', 'premier-remplacement-medical-checklist', 'accueillir-medecin-remplacant-cabinet'],
     cta: { label: 'Découvrir le parcours remplaçant', href: '/remplacement-medical', text: 'Préparez votre profil et retrouvez les échanges administratifs liés à vos candidatures.' },
@@ -188,6 +188,6 @@ export const additionalGuides: Guide[] = [
       { question: 'Faut-il refaire tout le brief pour un remplacement régulier ?', answer: 'Vous pouvez réutiliser la trame, en vérifiant les dates, les contacts, les accès et les changements d’organisation. Une version datée aide chacun à retrouver la bonne information.' },
     ],
     related: ['annonce-remplacement-medical-cabinet', 'contrat-remplacement-medical-points-a-verifier', 'premier-remplacement-medical-checklist'],
-    cta: { label: 'Créer mon espace cabinet', href: '/register?type=establishment', text: 'Préparez votre besoin et centralisez les échanges administratifs liés à vos remplacements dans MédiLink.' },
+    cta: { label: 'Créer mon espace cabinet', href: '/register?type=establishment', text: 'Préparez votre besoin et centralisez les échanges administratifs liés à vos remplacements dans Mely.' },
   },
 ];

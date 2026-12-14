@@ -4,7 +4,7 @@ import type { FormEventHandler, ReactNode } from 'react';
 function AuthBrand({ compact = false }: { compact?: boolean }) {
   return (
     <Link className={`auth-brand ${compact ? 'auth-brand-compact' : ''}`} href="/">
-      <span className="auth-brand-name">Médi<em>Link</em></span>
+      <span className="auth-brand-name">Me<em>ly</em></span>
     </Link>
   );
 }
@@ -27,7 +27,7 @@ export function AuthPage({
   return (
     <main className="auth-page">
       <div className="auth-shell">
-        <section className="auth-intro" aria-label="À propos de MédiLink">
+        <section className="auth-intro" aria-label="À propos de Mely">
           <AuthBrand />
           <div className="auth-intro-copy">
             <span className="auth-kicker">La relève médicale, simplement</span>

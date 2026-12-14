@@ -57,7 +57,7 @@ export default function RegisterPage() {
 
   return (
     <AuthPage
-      eyebrow="Bienvenue sur MédiLink"
+      eyebrow="Bienvenue sur Mely"
       title="Créer un compte"
       description="Rejoignez la plateforme pensée pour les remplacements en médecine générale."
       onSubmit={submit}

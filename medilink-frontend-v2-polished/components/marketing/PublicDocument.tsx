@@ -19,7 +19,7 @@ function PublicNavigation({ variant }: { variant: PublicVariant }) {
   const cabinet = variant === 'establishment';
   const action = { href: cabinet ? '/register?type=establishment' : '/register?type=candidate', label: cabinet ? 'Créer mon espace' : 'Créer mon profil' };
   return <nav aria-label="Navigation principale">
-    <a className="nav-logo" href="/" aria-label="MédiLink — Accueil">Médi<em>Link</em></a>
+    <a className="nav-logo" href="/" aria-label="Mely — Accueil">Me<em>ly</em></a>
     <div className="nav-links">{links.map(link => <a className="nav-link" href={link.href} key={link.href}>{link.label}</a>)}</div>
     <div className="nav-right"><a className="btn btn-ghost" href="/login">Se connecter</a><a className="btn btn-primary" href={action.href}>{action.label}</a></div>
     <button type="button" className="nav-mobile-toggle" aria-expanded="false" aria-controls="mobileNavigation"><span className="sr-only">Ouvrir le menu</span><span aria-hidden="true" className="menu-bars"><i /><i /><i /></span></button>
@@ -29,11 +29,11 @@ function PublicNavigation({ variant }: { variant: PublicVariant }) {
 
 function PublicFooter() {
   return <footer><div className="footer-inner"><div className="footer-top">
-    <div className="footer-brand"><strong>Médi<em>Link</em></strong><p>Médecins remplaçants et cabinets : préparez vos remplacements en médecine générale, partout en France.</p></div>
+    <div className="footer-brand"><strong>Me<em>ly</em></strong><p>Médecins remplaçants et cabinets : préparez vos remplacements en médecine générale, partout en France.</p></div>
     <div className="footer-col"><h2>Médecin remplaçant</h2><a href="/remplacement-medical">Préparer mes remplacements</a><a href="/register?type=candidate">Créer mon profil</a><a href="/search">Consulter les missions</a></div>
     <div className="footer-col"><h2>Cabinet médical</h2><a href="/trouver-medecin-remplacant">Trouver un médecin remplaçant</a><a href="/register?type=establishment">Créer mon espace</a><a href="/demo">Demander une démo</a></div>
     <div className="footer-col"><h2>Ressources</h2><a href="/guides">Tous les guides</a><a href="/guides/premier-remplacement-medical-checklist">Premier remplacement</a><a href="/guides/annonce-remplacement-medical-cabinet">Rédiger une annonce</a></div>
-  </div><div className="footer-bottom"><span>© 2026 MédiLink</span><span>Remplacements médicaux · France</span></div></div></footer>;
+  </div><div className="footer-bottom"><span>© 2026 Mely</span><span>Remplacements médicaux · France</span></div></div></footer>;
 }
 
 export function PublicDocument({ variant, children }: { variant: PublicVariant; children: ReactNode }) {

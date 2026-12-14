@@ -35,7 +35,7 @@ for filename, (page_count, required, signatures) in expected.items():
         assert signature_pages[0].count("Signature manuscrite") == signatures
     if "contrat-" in filename:
         for text in texts:
-            body_lines = [line for line in text.splitlines() if line.strip() and not line.startswith("MédiLink") and not re.fullmatch(r"\d+ / \d+", line.strip())]
+            body_lines = [line for line in text.splitlines() if line.strip() and not line.startswith("Mely") and not re.fullmatch(r"\d+ / \d+", line.strip())]
             assert not body_lines[-1].startswith("Article "), (filename, "Heading separated from its first paragraph")
         assert "Aucune clause de non-réinstallation" in full
         assert "80 % des honoraires" in full

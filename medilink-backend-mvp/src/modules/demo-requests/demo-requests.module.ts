@@ -68,7 +68,7 @@ export class DemoRequestsService {
         ['Demande', dto.message || 'Non renseignée'],
       ];
       for (const to of recipients) {
-        await this.email.sendEmail({ to, subject: 'Nouvelle demande de démo MédiLink', type: 'DEMO_REQUEST',
+        await this.email.sendEmail({ to, subject: 'Nouvelle demande de démo Mely', type: 'DEMO_REQUEST',
           html: `<h1>Nouvelle demande de démo</h1>${rows.map(([label, value]) => `<p><strong>${label}</strong><br>${escapeHtml(value).replace(/\n/g, '<br>')}</p>`).join('')}`,
         });
       }

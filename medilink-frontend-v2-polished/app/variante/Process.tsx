@@ -8,7 +8,7 @@ const stages = [
     key: 'criteria',
     label: 'Matchez',
     title: 'Trouvez le bon accord.',
-    text: 'MédiLink rapproche les médecins et les cabinets selon leurs dates, leur secteur et leurs conditions d’exercice.',
+    text: 'Mely rapproche les médecins et les cabinets selon leurs dates, leur secteur et leurs conditions d’exercice.',
     detail: 'Échangez ensuite sur le rythme des consultations et la rétrocession avant de confirmer le remplacement.',
   },
   {

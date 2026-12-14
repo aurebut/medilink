@@ -12,7 +12,7 @@ import juliette from '@/public/landing-assets/temoignage-juliette-moreau.png';
 
 function MissionExample() {
   return (
-    <a className="booking" href="#plateforme" aria-label="Exemple de remplacement confirmé. Découvrir MédiLink en pratique.">
+    <a className="booking" href="#plateforme" aria-label="Exemple de remplacement confirmé. Découvrir Mely en pratique.">
       <span className="booking-info">
         <span className="date"><strong>14</strong>Sept.</span>
         <span>
@@ -38,7 +38,7 @@ export default function Page() {
             <div className="headline">
               <p className="label">Médecine générale</p>
               <h1 id="headline">Le remplacement<br /> médical, <em>simplifié.</em></h1>
-              <p className="lead">MédiLink réunit médecins remplaçants et cabinets pour trouver, préparer et suivre chaque remplacement au même endroit.</p>
+              <p className="lead">Mely réunit médecins remplaçants et cabinets pour trouver, préparer et suivre chaque remplacement au même endroit.</p>
               <div className="actions"><Profiles /></div>
               <div className="contributors">
                 <div>{[sarah, claire, juliette].map(person => <Image key={person.src} src={person} width={36} height={36} alt="" />)}</div>
@@ -73,7 +73,7 @@ export default function Page() {
           <a href="/trouver-medecin-remplacant">Cabinet / médecin installé</a>
           <a href="/tarifs">Tarifs</a>
           <Link href="/guides">Guides pratiques</Link>
-          <span>© 2026 MédiLink</span>
+          <span>© 2026 Mely</span>
         </div>
       </footer>
     </>

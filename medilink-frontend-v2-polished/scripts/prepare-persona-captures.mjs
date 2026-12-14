@@ -169,7 +169,7 @@ const manifest = previousManifest ? {
   // Preserve untouched entries, their order, and global provenance verbatim.
   assets: previousManifest.assets.map(asset => encoded.find(item => captureKey(item.asset) === captureKey(asset))?.asset ?? asset),
 } : {
-  description: 'Actual MédiLink application UI captured through CUA with fictional API fixtures. No screenshot-specific UI restyling or reconstruction.',
+  description: 'Actual Mely application UI captured through CUA with fictional API fixtures. No screenshot-specific UI restyling or reconstruction.',
   captureMethod: 'CUA browser screenshot',
   format: 'lossless WebP conversion; native source dimensions',
   source: 'scripts/prepare-persona-captures.mjs',

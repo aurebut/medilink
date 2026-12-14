@@ -29,7 +29,7 @@ export default function Walkthrough({ initialPreview = 'messages' }: { initialPr
   return (
     <section className="wrap flow" id="plateforme" aria-labelledby="platform-title">
       <p className="label">La plateforme</p>
-      <h2 id="platform-title">MédiLink <em>en pratique.</em></h2>
+      <h2 id="platform-title">Mely <em>en pratique.</em></h2>
       <div className="phone-switch" role="group" aria-label="Écrans de la plateforme">
         {steps.map(({ image, label }, index) => (
           <button key={image} aria-pressed={index === active} aria-controls={image} onClick={() => setActive(index)}>
@@ -78,7 +78,7 @@ export default function Walkthrough({ initialPreview = 'messages' }: { initialPr
                     </div>
                   </div>
                   {image === 'documents' && <span className="phone-hint">Faites défiler le dossier dans l’écran.</span>}
-                  <figcaption>Aperçu de MédiLink · Données fictives</figcaption>
+                  <figcaption>Aperçu de Mely · Données fictives</figcaption>
                 </figure>
               </div>
             </div>

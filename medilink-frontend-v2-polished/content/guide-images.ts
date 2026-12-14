@@ -11,12 +11,12 @@ export const guideImages = {
   annonce: {
     src: '/guide-assets/annonce-remplacement-cabinet.webp',
     alt: 'Portrait illustré d’une médecin au cabinet.',
-    credit: 'Illustration MédiLink, générée par IA.',
+    credit: 'Illustration Mely, générée par IA.',
   },
   choisir: {
     src: '/guide-assets/choisir-remplacement-medecine-generale.webp',
     alt: 'Illustration de deux médecins échangeant au cabinet.',
-    credit: 'Illustration MédiLink, générée par IA.',
+    credit: 'Illustration Mely, générée par IA.',
   },
   contrat: {
     src: '/guide-assets/contrat-remplacement-medical.webp',
@@ -27,11 +27,11 @@ export const guideImages = {
   retrocession: {
     src: '/guide-assets/retrocession-remplacement-medical.webp',
     alt: 'Portrait illustré d’une médecin dans son espace de travail.',
-    credit: 'Illustration MédiLink, générée par IA.',
+    credit: 'Illustration Mely, générée par IA.',
   },
   accueil: {
     src: '/guide-assets/accueillir-medecin-remplacant.webp',
     alt: 'Illustration d’une consultation dans un cabinet de médecine générale.',
-    credit: 'Illustration MédiLink.',
+    credit: 'Illustration Mely.',
   },
 } satisfies Record<string, GuideImage>;

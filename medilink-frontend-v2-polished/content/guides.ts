@@ -30,7 +30,7 @@ export const guides: Guide[] = [
       { id: 'documents', title: '3. Préparer les documents avant de commencer', paragraphs: [
         'Le contrat de remplacement doit être signé et transmis au conseil départemental de l’Ordre. Les pages officielles ci-dessous orientent vers les modèles et les démarches à suivre selon votre situation.',
         'Rassemblez les justificatifs demandés par le cabinet dans un dossier facile à retrouver. Vérifiez les dates de validité et identifiez votre interlocuteur si une pièce doit être actualisée. Relisez le dernier accord sur les dates, les horaires et les conditions pour éviter de préparer votre arrivée à partir d’un ancien échange.',
-        'Une proposition acceptée dans MédiLink récapitule les modalités convenues. Elle ne remplace pas le contrat de remplacement ni les démarches ordinales.',
+        'Une proposition acceptée dans Mely récapitule les modalités convenues. Elle ne remplace pas le contrat de remplacement ni les démarches ordinales.',
       ], checklist: ['Justificatif de votre situation professionnelle.', 'Licence et autorisation si votre situation les exige.', 'Attestation d’assurance à jour.', 'Contrat signé et formalités vérifiées avec le titulaire.', 'Coordonnées utiles pour le premier jour.'], sources: [ordre, ameli], links: [{ label: 'Relire les points essentiels du contrat de remplacement', url: '/guides/contrat-remplacement-medical-points-a-verifier' }] },
       { id: 'arrivee', title: '4. Organiser la prise en main du cabinet', paragraphs: [
         'Prévoyez un échange avant la première consultation. Comment entre-t-on dans les locaux ? Où se trouve le matériel ? Comment joindre le secrétariat ? Quel est le fonctionnement des rendez-vous et des appels ? Un bref tour du cabinet peut faire apparaître des questions que l’annonce ne couvrait pas.',
@@ -38,7 +38,7 @@ export const guides: Guide[] = [
       ] },
       { id: 'depart', title: '5. Préparer aussi la fin du remplacement', paragraphs: [
         'Convenez dès le départ du moment où vous ferez le point avec le titulaire. Pour le suivi organisationnel, notez les éléments terminés, les actions encore ouvertes et leur échéance. Les transmissions cliniques suivent les procédures du cabinet.',
-        'Avant de partir, vérifiez la restitution du matériel et le devenir de vos accès. Retrouvez les modalités de règlement convenues et l’interlocuteur chargé du décompte. Votre dossier de mission MédiLink permet de conserver le fil des échanges administratifs autour du remplacement.',
+        'Avant de partir, vérifiez la restitution du matériel et le devenir de vos accès. Retrouvez les modalités de règlement convenues et l’interlocuteur chargé du décompte. Votre dossier de mission Mely permet de conserver le fil des échanges administratifs autour du remplacement.',
       ] },
     ],
     related: ['choisir-remplacement-medecine-generale', 'contrat-remplacement-medical-points-a-verifier', 'accueillir-medecin-remplacant-cabinet'],
@@ -72,7 +72,7 @@ export const guides: Guide[] = [
       { id: 'suite', title: '5. Passer de l’annonce à un remplacement préparé', paragraphs: [
         'À réception d’une candidature, vérifiez d’abord la période proposée et les questions du médecin. Une réponse courte mais précise facilite la suite : jours compatibles, informations manquantes et moment possible pour un échange.',
         'Avant le début du remplacement, vérifiez avec le remplaçant les justificatifs, le contrat et les formalités auprès de l’Ordre correspondant à sa situation. Conservez une version commune des conditions retenues.',
-        'Dans MédiLink, vous pouvez préparer votre besoin depuis l’espace cabinet, puis retrouver les candidatures et les échanges liés à la mission. La publication d’une annonce ne garantit pas la réception d’une candidature.',
+        'Dans Mely, vous pouvez préparer votre besoin depuis l’espace cabinet, puis retrouver les candidatures et les échanges liés à la mission. La publication d’une annonce ne garantit pas la réception d’une candidature.',
       ], sources: [ordre] },
     ],
     related: ['accueillir-medecin-remplacant-cabinet', 'retrocession-remplacement-medecine-generale', 'contrat-remplacement-medical-points-a-verifier'],

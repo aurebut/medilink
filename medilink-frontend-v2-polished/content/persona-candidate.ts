@@ -20,7 +20,7 @@ export const candidateLanding = `
           <header class="section-head">
             <div class="section-kicker">01 · Trouver votre mission</div>
             <h2 class="section-h" id="parcours-title">Des offres sélectionnées <em>pour vous.</em></h2>
-            <p class="section-sub">MédiLink rapproche les missions de votre profil et de vos préférences. Vous pouvez aussi explorer les annonces avec la recherche avancée.</p>
+            <p class="section-sub">Mely rapproche les missions de votre profil et de vos préférences. Vous pouvez aussi explorer les annonces avec la recherche avancée.</p>
           </header>
           <ul class="persona-benefits">
             <li><h3>Votre profil comme point de départ</h3><p>Votre spécialité, votre niveau d’exercice et vos villes préférées orientent l’ordre des missions proposées.</p></li>
@@ -28,7 +28,7 @@ export const candidateLanding = `
             <li><h3>La liberté d’affiner</h3><p>Filtrez par ville, spécialité, type de mission, niveau requis, date ou rétrocession. Précisez aussi le secteur, la patientèle, le logiciel et la présence d’un secrétariat.</p></li>
           </ul>
         </div>
-        ${interfacePreview('search', 'persona-screen reveal', 'La recherche de missions MédiLink avec des données de démonstration', 'Recherche MédiLink : filtres et offres de remplacement présentant les conditions de chaque mission. Données fictives.', 'screenshot')}
+        ${interfacePreview('search', 'persona-screen reveal', 'La recherche de missions Mely avec des données de démonstration', 'Recherche Mely : filtres et offres de remplacement présentant les conditions de chaque mission. Données fictives.', 'screenshot')}
       </div>
 
       <div class="persona-feature-row persona-feature-row--reverse">
@@ -45,7 +45,7 @@ export const candidateLanding = `
             <li><h3>Les détails qui facilitent l’arrivée</h3><p>Consultez les indications d’accès, le parking et la possibilité d’un logement lorsqu’ils sont précisés dans l’offre.</p></li>
           </ul>
         </div>
-        ${interfacePreview('offer', 'persona-screen reveal', 'Une carte d’offre MédiLink avec des données de démonstration', 'Carte d’une offre de remplacement MédiLink : photo du cabinet, dates et conditions de la mission. Données fictives.', 'screenshot')}
+        ${interfacePreview('offer', 'persona-screen reveal', 'Une carte d’offre Mely avec des données de démonstration', 'Carte d’une offre de remplacement Mely : photo du cabinet, dates et conditions de la mission. Données fictives.', 'screenshot')}
       </div>
     </div>
   </section>
@@ -64,7 +64,7 @@ export const candidateLanding = `
           <li><h3>Gardez le fil</h3><p>Retrouvez les échanges et les conditions convenues au même endroit, avant et pendant la mission.</p></li>
         </ul>
       </div>
-      ${interfacePreview('messages', 'persona-screen reveal', 'La conversation liée au remplacement', 'Messagerie MédiLink entre le médecin titulaire et la remplaçante : échanges et proposition de remplacement. Données fictives.', 'screenshot')}
+      ${interfacePreview('messages', 'persona-screen reveal', 'La conversation liée au remplacement', 'Messagerie Mely entre le médecin titulaire et la remplaçante : échanges et proposition de remplacement. Données fictives.', 'screenshot')}
     </div>
   </section>
 
@@ -83,7 +83,7 @@ export const candidateLanding = `
         </ul>
         <a class="btn btn-primary persona-demo-link" href="/demo">Demander une démo</a>
       </div>
-      ${interfacePreview('documents', 'persona-screen reveal', 'L’espace partagé des documents du remplacement', 'Dossier MédiLink : contrat de remplacement, courrier à l’Ordre et justificatifs réunis avec leur statut et leurs actions. Données fictives.', 'screenshot')}
+      ${interfacePreview('documents', 'persona-screen reveal', 'L’espace partagé des documents du remplacement', 'Dossier Mely : contrat de remplacement, courrier à l’Ordre et justificatifs réunis avec leur statut et leurs actions. Données fictives.', 'screenshot')}
     </div>
   </section>
 
@@ -94,7 +94,7 @@ export const candidateLanding = `
         <details class="faq-item reveal"><summary>Comment les missions « pour vous » sont-elles sélectionnées ?</summary><div class="faq-answer">Les missions proposées sont classées selon les informations de votre profil : ville, spécialité, niveau d’exercice, patientèle, logiciels, types de mission acceptés et rétrocession souhaitée. Comparez ensuite les dates et les horaires de l’offre avec vos disponibilités. Vous restez libre de candidater et d’utiliser la recherche avancée.</div></details>
         <details class="faq-item reveal"><summary>Quelles informations puis-je consulter avant de candidater ?</summary><div class="faq-answer">L’offre présente les informations renseignées par le médecin : lieu, dates, horaires, niveau requis, rétrocession, secteur, patientèle, logiciel et organisation du cabinet. Les précisions sur le secrétariat, l’équipe, le matériel, l’accès ou le logement y figurent lorsqu’elles sont disponibles.</div></details>
         <details class="faq-item reveal"><summary>Quand puis-je échanger avec le médecin ?</summary><div class="faq-answer">Une conversation est créée dans le cadre de votre candidature. Vous pouvez y poser vos questions, préciser les conditions et répondre à la proposition du médecin avant de confirmer le remplacement.</div></details>
-        <details class="faq-item reveal"><summary>Quels documents puis-je générer dans MédiLink ?</summary><div class="faq-answer">Pour un remplacement en exercice libéral individuel, vous pouvez préparer un contrat et un courrier destiné à l’Ordre à partir des informations du dossier. Les documents générés sont à relire et le contrat reste à signer. Les justificatifs professionnels sont à importer dans l’espace dédié.</div></details>
+        <details class="faq-item reveal"><summary>Quels documents puis-je générer dans Mely ?</summary><div class="faq-answer">Pour un remplacement en exercice libéral individuel, vous pouvez préparer un contrat et un courrier destiné à l’Ordre à partir des informations du dossier. Les documents générés sont à relire et le contrat reste à signer. Les justificatifs professionnels sont à importer dans l’espace dédié.</div></details>
         <details class="faq-item reveal"><summary>Dois-je renvoyer mes justificatifs à chaque candidature ?</summary><div class="faq-answer">Votre profil permet de déposer vos justificatifs professionnels. Les pièces autorisées sont accessibles au cabinet dans le cadre de votre candidature. Le dossier partagé rassemble ensuite les documents propres au remplacement, leurs versions et l’historique des transmissions.</div></details>
       </div>
     </div>

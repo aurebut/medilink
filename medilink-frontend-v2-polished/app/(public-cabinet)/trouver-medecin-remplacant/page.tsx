@@ -3,7 +3,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata(
   'Trouver un médecin remplaçant pour votre cabinet',
-  'Trouvez un médecin remplaçant, partagez les documents et suivez les comptes rendus et la rétrocession. Découvrez les tarifs MédiLink et demandez une démo.',
+  'Trouvez un médecin remplaçant, partagez les documents et suivez les comptes rendus et la rétrocession. Découvrez les tarifs Mely et demandez une démo.',
   '/trouver-medecin-remplacant',
 );
 

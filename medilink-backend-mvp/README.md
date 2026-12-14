@@ -1,4 +1,4 @@
-# Médilink Backend MVP
+# Mely Backend MVP
 
 Backend NestJS + Prisma + PostgreSQL pour le MVP 1 : inscription/connexion, profil candidat, documents, établissements, missions, candidatures, messagerie simple, emails simples, admin minimal.
 

@@ -102,7 +102,7 @@ export default function PublicSearchPage() {
       <div className="container">
         <nav className="public-nav">
           <Link href="/" className="brand">
-            <span>Médi<em style={{ fontStyle: 'italic' }}>Link</em></span>
+            <span>Me<em style={{ fontStyle: 'italic' }}>ly</em></span>
           </Link>
           <div className="nav-actions">
             {authLoading ? null : user ? (

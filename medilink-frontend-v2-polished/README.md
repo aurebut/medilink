@@ -1,6 +1,6 @@
-# Médilink Frontend V2 — UI polish
+# Mely Frontend V2 — UI polish
 
-Version visuelle refaite du frontend MVP Médilink, connectée au même backend NestJS déjà testé en local.
+Version visuelle refaite du frontend MVP Mely, connectée au même backend NestJS déjà testé en local.
 
 ## Ce qui a été conservé
 
