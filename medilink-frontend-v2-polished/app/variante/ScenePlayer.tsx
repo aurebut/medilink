@@ -21,12 +21,14 @@ function animateFrame(frame: HTMLElement, start: number, duration: number, first
       { opacity: 1, transform: 'none' },
     ], 'backwards');
   }
-  if (!last) {
-    cue(frame, duration - 840, 1040, [
+  function exit(layer: Element) {
+    cue(layer, duration - 840, 1040, [
       { opacity: 1, transform: 'none' },
       { opacity: 0, transform: 'translateY(-5%) scale(.96)' },
     ], 'forwards');
   }
+
+  if (!last) exit(frame);
 
   frame.querySelectorAll<HTMLElement>('[data-rise]').forEach(element => {
     cue(element, Number(element.dataset.rise), 1350, [
@@ -40,6 +42,16 @@ function animateFrame(frame: HTMLElement, start: number, duration: number, first
       { opacity: 1, transform: 'scale(1.08)', offset: .7 },
       { opacity: 1, transform: 'scale(1)' },
     ]);
+  });
+
+  frame.querySelectorAll<HTMLElement>('.criteria-pair').forEach(pair => {
+    const delay = Number(pair.dataset.rise);
+    pair.querySelectorAll('b').forEach((value, i) => {
+      cue(value, delay + 250, 1450, [
+        { opacity: 0, transform: `translateX(${i ? 1 : -1}em)` },
+        { opacity: 1, transform: 'none' },
+      ]);
+    });
   });
 
   const gauge = frame.querySelector('.gauge span');
@@ -59,8 +71,24 @@ function animateFrame(frame: HTMLElement, start: number, duration: number, first
 
   const route = frame.querySelector('[data-draw]');
   if (route) {
-    cue(route, 300, 4100, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }]);
-    cue(frame, 0, duration, [{ scale: '1' }, { scale: '1.055' }]);
+    const people = frame.parentElement!.querySelector('.match-people')!;
+    cue(people.querySelector('.match-link')!, -440, 700, [{ opacity: 1 }, { opacity: 0 }]);
+    // Start in the two comparison columns, then settle into the map's CSS positions.
+    people.querySelectorAll('.pin').forEach(pin => {
+      cue(pin, -250, 2100, [{ offset: 0, transform: 'var(--column)' }]);
+      cue(pin.querySelector('.portrait')!, -250, 2100, [{ offset: 0, transform: 'var(--column-photo)' }]);
+      cue(pin.querySelector('b')!, -250, 2100, [
+        { offset: 0, transform: 'var(--column-label)', backgroundColor: 'transparent', boxShadow: 'none' },
+      ]);
+      cue(pin.querySelector('.pin-point')!, 650, 950, [{ opacity: 0 }, { opacity: 1 }]);
+    });
+    cue(frame.querySelector('.route')!, 650, 850, [{ opacity: 0 }, { opacity: 1 }]);
+    cue(route, 1150, 4100, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }]);
+    // Keep the pins aligned with the route as the map zooms, then leave together.
+    for (const layer of [frame, people]) {
+      cue(layer, 0, duration, [{ scale: '1' }, { scale: '1.055' }]);
+    }
+    exit(people);
   }
   frame.querySelectorAll<HTMLElement>('[data-file]').forEach(paper => {
     const index = Number(paper.dataset.file);

@@ -103,7 +103,14 @@ function assertHomepage(html) {
   assert.equal([...process.matchAll(/role="tab"/g)].length, 3);
   assert.equal([...process.matchAll(/role="tabpanel"/g)].length, 3);
   const criteria = process.slice(process.indexOf('id="ml-panel-criteria"'), process.indexOf('id="ml-panel-matching"'));
-  assert.equal([...criteria.matchAll(/class="fact"/g)].length, 6);
+  assert.deepEqual([...criteria.matchAll(/data-frame="([^"]+)"/g)].map(match => match[1]),
+    ['Disponibilités et secteur', 'Conditions d’exercice', 'Carte', 'Contrat'],
+    'Matchez compares both profiles before revealing the map and the conversation');
+  const pairs = [...criteria.matchAll(/<div class="criteria-pair"[^>]*>([\s\S]*?)<\/div>/g)];
+  assert.equal(pairs.length, 6);
+  for (const [, pair] of pairs) {
+    assert.match(pair, /<b>[^<]+<\/b>\s*<span class="tick"[\s\S]*?<\/span>\s*<b>[^<]+<\/b>/, 'each match connects the doctor and practice values');
+  }
   const matchText = visibleText(criteria);
   for (const point of ['Remplaçant', 'Cabinet', 'Secteur', 'Spécialité', 'Logiciel', 'Horaires', 'Patientèle', 'Cadre', 'rétrocession', 'sous 7 jours', 'Contrat partagé']) {
     assert.ok(matchText.includes(point), `Matchez explains ${point}`);
