@@ -22,8 +22,8 @@ const steps = [
   },
 ];
 
-export default function Walkthrough() {
-  const [active, setActive] = useState(0);
+export default function Walkthrough({ initialPreview = 'messages' }: { initialPreview?: 'messages' | 'mission' }) {
+  const [active, setActive] = useState(() => steps.findIndex(step => step.image === initialPreview));
   return (
     <section className="wrap flow" id="plateforme" aria-labelledby="platform-title">
       <p className="label">La plateforme</p>

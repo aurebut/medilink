@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Hospital, Menu, Stethoscope, X } from 'lucide-react';
 
-export function Logo() {
+type NavigationProps = { home?: string };
+
+export function Logo({ home = '/variante' }: NavigationProps) {
   return (
-    <a className="logo" href="/variante" aria-label="MédiLink — Accueil">
+    <a className="logo" href={home} aria-label="MédiLink — Accueil">
       <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path d="M13 13V7a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v5c-10 1-8 15-19 15H7a6 6 0 0 1-6-6v-2a6 6 0 0 1 6-6z" fill="currentColor" />
         <path d="M27 27v6a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6v-5c10-1 8-15 19-15h1a6 6 0 0 1 6 6v2a6 6 0 0 1-6 6z" fill="#5996ed" />
@@ -25,7 +27,7 @@ export function Profiles() {
   );
 }
 
-export default function Navigation() {
+export default function Navigation({ home }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const [profiles, setProfiles] = useState(false);
   const bar = useRef<HTMLElement>(null);
@@ -57,7 +59,7 @@ export default function Navigation() {
       }
     }}>
       <div className="wrap bar">
-        <Logo />
+        <Logo home={home} />
         <a className="mobile-demo button primary" href="/demo" aria-label="Demander une démo">
           <span>Demander une démo</span><span>Démo <ArrowUpRight /></span>
         </a>

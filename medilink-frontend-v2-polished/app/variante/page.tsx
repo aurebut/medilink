@@ -1,20 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Activity, ArrowRight, CalendarCheck2, Plus } from 'lucide-react';
+import { Activity, ArrowRight, CalendarCheck2 } from 'lucide-react';
 import Navigation, { Logo, Profiles } from './Navigation';
+import Questions from './Questions';
 import Process from './Process';
 import Walkthrough from './Walkthrough';
 import photo from './passation.webp';
 import sarah from '@/public/landing-assets/temoignage-sarah-bernard.png';
 import claire from '@/public/landing-assets/temoignage-claire-martin.png';
 import juliette from '@/public/landing-assets/temoignage-juliette-moreau.png';
-
-const questions = [
-  ['Comment les missions sont-elles proposées ?', 'MédiLink compare les dates, les créneaux, la zone de déplacement et les conditions d’exercice renseignées. Vous pouvez ensuite discuter des points à préciser avant de vous engager.'],
-  ['Quelles informations le cabinet doit-il renseigner ?', 'Indiquez les dates, les horaires, le lieu et la rétrocession proposée. Précisez aussi les particularités du cabinet, comme le logiciel utilisé, la patientèle ou les actes à prévoir.'],
-  ['Comment confirmer un remplacement ?', 'Après vos échanges, le cabinet envoie une proposition finale qui précise les dates, les horaires et les conditions financières. Le remplaçant la vérifie avant de l’accepter.'],
-  ['Que reste-t-il dans le dossier après la mission ?', 'Vous retrouvez les conditions convenues, les échanges et les documents partagés. Vous pouvez aussi suivre la validation de la fin de mission et le règlement de la rétrocession.'],
-];
 
 function Waves() {
   return (
@@ -62,17 +56,7 @@ export default function Page() {
             <a className="button primary" href="/demo">Demander une démo <ArrowRight /></a>
           </div>
         </section>
-        <section className="wrap faq" id="faq">
-          <h2>Questions fréquentes</h2>
-          <div>
-            {questions.map(([question, answer]) => (
-              <details key={question}>
-                <summary>{question}<Plus /></summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <Questions />
       </main>
       <footer>
         <div className="wrap">
