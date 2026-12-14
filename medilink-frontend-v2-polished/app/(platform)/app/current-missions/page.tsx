@@ -364,6 +364,8 @@ function MissionControlPanel({ row, activeSection }: { row: MissionRow; activeSe
   const dossier = dossierState.path === dossierPath ? dossierState.data : null;
   const dossierLoading = dossierState.path !== dossierPath || dossierState.loading;
   const progress = missionProgress(row.application, row.agreement, dossier, dossierLoading);
+  const completed = progress.filter(step => step.done).length;
+  const percent = completed / progress.length * 100;
   const address = establishmentAddress(mission);
   const hasAddress = address !== 'Adresse à confirmer';
   const detailItems = [
@@ -389,7 +391,7 @@ function MissionControlPanel({ row, activeSection }: { row: MissionRow; activeSe
               <div className="candidate-current-route-head">
                 <div className="mission-folio-intro">
                   <span>Votre remplacement</span>
-                  <h2>Suivi de mission</h2>
+                  <h2>Suivi de <em>mission</em></h2>
                   <p>De l’accord au règlement, votre mission en un coup d’œil.</p>
                 </div>
                 {establishmentPhoto || candidateName ? (
@@ -412,9 +414,12 @@ function MissionControlPanel({ row, activeSection }: { row: MissionRow; activeSe
                   </div>
                 ) : null}
                 <div className="mission-folio-progress">
-                  <strong>{String(progress.filter((step) => step.done).length).padStart(2, '0')}<span> / {String(progress.length).padStart(2, '0')}</span></strong>
+                  <strong><svg viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="21" />
+                    <circle cx="24" cy="24" r="21" pathLength="100" strokeDasharray={`${percent} 100`} />
+                  </svg>{String(completed).padStart(2, '0')}<span> / {String(progress.length).padStart(2, '0')}</span></strong>
                   <span>étapes terminées</span>
-                  <div className="mission-folio-progress-track" aria-hidden="true"><span style={{ width: `${progress.filter((step) => step.done).length / progress.length * 100}%` }} /></div>
+                  <div className="mission-folio-progress-track" aria-hidden="true"><span style={{ width: `${percent}%` }} /></div>
                 </div>
                 <div className="mission-folio-next">
                   <span>À suivre</span>

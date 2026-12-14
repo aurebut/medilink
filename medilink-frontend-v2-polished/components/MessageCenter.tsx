@@ -1,6 +1,7 @@
 'use client';
 
-import { FormEvent, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Fragment, FormEvent, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { ArrowUp, ChevronDown } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { api, getApiCacheValue, getApiEventUrl, getApiUrl, subscribeApiCache } from '@/lib/api';
 import type { Conversation, Message, Profile } from '@/lib/types';
@@ -13,6 +14,8 @@ import { ProfileAvatar } from './ProfileAvatar';
 import { errorMessage } from '@/lib/user-facing';
 
 
+const chatDay = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium' });
+const chatTime = new Intl.DateTimeFormat('fr-FR', { timeStyle: 'short' });
 const WORKFLOW_PREFIX = '__MEDILINK_WORKFLOW__';
 
 type ConversationWithLast = Conversation & { messages?: Message[] };
@@ -897,8 +900,8 @@ export function MessageCenter({ establishmentId }: { establishmentId?: string })
               ) : null}
               {active ? <ProfileAvatar src={activeConversationPhoto} name={activeConversationName} className={`conversation-photo conversation-header-photo${recruiter ? '' : ' conversation-photo--establishment'}`} decorative /> : null}
               <div className="conversation-title-meta">
-                <h2 id={conversationTitleId}>{active?.mission?.title || 'Conversation'}</h2>
-                <div className="conversation-subtitle">{[active?.establishment?.name, active?.mission?.city].filter(Boolean).join(' · ')}</div>
+                <h2 id={conversationTitleId}>{isMobile && active ? activeConversationName : active?.mission?.title || 'Conversation'}</h2>
+                <div className="conversation-subtitle">{[isMobile ? active?.mission?.title : active?.establishment?.name, active?.mission?.city].filter(Boolean).join(' · ')}</div>
               </div>
             </div>
             
@@ -907,18 +910,6 @@ export function MessageCenter({ establishmentId }: { establishmentId?: string })
           <div className="conversation-header-actions">
             {isMobile && mobileActionStep?.options?.length ? (
               <MobileWorkflowHeaderAction step={mobileActionStep} />
-            ) : null}
-
-            {isMobile ? (
-              <Button
-                type="button"
-                variant="light"
-                className="conversation-action-toggle"
-                aria-expanded={mobileOptionsOpen}
-                onClick={() => setMobileOptionsOpen((open) => !open)}
-              >
-                {mobileOptionsOpen ? 'Fermer le suivi' : 'Voir le suivi'}
-              </Button>
             ) : null}
 
             {!isMobile && !desktopTimelineOpen ? (
@@ -940,6 +931,12 @@ export function MessageCenter({ establishmentId }: { establishmentId?: string })
             <Badge tone={state.rejected ? 'danger' : state.fundsSecured || state.released ? 'success' : 'neutral'}>{currentStatus}</Badge>
           </div>
           {headerWorkflowStep ? <DesktopWorkflowHeaderStep step={headerWorkflowStep} /> : null}
+          {isMobile && (
+            <Button type="button" variant="light" className="conversation-action-toggle"
+              aria-expanded={mobileOptionsOpen} onClick={() => setMobileOptionsOpen(open => !open)}>
+              {mobileOptionsOpen ? 'Fermer le suivi' : 'Voir le suivi'}<ChevronDown size={15} aria-hidden="true" />
+            </Button>
+          )}
         </div>
 
         {isMobile && mobileOptionsOpen ? (
@@ -987,7 +984,7 @@ export function MessageCenter({ establishmentId }: { establishmentId?: string })
             aria-relevant="additions text"
             aria-labelledby={conversationTitleId}
           >
-            {messages.map((m) => {
+            {messages.map((m, index) => {
               const workflow = parseWorkflow(m);
               if (workflow) {
                 return (
@@ -1022,18 +1019,27 @@ export function MessageCenter({ establishmentId }: { establishmentId?: string })
                 || (m.senderUserId === active?.candidateUserId ? activeCandidateProfile : null)
                 || messages.find((message) => message.senderUserId === m.senderUserId && message.sender?.profile)?.sender?.profile;
               const senderName = profileName(senderProfile) || (mine ? 'Vous' : active?.establishment?.name || 'Interlocuteur');
+              const date = isMobile && !system ? new Date(m.createdAt) : null;
               const bubble = (
                 <div key={m.id} className={`message ${mine ? 'mine' : ''} ${system ? 'system' : ''} ${m.localStatus === 'pending' ? 'pending' : ''}`}>
                   <div>{m.body}</div>
-                  <div className="small">{m.localStatus === 'pending' ? 'Envoi...' : formatDateTime(m.createdAt)}</div>
+                  <div className="small">{m.localStatus === 'pending' ? 'Envoi…' : date
+                    ? <time dateTime={m.createdAt}>{chatTime.format(date)}</time>
+                    : formatDateTime(m.createdAt)}</div>
                 </div>
               );
               if (system) return bubble;
+              const previous = messages[index - 1];
+              const showDate = date && (!previous || previous.messageType === 'SYSTEM'
+                || date.toDateString() !== new Date(previous.createdAt).toDateString());
               return (
-                <div key={m.id} className={`message-row${mine ? ' mine' : ''}`}>
-                  <ProfileAvatar src={senderProfile?.avatarUrl} name={senderName} className="conversation-photo message-sender-photo" />
-                  {bubble}
-                </div>
+                <Fragment key={m.id}>
+                  {showDate && <time className="conversation-day" dateTime={m.createdAt}>{chatDay.format(date)}</time>}
+                  <div className={`message-row${mine ? ' mine' : ''}`}>
+                    <ProfileAvatar src={senderProfile?.avatarUrl} name={senderName} className="conversation-photo message-sender-photo" />
+                    {bubble}
+                  </div>
+                </Fragment>
               );
             })}
             <div ref={messagesEndRef} aria-hidden="true" />
@@ -1048,11 +1054,12 @@ export function MessageCenter({ establishmentId }: { establishmentId?: string })
             value={body}
             aria-describedby={composerHelpId}
             onChange={(e) => setBody(e.target.value)}
-            placeholder="Écrire un message..."
+            placeholder={isMobile ? 'Écrire un message…' : 'Écrire un message...'}
           />
           <span id={composerHelpId} className="sr-only">Saisissez votre message, puis activez Envoyer.</span>
           <Button disabled={!body.trim() || sendingMessage}>
-            {sendingMessage ? 'Envoi...' : 'Envoyer'}
+            {isMobile && <ArrowUp aria-hidden="true" size={21} />}
+            <span className={isMobile ? 'sr-only' : undefined}>{sendingMessage ? 'Envoi…' : 'Envoyer'}</span>
           </Button>
         </form>
       </Card> : null}

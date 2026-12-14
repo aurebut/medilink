@@ -8,6 +8,7 @@ import '../workspace-details.css';
 import '../workspace-messages.css';
 import '../replacement-dossier.css';
 import '../workspace-overview.css';
+import '../mobile-mission.css';
 import { AuthProvider } from '@/components/AuthProvider';
 
 export const metadata: Metadata = {

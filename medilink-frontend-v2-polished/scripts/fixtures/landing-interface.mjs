@@ -49,7 +49,7 @@ export const agreement = {
   terms: 'Secrétariat présent chaque jour. Rétrocession de 70 %.',
   acceptedAt: createdAt, createdAt, updatedAt: createdAt,
 };
-const textMessage = (id, senderUserId, body, time) => ({
+const textMessage = (id, senderUserId, body, time, day = '2026-09-16') => ({
   id, conversationId: 'c1', senderUserId, body, messageType: 'TEXT',
   sender: {
     id: senderUserId,
@@ -57,7 +57,7 @@ const textMessage = (id, senderUserId, body, time) => ({
       firstName: 'Thomas', lastName: 'Martin', avatarUrl: '/landing-assets/people/thomas-martin.webp',
     },
   },
-  createdAt: `2026-09-16T${time}:00.000Z`, updatedAt: createdAt,
+  createdAt: `${day}T${time}:00.000Z`, updatedAt: createdAt,
 });
 const workflowMessage = (id, kind, proposal) => ({
   id, conversationId: 'c1', senderUserId: 'preview-recruiter', messageType: 'SYSTEM',
@@ -144,7 +144,12 @@ export function fixtureResponse(path, method = 'GET', scenario) {
   if (method !== 'GET') return null;
   // A standalone conversation keeps the phone preview free of partial system events.
   if (scenario === 'walkthrough' && path === '/conversations/c1/messages') {
-    return { data: messages.filter(message => message.messageType === 'TEXT') };
+    const day = '2026-09-10';
+    return { data: [
+      textMessage('question', 'preview-recruiter', 'Bonjour Sarah, seriez-vous disponible du 14 au 18 septembre pour le remplacement ?', '12:05', day),
+      textMessage('answer', profile.userId, 'Bonjour Thomas, oui ! À quelle heure commencent les consultations ?', '12:15', day),
+      textMessage('schedule', 'preview-recruiter', 'À 8 h 30. Le secrétariat sera là dès 8 h pour vous accueillir.', '12:20', day),
+    ] };
   }
   const data = {
     '/auth/me': { id: profile.userId, email: 'sarah.bernard@example.test', role: 'CANDIDATE', status: 'ACTIVE', emailVerified: true },

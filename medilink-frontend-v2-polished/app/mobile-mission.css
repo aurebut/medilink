@@ -1,0 +1,320 @@
+.mission-folio-intro h2 em { font-style: inherit; }
+.mission-folio-progress svg { display: none; }
+
+@media (max-width: 700px) {
+  .workspace-design :is(.mission-folio-route, .replacement-dossier, .message-layout--editorial) {
+    --ink: #0a2039;
+    --accent: #215cd1;
+    --slate: #47617c;
+    --mist: #eff5fd;
+    --rule: #dce6f2;
+  }
+  .workspace-design .mission-folio-route { border: none; gap: 20px; padding-top: 0; }
+  .workspace-design .mission-folio-route .candidate-current-route-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+  }
+  .workspace-design .mission-folio-intro > span, .replacement-dossier .rd-heading .rd-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--accent);
+    font: 650 10px/1.5 var(--brand-sans);
+    text-transform: uppercase;
+    letter-spacing: .13em;
+  }
+  .mission-folio-intro > span::before, .rd-heading .rd-eyebrow::before {
+    content: '';
+    width: 18px;
+    height: 1px;
+    background: currentColor;
+  }
+  .workspace-design .mission-folio-intro h2, .replacement-dossier .rd-heading h2 {
+    margin: 6px 0 0;
+    color: var(--ink);
+    font: 550 clamp(25px, 7.3vw, 33px)/1.12 var(--brand-sans);
+    letter-spacing: -.045em;
+  }
+  .workspace-design .mission-folio-intro h2 em, .replacement-dossier .rd-heading h2 em {
+    font: italic 400 1.18em/.95 var(--brand-serif);
+    color: var(--accent);
+    letter-spacing: -.02em;
+  }
+
+  /* Both views use the establishment and profile attached to this mission. */
+  .workspace-design .mission-folio-people, .replacement-dossier .rd-participants {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: hidden;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 17px;
+    background: var(--mist);
+    border: 0;
+  }
+  :is(.mission-folio-people, .rd-participants):has(:is(.mission-folio-place-photo, .rd-place-photo) img) {
+    padding-right: 40%;
+  }
+  .workspace-design .mission-folio-place, .replacement-dossier .rd-place {
+    display: flex;
+    gap: 9px;
+  }
+  .workspace-design .mission-folio-place-photo:has(img), .replacement-dossier .rd-place-photo:has(img) {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 45%;
+    height: 100%;
+    mask-image: linear-gradient(90deg, transparent, black 44%);
+    border: 0;
+    border-radius: 0;
+  }
+  .workspace-design .mission-folio-people strong, .replacement-dossier .rd-participant-details strong {
+    color: var(--ink);
+    font: 650 15px/1.3 var(--brand-sans);
+    letter-spacing: -.025em;
+  }
+  .workspace-design .mission-folio-person, .replacement-dossier .rd-replacement { gap: 8px; }
+  .workspace-design .mission-folio-person > span, .replacement-dossier .rd-replacement-photo {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border: 1.5px solid white;
+  }
+  .workspace-design .mission-folio-person strong, .replacement-dossier .rd-replacement strong { font-size: 13px; font-weight: 600; }
+  .workspace-design :is(.mission-folio-place, .mission-folio-person) > div > span,
+  .replacement-dossier .rd-participant-details :is(small, span) {
+    display: block;
+    margin: 1px 0 0;
+    font: 450 11px/1.25 var(--brand-sans);
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--slate);
+  }
+  .workspace-design .mission-folio-progress > strong {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    width: 54px;
+    margin: auto;
+    padding: 17px 0;
+    font: 650 16px/20px var(--brand-sans);
+    color: var(--ink);
+  }
+  .workspace-design .mission-folio-progress > strong > span { margin-left: 2px; font-size: 11px; color: var(--slate); }
+  .mission-folio-progress svg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 3;
+    transform: rotate(-90deg);
+  }
+  .mission-folio-progress circle + circle { stroke: var(--accent); stroke-linecap: round; }
+  .workspace-design .mission-folio-progress > span { text-align: center; margin-top: 2px; }
+  .mission-folio-progress-track { display: none; }
+  .workspace-design .mission-folio-next { border: 0; padding: 0; gap: 10px; }
+  .workspace-design .mission-folio-route .mission-folio-next p { font-size: 12px; }
+  .workspace-design .mission-folio-route .candidate-current-route-list > div {
+    padding-bottom: 17px;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .workspace-design .mission-folio-route .candidate-current-route-list > div > span {
+    width: 28px;
+    height: 28px;
+    font: 600 11px var(--brand-sans);
+  }
+  .workspace-design .mission-folio-route .candidate-current-route-list > div::before { left: 13px; top: 31px; bottom: 3px; }
+  .workspace-design .mission-folio-route .candidate-current-route-list > div.done > span { background: #11836d; border: 0; }
+  .workspace-design .mission-folio-route .candidate-current-route-list > div.done > span::after { border-color: white; }
+  .workspace-design .mission-folio-route .candidate-current-route-list > div.done::before { background: #8ed3c1; }
+  .workspace-design .mission-folio-route .candidate-current-route-list > div.active > div {
+    background: linear-gradient(115deg, #e4efff, #f1f7ff);
+    border-color: #c4dafc;
+    border-radius: 15px;
+    padding: 13px;
+  }
+  .workspace-design .mission-folio-route .candidate-current-route-list > div.active:not(.done) > span { background: var(--accent); border: 0; }
+  .workspace-design .mission-folio-route .candidate-current-route-title strong { font-weight: 650; color: var(--ink); letter-spacing: -.02em; }
+  .workspace-design .mission-folio-route .candidate-current-route-title small { border-radius: 30px; padding: 4px 8px; font-weight: 600; }
+  .workspace-design .mission-folio-route .candidate-current-route-list > div.active .candidate-current-route-title small { background: var(--accent); color: white; }
+  .workspace-design .mission-folio-route .candidate-current-route-list > div.done .candidate-current-route-title small { background: #e5f7f1; color: #086654; }
+  .workspace-design .mission-folio-route .candidate-current-route-list p { color: var(--slate); }
+  .workspace-design .mission-folio-route .candidate-current-route-date { font-size: 12px; font-weight: 600; margin-top: 5px; color: #194993; }
+}
+
+@media (max-width: 650px) {
+  .workspace-design .replacement-dossier {
+    --rd-blue: var(--accent);
+    --rd-ink: var(--ink);
+    --rd-muted: var(--slate);
+    padding: 14px 16px;
+    background: white;
+    border: 0;
+    border-radius: 18px;
+  }
+  .replacement-dossier .rd-heading { min-height: 70px; }
+  .replacement-dossier .rd-shared { border: 0; background: var(--mist); width: 44px; height: 44px; color: var(--accent); }
+  .replacement-dossier .rd-shared svg { width: 23px; height: 23px; stroke-width: 1.65; }
+  .replacement-dossier .rd-participant-details { gap: 0; }
+  .replacement-dossier .rd-participant-details > span { order: 1; }
+  .replacement-dossier .rd-place:has(small) .rd-participant-details > span { display: none; }
+  .replacement-dossier .rd-participants { margin-top: 14px; }
+  .replacement-dossier .rd-mission-context { margin: 14px 0; }
+  .replacement-dossier .rd-mission-context p { color: var(--ink); font-size: 13px; font-weight: 600; }
+  .replacement-dossier .rd-mission-context > span { font-size: 12px; }
+  .replacement-dossier .rd-categories { margin: 15px 0 8px; border: 0; padding: 4px; background: #edf3fa; border-radius: 16px; }
+  .replacement-dossier .rd-categories button { border-radius: 13px; border: none; min-height: 48px; gap: 2px; padding-block: 7px; }
+  .replacement-dossier .rd-categories button[aria-pressed=true] { color: white; background: var(--ink); }
+  .replacement-dossier .rd-categories button > span { font-weight: 600; overflow-wrap: anywhere; }
+  .replacement-dossier .rd-categories small { font-size: 10px; }
+  .replacement-dossier .rd-register-heading > span { font-size: 12px; color: var(--ink); font-weight: 600; letter-spacing: -.01em; }
+  .replacement-dossier .rd-register-heading .rd-text-button { font-size: 11px; }
+  .replacement-dossier .rd-document-row { padding-block: 11px; gap: 8px 10px; grid-template-columns: 39px minmax(0, 1fr); }
+  .replacement-dossier .rd-document-icon {
+    width: 39px;
+    height: 41px;
+    border: 0;
+    background: #fff3e1;
+    color: #966018;
+    border-radius: 12px;
+  }
+  .replacement-dossier .rd-document-icon.is-contract { background: #e6efff; color: var(--accent); }
+  .replacement-dossier .rd-document-row:has(.is-ready) .rd-document-icon { background: #dff7ef; color: #097160; }
+  .replacement-dossier .rd-document-icon svg { width: 20px; height: 20px; stroke-width: 1.7; }
+  .replacement-dossier .rd-document-name { font-size: 14px; font-weight: 600; letter-spacing: -.02em; }
+  .replacement-dossier .rd-status { font-size: 11px; color: #935608; }
+  .replacement-dossier .rd-status.is-ready { color: #0a6e5d; }
+  .replacement-dossier .rd-status.is-prepared { color: var(--slate); }
+  .replacement-dossier .rd-send-strip .btn { border-radius: 28px; background: var(--accent); }
+  .replacement-dossier .rd-row-actions { gap: 7px; }
+  .replacement-dossier .rd-row-action { padding: 6px 5px; font-weight: 600; border-radius: 24px; }
+  .replacement-dossier .rd-row-action.is-primary { border-color: transparent; background: #e7f0ff; color: #124eb8; }
+  .replacement-dossier .rd-row-action:hover { background: #dceaff; }
+  .replacement-dossier .rd-row-actions .rd-more-action { padding-inline: 1px; min-width: 47px; }
+  @container (max-width: 275px) {
+    .replacement-dossier .rd-heading { gap: 6px; min-height: 54px; }
+    .replacement-dossier .rd-heading h2 { font-size: 24px; }
+    .replacement-dossier .rd-shared { width: 36px; height: 36px; }
+    .replacement-dossier .rd-categories { grid-template-columns: 1.2fr 1fr 1.15fr; padding: 3px; gap: 1px; }
+    .replacement-dossier .rd-categories button > span { font-size: 10px; letter-spacing: -.025em; }
+    .replacement-dossier .rd-document-row { padding-block: 9px; gap: 6px 8px; }
+    .replacement-dossier .rd-document-name { font-size: 13px; }
+    .replacement-dossier .rd-row-actions { gap: 4px; }
+    .replacement-dossier .rd-row-action { padding-inline: 2px; font-size: 10px; }
+  }
+}
+
+@media (max-width: 620px) {
+  .workspace-design .message-layout.message-layout-mobile-active { border: 0; }
+  .workspace-design .message-layout--editorial .message-pane > .conversation-header {
+    padding: 16px 15px 14px 9px !important;
+  }
+  .workspace-design .message-layout--editorial .conversation-header-actions:empty { display: none; }
+  .workspace-design .message-layout--editorial .conversation-title-meta h2 {
+    color: var(--ink);
+    font: 650 18px/1.26 var(--brand-sans);
+    letter-spacing: -.03em;
+    overflow-wrap: anywhere;
+  }
+  .workspace-design .message-layout--editorial .conversation-subtitle {
+    color: var(--slate);
+    font-size: 12px;
+    line-height: 1.35;
+    text-wrap: balance;
+    margin-top: 4px;
+  }
+  .workspace-design .message-layout--editorial .conversation-header-photo { width: 49px; height: 49px; }
+  .workspace-design .message-layout--editorial .conversation-header-title-wrapper { gap: 11px; }
+  .workspace-design .message-layout--editorial .conversation-context {
+    margin: 0 16px;
+    gap: 1px 9px;
+    padding: 4px 0;
+    border-block: 1px solid var(--rule);
+  }
+  .workspace-design .conversation-context .conversation-action-toggle {
+    margin-left: auto;
+    font: 600 12px var(--brand-sans);
+    min-height: 42px;
+    background: transparent;
+    border: 0;
+    color: var(--accent);
+    box-shadow: none;
+    gap: 5px;
+    padding: 0;
+    width: auto;
+  }
+  .conversation-context .conversation-action-toggle[aria-expanded=true] svg { transform: rotate(180deg); }
+  .workspace-design .conversation-context .desktop-workflow-header-step { order: 0; width: auto; flex: 1 1 125px; gap: 6px; }
+  .workspace-design .conversation-context .desktop-workflow-title strong { font-weight: 600; color: var(--ink); }
+  .workspace-design .conversation-context .desktop-workflow-title span { background: var(--mist); color: var(--accent); border-radius: 20px; font-size: 10px; }
+  .workspace-design .message-layout.message-layout--editorial .messages { padding: 20px 15px; }
+  .workspace-design .message-layout--editorial .message-log { gap: 18px; }
+  .conversation-day {
+    justify-self: center;
+    font: 500 11px/1.4 var(--brand-sans);
+    color: var(--slate);
+    border-radius: 20px;
+    padding: 5px 13px;
+    background: #f3f6fa;
+  }
+  .workspace-design .message-layout--editorial .message-row { gap: 8px; max-width: 94%; }
+  .workspace-design .message-layout--editorial .message-sender-photo { width: 36px; height: 36px; }
+  .workspace-design .message-layout--editorial .message:not(.system) {
+    background: var(--mist);
+    border: 0;
+    border-radius: 19px 19px 19px 4px;
+    color: var(--ink);
+    font: 450 15px/1.45 var(--brand-sans);
+    padding: 13px 15px 10px;
+  }
+  .workspace-design .message-layout--editorial .message.mine:not(.system) {
+    border-radius: 19px 19px 4px 19px;
+    background: var(--accent);
+    color: white;
+  }
+  .workspace-design .message-layout--editorial .message .small { text-align: right; font-size: 11px; margin-top: 5px; }
+  .workspace-design .message-layout--editorial .message.mine .small { color: #e4efff; }
+  .workspace-design .message-layout.message-layout--editorial .message-form {
+    margin: 10px 15px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 27px;
+    padding: 5px;
+    background: #f6f9fd;
+    gap: 6px;
+  }
+  .workspace-design .message-layout--editorial .message-form .textarea {
+    padding: 10px 12px;
+    field-sizing: content;
+    min-height: 44px;
+    max-height: 110px;
+    background: transparent;
+    border: 0;
+    resize: none;
+    line-height: 24px;
+  }
+  .workspace-design .message-layout--editorial .message-form .btn {
+    padding: 0;
+    width: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    box-shadow: none;
+  }
+  .workspace-design .message-form .btn:disabled { opacity: .65; }
+}
+
+@media (max-width: 380px) {
+  /* Reuse space from the mission panel's own inset on small phones. */
+  .mission-folio .replacement-dossier { margin-inline: -12px; padding-inline: 8px; }
+  .workspace-design .mission-folio-route .candidate-current-route-head { gap: 10px; }
+  .workspace-design .mission-folio-intro h2 { font-size: 24px; }
+  .workspace-design .mission-folio-people, .replacement-dossier .rd-participants { padding: 12px 38% 12px 10px; }
+  .workspace-design .mission-folio-people strong, .replacement-dossier .rd-participant-details strong { font-size: 13px; }
+  .workspace-design .mission-folio-person strong, .replacement-dossier .rd-replacement strong { font-size: 12px; }
+}

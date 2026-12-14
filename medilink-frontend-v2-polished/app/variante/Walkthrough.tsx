@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { BatteryFull, ChevronDown, FileText, MessagesSquare, Route, Signal, Wifi } from 'lucide-react';
 import './phone.css';
-import conversation from '@/public/landing-assets/walkthrough/manifest.json';
+import mobileCaptures from '@/public/landing-assets/walkthrough/manifest.json';
 import captures from '@/public/landing-assets/interface/manifest.json';
 
 const steps = [
@@ -41,10 +41,9 @@ export default function Walkthrough({ initialPreview = 'messages' }: { initialPr
         {steps.map(({ icon: Icon, image, title, text, alt }, index) => {
           const selected = index === active;
           const desktop = captures.assets.find(asset => asset.name === image && asset.device === 'desktop')!;
-          const mobileAssets = image === 'messages' ? conversation : captures;
-          const mobile = mobileAssets.assets.find(asset => asset.name === image && asset.device === 'mobile')!;
+          const mobile = mobileCaptures.assets.find(asset => asset.name === image && asset.device === 'mobile')!;
           const path = '/landing-assets/interface/' + image;
-          const mobilePath = image === 'messages' ? '/landing-assets/walkthrough/messages' : path;
+          const mobilePath = '/landing-assets/walkthrough/' + image;
           return (
             <div className="step" key={image}>
               <h3>

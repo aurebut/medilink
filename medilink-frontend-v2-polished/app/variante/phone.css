@@ -83,7 +83,7 @@
     outline-offset: -3px;
   }
   .phone-content picture {
-    margin: auto;
+    margin: 0 auto;
     flex: none;
     width: 100%;
     border: 0;

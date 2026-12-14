@@ -8,6 +8,7 @@
   "source": "scripts/capture-landing-interface.mjs",
   "fixture": "scripts/fixtures/landing-interface.mjs",
   "apiPaths": [
+    "/applications/preview-application/dossier",
     "/auth/me",
     "/conversations",
     "/conversations/c1/messages",
@@ -46,7 +47,61 @@
         "messages-mobile@2x.webp"
       ],
       "sourceScale": 2,
-      "sha256": "233c4cc40495e6081321ddbfbf88941ef9d35b677f216f6ae5424eb150a5c4f4"
+      "sha256": "3d5cfb28553ed621264f49f123428425fb5ffd930fa5a66f365a80da59f54822"
+    },
+    {
+      "name": "mission",
+      "device": "mobile",
+      "route": "/app/current-missions",
+      "viewport": {
+        "width": 398,
+        "height": 1100
+      },
+      "crop": {
+        "x": 19,
+        "y": 319,
+        "width": 360,
+        "height": 672,
+        "scrollY": 272,
+        "selector": ".candidate-current-route",
+        "clippedBottom": false
+      },
+      "width": 360,
+      "height": 672,
+      "previewHeight": 672,
+      "files": [
+        "mission-mobile.webp",
+        "mission-mobile@2x.webp"
+      ],
+      "sourceScale": 2,
+      "sha256": "6519fafbf051483a6fb7fc56abac717619dba9d2a18be8fab099f255f270c248"
+    },
+    {
+      "name": "documents",
+      "device": "mobile",
+      "route": "/app/current-missions?section=documents",
+      "viewport": {
+        "width": 430,
+        "height": 1181
+      },
+      "crop": {
+        "x": 35,
+        "y": 89,
+        "width": 360,
+        "height": 941,
+        "scrollY": 222,
+        "selector": ".replacement-dossier",
+        "clippedBottom": false
+      },
+      "width": 360,
+      "height": 941,
+      "previewHeight": 941,
+      "files": [
+        "documents-mobile.webp",
+        "documents-mobile@2x.webp"
+      ],
+      "sourceScale": 2,
+      "sha256": "bb75d8ca42b58318d88e4ef0b475200909abffe4e4ebe77a0b7e0a9938b61dc2"
     }
   ]
 }

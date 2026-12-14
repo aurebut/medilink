@@ -31,12 +31,12 @@ const mobileContentHeightRatio = 19.5 / 9 - .15 - .075;
 const forbiddenRequests = [];
 assert.ok(!(process.env.CAPTURE_ONLY || process.env.CAPTURE_DEVICE) || process.env.CAPTURE_OUTPUT_DIR,
   'Partial review runs require CAPTURE_OUTPUT_DIR so the complete public manifest cannot be replaced.');
-// Separate preview for /signature and /variante, with three complete messages.
-// CAPTURE_OUTPUT_DIR=public/landing-assets/walkthrough CAPTURE_WALKTHROUGH=1 CAPTURE_ONLY=messages CAPTURE_DEVICE=mobile node scripts/capture-landing-interface.mjs
+// Native mobile views for /signature and /variante.
+// CAPTURE_OUTPUT_DIR=public/landing-assets/walkthrough CAPTURE_WALKTHROUGH=1 CAPTURE_DEVICE=mobile node scripts/capture-landing-interface.mjs
 const walkthrough = process.env.CAPTURE_WALKTHROUGH === '1';
 if (walkthrough) {
-  assert.ok(output !== path.join(root, 'public/landing-assets/interface') && process.env.CAPTURE_ONLY === 'messages' && process.env.CAPTURE_DEVICE === 'mobile',
-    'Walkthrough captures require a separate directory and only messages/mobile.');
+  assert.ok(output !== path.join(root, 'public/landing-assets/interface') && process.env.CAPTURE_DEVICE === 'mobile',
+    'Walkthrough captures require a separate directory and CAPTURE_DEVICE=mobile.');
 }
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CAPTURE_BROWSER_PATH, ...(channel ? { channel } : {}) });
 await mkdir(output, { recursive: true });
@@ -44,7 +44,8 @@ await mkdir(output, { recursive: true });
 async function capture(name, device) {
   const mobile = device === 'mobile';
   // Wider native layouts fit the landing's computer displays without clipping rows.
-  let viewport = mobile ? { width: walkthrough ? 360 : 390, height: name === 'messages' ? 820 : 1100 } : name === 'messages' ? { width: 1440, height: 900 } : { width: 1600, height: 1100 };
+  const mobileWidths = { messages: 360, documents: 430, mission: 398 };
+  let viewport = mobile ? { width: walkthrough ? mobileWidths[name] : 390, height: name === 'messages' ? 820 : 1100 } : name === 'messages' ? { width: 1440, height: 900 } : { width: 1600, height: 1100 };
   const context = await browser.newContext({ viewport, deviceScaleFactor: 2, locale: 'fr-FR', timezoneId: 'Europe/Paris', reducedMotion: 'reduce' });
   const page = await context.newPage();
   const errors = [];
@@ -54,7 +55,7 @@ async function capture(name, device) {
     const url = new URL(route.request().url());
     if (url.pathname.startsWith('/api/') || url.port === '4000') {
       const endpoint = url.pathname.replace(/^\/api/, '');
-      const result = fixtureResponse(endpoint, route.request().method(), walkthrough ? 'walkthrough' : name);
+      const result = fixtureResponse(endpoint, route.request().method(), walkthrough && name === 'messages' ? 'walkthrough' : name);
       apiPaths.add(endpoint);
       if (!result) {
         forbiddenRequests.push(`${route.request().method()} ${endpoint}`);
@@ -99,7 +100,7 @@ async function capture(name, device) {
     // and resizing are used; no message or interface element is removed or restyled.
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const adjustment = await page.locator('.messages').evaluate(element => {
-        const first = element.querySelector('.message:not(.system)');
+        const first = element.querySelector('.conversation-day') ?? element.querySelector('.message:not(.system)');
         const firstOffset = first.getBoundingClientRect().top - element.getBoundingClientRect().top + element.scrollTop;
         const padding = Math.min(16, parseFloat(getComputedStyle(element).paddingTop));
         return Math.round(element.scrollHeight - firstOffset + padding - element.clientHeight);
@@ -131,7 +132,7 @@ async function capture(name, device) {
     }
     await page.locator('.messages').evaluate(element => { element.scrollTop = element.scrollHeight; });
     const boundaries = await page.locator('.messages').evaluate(element => {
-      const first = element.querySelector('.message:not(.system)').getBoundingClientRect();
+      const first = (element.querySelector('.conversation-day') ?? element.querySelector('.message:not(.system)')).getBoundingClientRect();
       const messages = element.querySelectorAll('.message:not(.system)');
       const last = messages[messages.length - 1].getBoundingClientRect();
       const box = element.getBoundingClientRect();
@@ -164,7 +165,7 @@ async function capture(name, device) {
     assert.equal(await steps.count(), 5, 'mission/mobile: all five native milestones');
     await subject.evaluate(element => window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY - 90, behavior: 'instant' }));
     const box = await subject.boundingBox();
-    const padding = 8;
+    const padding = 16;
     const clip = {
       x: Math.floor(box.x - padding), y: Math.floor(box.y - padding),
       width: Math.ceil(box.width) + padding * 2, height: Math.ceil(box.height) + padding * 2,
