@@ -142,6 +142,10 @@ export function fixtureResponse(path, method = 'GET', scenario) {
   if (path === '/conversations/events') return { eventStream: true };
   if (method === 'POST' && path === '/conversations/c1/read') return { data: {} };
   if (method !== 'GET') return null;
+  // A standalone conversation keeps the phone preview free of partial system events.
+  if (scenario === 'walkthrough' && path === '/conversations/c1/messages') {
+    return { data: messages.filter(message => message.messageType === 'TEXT') };
+  }
   const data = {
     '/auth/me': { id: profile.userId, email: 'sarah.bernard@example.test', role: 'CANDIDATE', status: 'ACTIVE', emailVerified: true },
     '/me/profile': profile, '/me/documents': documents, '/me/applications': [application],

@@ -1,8 +1,8 @@
 .signature {
-  --night: #071527;
+  --mist: #f0f8ff;
   --ink: #0a2039;
   --blue: #215cd1;
-  --sky: #98e3ff;
+  --sky: #aeedff;
   --bar-height: 88px;
 }
 .signature .wrap { width: min(86%, 1280px); }
@@ -10,27 +10,20 @@
 .signature header {
   position: absolute;
   inset: 0 0 auto;
-  background: linear-gradient(#041123eb, #04112300);
-  color: white;
-  border: none;
+  background: #f9fcffcc;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid #0a326112;
 }
-.signature .bar { height: var(--bar-height); border-bottom: 1px solid #ffffff2b; }
-.signature .logo { color: white; }
-.signature .logo svg path:last-child { fill: var(--sky); }
-.signature .logo span { color: white; }
-.signature :is(header .mobile-demo, nav > .primary) { background: white; color: var(--night); box-shadow: none; }
-.signature :is(header .mobile-demo, nav > .primary):hover { background: #d3efff; }
-.signature nav > a:not(.button):hover, .signature .audience button:hover,
-.signature .toggle:hover, .signature footer a:hover { color: var(--sky); }
+.signature .bar { height: var(--bar-height); }
+.signature :is(header .mobile-demo, nav > .primary) { background: var(--ink); box-shadow: none; }
+.signature :is(header .mobile-demo, nav > .primary):hover { background: var(--blue); }
 .signature #profiles .button { border-radius: 9px; box-shadow: none; }
 
-/* The dark gradient keeps text and navigation readable as the photograph scales. */
 .cover-story {
   isolation: isolate;
   position: relative;
-  color: white;
   overflow: hidden;
-  background: #041123;
+  background: var(--mist);
 }
 .consultation, .cover-story::before {
   position: absolute;
@@ -39,12 +32,11 @@
   height: 100%;
   z-index: -2;
 }
-.consultation { object-fit: cover; object-position: 64% 15%; }
+.consultation { object-fit: cover; object-position: 61% 16%; }
 .cover-story::before {
   content: '';
   z-index: -1;
-  background: linear-gradient(90deg, #041223db, #051629a6 35%, transparent 65%),
-              linear-gradient(0deg, #051529cc 0%, transparent 38%, transparent 72%, #06142550 100%);
+  background: linear-gradient(90deg, #f8fcfffa, #f4faffec 26%, #eaf5ffb8 42%, transparent 65%);
 }
 .cover-content {
   display: flex;
@@ -62,7 +54,7 @@
   letter-spacing: .16em;
 }
 .signature .label::before { content: ''; width: 28px; height: 1px; background: currentColor; }
-.headline .label { color: var(--sky); }
+
 .signature h1 {
   margin: 24px 0 28px;
   font-size: min(5.45vw, 82px);
@@ -70,42 +62,30 @@
   letter-spacing: -.019em;
   line-height: 1.07;
 }
-.signature h1 em, .invitation h2 em { color: var(--sky); }
+
 .signature .lead {
-  color: #d4dfeb;
+  color: #344c65;
   max-width: min(26.5em, 90%);
   font-size: clamp(17px, 1.35vw, 20px);
   line-height: 1.58;
 }
 .signature .actions { margin: 34px 0 30px; gap: 14px; }
 .signature .actions .button { padding: 0 25px; min-height: 56px; gap: 10px; }
-.signature .actions .primary, .invitation .button {
-  background: #a7e6ff;
-  color: #061d36;
-  box-shadow: inset 0 1px 0 #ffffff66, 0 4px 24px #48b5ed1a;
-}
-.signature .actions .primary:hover, .invitation .button:hover { background: #d4f4ff; }
-.signature .actions .secondary {
-  color: white;
-  background: #deedff0b;
-  border-color: #e0efff66;
-  backdrop-filter: blur(14px);
-}
-.signature .actions .secondary svg { color: white; }
-.signature .actions .secondary:hover { background: #e2f1ff20; border-color: #d7edffad; }
-.signature .contributors { color: #c4d2df; font-size: 14px; font-weight: 400; }
-.signature .contributors img { border-color: #102135; }
+.signature .actions .secondary { background: #ffffffc9; border-color: #bfcedf; backdrop-filter: blur(15px); }
+.signature .actions .secondary:hover { background: white; border-color: var(--blue); }
+.signature .contributors { color: #415a72; font-size: 14px; }
+.signature .contributors img { border-color: white; }
 .explore { padding-bottom: 30px; }
 .explore a {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: #d9e8f7;
+  color: var(--muted);
   font-size: 13px;
   font-weight: 500;
 }
-.explore svg { border: 1px solid #ffffff50; border-radius: 50%; width: 32px; height: 32px; padding: 7px; }
-.explore a:hover { color: var(--sky); }
+.explore svg { border: 1px solid #a9beda; border-radius: 50%; width: 32px; height: 32px; padding: 7px; }
+.explore a:hover { color: var(--blue); }
 
 /* Link from the fictional booking to the product walkthrough. */
 .booking {
@@ -113,13 +93,14 @@
   width: 330px;
   padding: 20px 22px 15px;
   border-radius: 22px;
-  background: linear-gradient(115deg,#344d6185,#0b203394);
-  border: 1px solid #ffffff47;
-  box-shadow: 0 18px 56px #01101c38, inset 0 1px #ffffff18;
+  background: linear-gradient(115deg,#fffffff5,#f5faffde);
+  border: 1px solid #ffffffbb;
+  box-shadow: 0 18px 56px #01101c2b, inset 0 1px #ffffff18;
   backdrop-filter: blur(24px) saturate(130%);
   margin: 0 2% -25px 0;
 }
-.booking:hover { color: white; border-color: #ceeaffae; }
+.booking:hover { color: var(--ink); border-color: white; }
+.booking:hover .booking-status svg:last-child { color: var(--blue); }
 .booking-info, .booking-status, .place { display: flex; align-items: center; }
 .booking-info { gap: 16px; }
 .booking-info strong { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
@@ -135,15 +116,15 @@
   text-transform: uppercase;
   letter-spacing: .12em;
   border-radius: 13px;
-  background: #e5f5ff1c;
-  border: 1px solid #ffffff30;
-  color: #c5eeff;
+  background: #e4efff;
+  border: 1px solid #cbdefb;
+  color: var(--blue);
 }
-.date strong { font-size: 24px; color: white; }
-.place { gap: 6px; margin-top: 3px; font-size: 14px; color: #e1eaf2; }
+.date strong { font-size: 24px; color: var(--blue); }
+.place { gap: 6px; margin-top: 3px; font-size: 14px; color: var(--muted); }
 .place svg { width: 15px; height: 15px; }
-.booking-status { border-top: 1px solid #ffffff33; margin-top: 16px; padding-top: 12px; gap: 9px; font-size: 14px; font-weight: 500; }
-.booking-status svg:first-child { background: #95edd3; color: #053932; width: 18px; height: 18px; padding: 3px; stroke-width: 3; border-radius: 50%; }
+.booking-status { border-top: 1px solid #132a4629; margin-top: 16px; padding-top: 12px; gap: 9px; font-size: 14px; font-weight: 500; }
+.booking-status svg:first-child { background: #108564; color: white; width: 18px; height: 18px; padding: 3px; stroke-width: 3; border-radius: 50%; }
 .booking-status svg:last-child { margin-left: auto; width: 18px; }
 
 /* The process title and controls share a single row on large screens. */
@@ -192,16 +173,14 @@
 .signature .faq h2 { font-weight: 500; }
 .signature summary { font-weight: 550; }
 .invitation {
-  color: white;
-  background: radial-gradient(ellipse at 87% 170%, #154c77, transparent 70%), var(--night);
+  background: linear-gradient(105deg, #f1f8ff, #d6ebff);
   position: relative;
   overflow: hidden;
 }
 .invitation .wrap { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-block: 92px; }
 .invitation h2 { max-width: 15em; font-weight: 500; font-size: clamp(40px, 4vw, 62px); text-wrap: initial; line-height: 1.15; }
-.invitation > svg { mask-image: linear-gradient(90deg, transparent, black 44%); position: absolute; width: 90%; right: -15%; bottom: -34%; opacity: .31; stroke: #91ddff; stroke-width: .8; }
+.invitation > svg { mask-image: linear-gradient(90deg, transparent, black 44%); position: absolute; width: 90%; right: -15%; bottom: -34%; opacity: .28; stroke: #4686df; stroke-width: .8; }
 .invitation .button { flex-shrink: 0; padding-inline: 25px; }
-.signature footer { background: var(--night); color: #bbccdc; border-color: #ffffff20; }
 
 @media (max-width: 1220px) {
   .signature .wrap { width: 91%; }
@@ -209,7 +188,6 @@
   .signature .ml-process-tabs button { padding: 12px 17px; }
 }
 @media (max-width: 1060px) {
-  .signature nav.open { background: var(--night); border-top: 1px solid #ffffff24; }
   .signature .actions .button { padding-inline: 13px; font-size: 14px; }
   .signature .actions { gap: 10px; }
   .signature .booking { margin-right: 0; width: 300px; }
@@ -221,14 +199,17 @@
   .cover-content {
     display: grid;
     grid-template-columns: 100%;
-    padding-block: min(67vw, 405px) 40px;
+    padding-block: calc(var(--bar-height) + min(60vw, 350px)) 40px;
     gap: 30px;
   }
   .headline { width: 100%; }
-  .consultation { height: min(105vw, 620px); object-position: 86% center; mask-image: linear-gradient(black 80%, transparent 99%); }
-  .cover-story::before {
-    background: linear-gradient(to bottom, #0513248c, transparent 35%, transparent 56%, #041123 100%) top / 100% min(105vw,620px) no-repeat;
+  .consultation {
+    top: var(--bar-height);
+    height: min(92vw, 540px);
+    object-position: 85% center;
+    mask-image: linear-gradient(black 65%, transparent 99%);
   }
+  .cover-story::before { background: linear-gradient(transparent 62%, #fff); }
   .headline .label { display: none; }
   .signature .booking { grid-row: 1; justify-self: end; margin: 0; }
   .signature h1 { font-size: min(10.3vw, 68px); margin-block: 0 21px; }
@@ -259,7 +240,6 @@
   .booking-status svg:first-child { width: 15px; height: 15px; }
   .booking-status svg:last-child { margin-left: 12px; }
   .signature .contributors { font-size: 13px; }
-  .tour .step button > svg:first-child { width: 32px; height: 32px; padding: 6px; border-radius: 10px; }
   .signature .label { font-size: 11px; }
   .signature .lead { font-size: 16px; }
   .signature .ml-process-tabs button { padding: 10px 6px; font-size: 13px; }

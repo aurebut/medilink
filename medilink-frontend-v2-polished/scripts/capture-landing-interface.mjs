@@ -31,13 +31,20 @@ const mobileContentHeightRatio = 19.5 / 9 - .15 - .075;
 const forbiddenRequests = [];
 assert.ok(!(process.env.CAPTURE_ONLY || process.env.CAPTURE_DEVICE) || process.env.CAPTURE_OUTPUT_DIR,
   'Partial review runs require CAPTURE_OUTPUT_DIR so the complete public manifest cannot be replaced.');
-const browser = await chromium.launch({ headless: true, ...(channel ? { channel } : {}) });
+// Separate preview for /signature and /variante, with three complete messages.
+// CAPTURE_OUTPUT_DIR=public/landing-assets/walkthrough CAPTURE_WALKTHROUGH=1 CAPTURE_ONLY=messages CAPTURE_DEVICE=mobile node scripts/capture-landing-interface.mjs
+const walkthrough = process.env.CAPTURE_WALKTHROUGH === '1';
+if (walkthrough) {
+  assert.ok(output !== path.join(root, 'public/landing-assets/interface') && process.env.CAPTURE_ONLY === 'messages' && process.env.CAPTURE_DEVICE === 'mobile',
+    'Walkthrough captures require a separate directory and only messages/mobile.');
+}
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CAPTURE_BROWSER_PATH, ...(channel ? { channel } : {}) });
 await mkdir(output, { recursive: true });
 
 async function capture(name, device) {
   const mobile = device === 'mobile';
   // Wider native layouts fit the landing's computer displays without clipping rows.
-  let viewport = mobile ? { width: 390, height: name === 'messages' ? 820 : 1100 } : name === 'messages' ? { width: 1440, height: 900 } : { width: 1600, height: 1100 };
+  let viewport = mobile ? { width: walkthrough ? 360 : 390, height: name === 'messages' ? 820 : 1100 } : name === 'messages' ? { width: 1440, height: 900 } : { width: 1600, height: 1100 };
   const context = await browser.newContext({ viewport, deviceScaleFactor: 2, locale: 'fr-FR', timezoneId: 'Europe/Paris', reducedMotion: 'reduce' });
   const page = await context.newPage();
   const errors = [];
@@ -47,7 +54,7 @@ async function capture(name, device) {
     const url = new URL(route.request().url());
     if (url.pathname.startsWith('/api/') || url.port === '4000') {
       const endpoint = url.pathname.replace(/^\/api/, '');
-      const result = fixtureResponse(endpoint, route.request().method(), name);
+      const result = fixtureResponse(endpoint, route.request().method(), walkthrough ? 'walkthrough' : name);
       apiPaths.add(endpoint);
       if (!result) {
         forbiddenRequests.push(`${route.request().method()} ${endpoint}`);

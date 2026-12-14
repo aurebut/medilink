@@ -1,0 +1,52 @@
+{
+  "description": "Actual MédiLink application UI, rendered with fictional API fixtures. No interface reconstruction or restyling.",
+  "capturedAt": "2026-09-16T10:00:00.000Z",
+  "timezone": "Europe/Paris",
+  "locale": "fr-FR",
+  "browser": "156.0.8078.79",
+  "format": "lossless WebP",
+  "source": "scripts/capture-landing-interface.mjs",
+  "fixture": "scripts/fixtures/landing-interface.mjs",
+  "apiPaths": [
+    "/auth/me",
+    "/conversations",
+    "/conversations/c1/messages",
+    "/conversations/c1/read",
+    "/conversations/events",
+    "/me/applications",
+    "/me/dashboard",
+    "/me/documents",
+    "/me/profile",
+    "/missions",
+    "/notifications"
+  ],
+  "assets": [
+    {
+      "name": "messages",
+      "device": "mobile",
+      "route": "/app/messages?id=c1",
+      "viewport": {
+        "width": 360,
+        "height": 839
+      },
+      "crop": {
+        "x": 0,
+        "y": 68,
+        "width": 360,
+        "height": 699,
+        "scrollY": 0,
+        "selector": ".message-layout",
+        "clippedBottom": false
+      },
+      "width": 360,
+      "height": 699,
+      "previewHeight": 699,
+      "files": [
+        "messages-mobile.webp",
+        "messages-mobile@2x.webp"
+      ],
+      "sourceScale": 2,
+      "sha256": "233c4cc40495e6081321ddbfbf88941ef9d35b677f216f6ae5424eb150a5c4f4"
+    }
+  ]
+}
