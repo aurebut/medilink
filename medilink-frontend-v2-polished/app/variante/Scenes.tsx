@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { BadgeCheck, CalendarDays, Check, ChevronRight, Clock3, FileText, FolderOpen, Laptop, MapPin, ParkingCircle, Pause, Play, Stethoscope } from 'lucide-react';
+import { ArrowRight, Building2, CalendarDays, Check, ChevronRight, Clock3, Coffee, DoorOpen, FileText, FolderOpen, Laptop, MapPin, ParkingCircle, Pause, Phone, Play, Stethoscope, UserRound, Users } from 'lucide-react';
 import sarah from '@/public/landing-assets/people/sarah-bernard.webp';
 import thomas from '@/public/landing-assets/people/thomas-martin.webp';
 import practice from '@/public/landing-assets/people/cabinet-des-tilleuls.webp';
@@ -11,7 +11,7 @@ function Portrait({ holder = false }) {
 function AreaMap() {
   const route = 'M130 271 C198 269 185 183 271 202 S369 123 458 137';
   return (
-    <div className="area-map" data-frame="Secteur" data-duration="7000">
+    <div className="area-map" data-frame="Secteur" data-duration="8700">
       <svg viewBox="0 0 600 500" fill="none" aria-hidden="true">
         <defs>
           <pattern id="district" width="146" height="114" patternUnits="userSpaceOnUse" patternTransform="rotate(-23)">
@@ -35,8 +35,12 @@ function AreaMap() {
         <path d={route} stroke="#2166d5" strokeWidth="4" strokeDasharray="2 10" strokeLinecap="round" />
         <path d={route} data-draw="" pathLength="1" stroke="#2166d5" strokeWidth="4" strokeDasharray="1" strokeLinecap="round" />
       </svg>
-      <div className="pin doctor-pin"><Portrait /><b>Dr Bernard</b></div>
-      <div className="pin office-pin"><Image className="portrait" src={practice} alt="" width={100} height={100} /><b>Cabinet des Tilleuls</b></div>
+      <div className="nearby"><UserRound /></div>
+      <div className="nearby"><Building2 /></div>
+      <div className="nearby"><UserRound /></div>
+      <div className="nearby"><Building2 /></div>
+      <div className="pin doctor-pin"><Portrait /><b>Dr Bernard<small>Remplaçante</small></b></div>
+      <div className="pin office-pin"><Image className="portrait" src={practice} alt="" width={100} height={100} /><b>Cabinet des Tilleuls<small>Dr Martin</small></b></div>
       <div data-rise="2800" className="map-date"><CalendarDays />12 – 16 mai <span>·</span> Lyon 6ᵉ</div>
     </div>
   );
@@ -45,24 +49,33 @@ function AreaMap() {
 function Details({ brief = false }) {
   const rows = brief ? [
     [Clock3, 'Consultations', '8 h 30 – 18 h'],
-    [Laptop, 'Logiciel', 'Doctolib'],
+    [DoorOpen, 'Entrée', 'Cour intérieure'],
     [ParkingCircle, 'Stationnement', 'Sur place'],
+    [Laptop, 'Logiciel', 'Doctolib'],
+    [Phone, 'Contact', 'Secrétariat'],
+    [Coffee, 'Pause café', 'Salle du personnel'],
   ] as const : [
-    [CalendarDays, 'Dates', '12 – 16 mai'],
     [MapPin, 'Secteur', 'Lyon 6ᵉ'],
-    [Stethoscope, 'Activité', 'Médecine générale'],
+    [Stethoscope, 'Spécialité', 'Médecine générale'],
+    [Laptop, 'Logiciel', 'Doctolib'],
+    [Clock3, 'Horaires', '8 h 30 – 18 h'],
+    [Users, 'Patientèle', 'Adultes et enfants'],
+    [Building2, 'Cadre', 'Cabinet de groupe'],
   ] as const;
   return (
-    <div data-frame={brief ? 'Infos pratiques' : 'Critères'} data-duration={brief ? 10200 : 6900}>
-      <div className="sheet">
+    <div data-frame={brief ? 'Infos pratiques' : 'Critères'} data-duration="15700">
+      <div className="sheet details-sheet">
         <div className="sheet-heading">
-          <Image src={practice} alt="" width={100} height={100} />
-          <div>{brief ? 'Infos pratiques' : 'Critères en commun'}<small>Cabinet des Tilleuls</small></div>
+          <div className="participants">
+            {!brief && <Portrait />}
+            <Image src={practice} alt="" width={100} height={100} />
+          </div>
+          <div>{brief ? 'Infos pratiques' : 'Pourquoi cette mission ?'}<small>{brief ? 'Cabinet des Tilleuls' : `${rows.length} critères en commun`}</small></div>
         </div>
         {rows.map(([Icon, name, value], i) => (
-          <div key={name} data-rise={600 + i * 800} className="fact">
+          <div key={name} data-rise={400 + i * 650} className="fact">
             <Icon />{name}<strong>{value}</strong>
-            {!brief && <span className="tick" data-pop={1500 + i * 850}><Check /></span>}
+            {!brief && <span className="tick" data-pop={1200 + i * 650}><Check /></span>}
           </div>
         ))}
       </div>
@@ -72,19 +85,19 @@ function Details({ brief = false }) {
 
 function Conversation({ during = false }) {
   return (
-    <div data-frame={during ? 'Pendant la mission' : 'Accord'} data-duration={during ? 11700 : 8100}>
+    <div data-frame={during ? 'Pendant la mission' : 'Contrat'} data-duration={during ? 11700 : 13500}>
       <div className="exchange">
         <div data-rise="0" className="bubble">
           <Portrait holder />
-          <div><b>Dr Martin</b>{during ? 'Tout se passe bien au cabinet ?' : 'On part sur une rétrocession de 70 % ?'}</div>
+          <div><b>Dr Martin</b>{during ? 'Tout se passe bien au cabinet ?' : 'Du 12 au 16 mai, 70 % de rétrocession sous 7 jours. Ça vous va ?'}</div>
         </div>
-        <div className="typing" data-until={during ? 3800 : 2800}><i /><i /><i /></div>
-        <div data-rise={during ? 3800 : 2800} className="bubble reply">
+        <div className="typing" data-until="3800"><i /><i /><i /></div>
+        <div data-rise="3800" className="bubble reply">
           <Portrait />
-          <div><b>Dr Bernard</b>{during ? 'Oui, merci ! On fait le point après les consultations ?' : 'Parfait pour moi, à lundi !'}</div>
+          <div><b>Dr Bernard</b>{during ? 'Oui, merci ! On fait le point après les consultations ?' : 'Oui, les dates me vont. On relit le contrat ensemble ?'}</div>
         </div>
-        <div data-rise={during ? 7400 : 5200} className="resolution">
-          {during ? <><Clock3 />Point prévu à 18 h</> : <><BadgeCheck />Remplacement confirmé</>}
+        <div data-rise="7400" className="resolution">
+          {during ? <><Clock3 />Point prévu à 18 h</> : <><FileText />Contrat partagé pour relecture</>}
         </div>
       </div>
     </div>
@@ -95,9 +108,9 @@ function Documents() {
   return (
     <div data-frame="Documents" data-duration="11900">
       <div className="folder">
-        {['Contrat de remplacement', 'Attestation', 'Licence de remplacement'].map((name, i) => (
+        {['Contrat de remplacement', 'Attestation RCP', 'Licence ou autorisation'].map((name, i) => (
           <div key={name} className="paper" data-file={i}>
-            <FileText />{name}<span className="tick" data-pop={1050 + i * 2700}><Check /></span>
+            <FileText /><span>{name}{i === 2 && <small>Si nécessaire</small>}</span><span className="tick" data-pop={1050 + i * 2700}><Check /></span>
           </div>
         ))}
         <div className="cover">
@@ -111,8 +124,11 @@ function Documents() {
 
 function Payment() {
   return (
-    <div data-frame="Rétrocession" data-duration="9400">
+    <div data-frame="Rétrocession" data-duration="11200">
       <div className="sheet receipt">
+        <div className="payment-route">
+          <Portrait holder />Dr Martin <ArrowRight /><Portrait />Dr Bernard
+        </div>
         <div>Honoraires déclarés <strong>2 000 €</strong></div>
         <div>Taux convenu <strong>70 %</strong></div>
         <div className="gauge"><span /></div>
@@ -125,7 +141,7 @@ function Payment() {
 
 function Summary() {
   return (
-    <div data-frame="Bilan" data-duration="9600">
+    <div data-frame="Bilan" data-duration="12300">
       <div className="sheet summary">
         <div className="sheet-heading"><Portrait /><div>Mission terminée<small>Dr Bernard · Cabinet des Tilleuls</small></div></div>
         <div className="week">
@@ -133,16 +149,18 @@ function Summary() {
             <div key={day} data-rise={900 + i * 380}>{day}<Check data-pop={2000 + i * 380} /></div>
           ))}
         </div>
-        <div className="total" data-rise="4200">5 jours en mai <strong>1 400 €</strong></div>
+        <div className="activity" data-rise="3500">5 jours en mai <span>·</span> 90 consultations</div>
+        <div className="handover" data-rise="4500"><Check />Transmissions réunies</div>
+        <div className="total" data-rise="5500">Règlement enregistré <strong>1 400 €</strong></div>
       </div>
     </div>
   );
 }
 
 const captions = {
-  criteria: 'Le Dr Bernard et le cabinet des Tilleuls conviennent d’un remplacement du 12 au 16 mai à Lyon.',
-  matching: 'Les médecins partagent les pièces du dossier, les informations du cabinet et prévoient un échange en fin de journée.',
-  report: 'Pour cinq jours de remplacement, 70 % de 2 000 € d’honoraires donnent une rétrocession de 1 400 €.',
+  criteria: 'Le Dr Bernard et le cabinet des Tilleuls partagent six critères. La mission à Lyon 6ᵉ est en médecine générale, de 8 h 30 à 18 h, en cabinet de groupe, avec Doctolib et une patientèle adulte et pédiatrique. Les deux médecins confirment les dates du 12 au 16 mai et une rétrocession de 70 % versée sous sept jours, puis relisent le contrat ensemble.',
+  matching: 'Les médecins partagent contrat, attestation RCP, justificatifs et, si nécessaire, licence ou autorisation. Le cabinet précise les horaires, l’entrée, le stationnement, le logiciel, le contact du secrétariat et la salle de pause. Les médecins prévoient un point à 18 h.',
+  report: 'Le Dr Martin verse au Dr Bernard 70 % de 2 000 € d’honoraires, soit 1 400 €. Le bilan du 12 au 16 mai réunit cinq jours, 90 consultations, les transmissions et le règlement enregistré.',
 };
 
 export function Scenes({ stage }: { stage: keyof typeof captions }) {

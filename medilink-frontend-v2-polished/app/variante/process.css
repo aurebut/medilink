@@ -43,6 +43,7 @@
 }
 .story h3 { font: 600 clamp(30px, 2.7vw, 40px)/1.14 var(--brand-sans); letter-spacing: -.026em; text-wrap: balance; }
 .story p { margin-top: 18px; font-size: 17px; color: var(--muted); line-height: 1.65; }
+.story strong { color: var(--ink); font-weight: 600; }
 @media (max-width: 850px) {
   .ml-process-panel:not([hidden]) { grid-template-columns: 100%; gap: 26px; }
   .scene { grid-row: 1; }

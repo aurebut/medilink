@@ -8,22 +8,25 @@ const stages = [
     key: 'criteria',
     label: 'Matchez',
     title: 'Trouvez le bon accord.',
-    text: 'Mely rapproche les médecins et les cabinets selon leurs dates, leur secteur et leurs conditions d’exercice.',
-    detail: 'Échangez ensuite sur le rythme des consultations et la rétrocession avant de confirmer le remplacement.',
+    intro: 'Mely vérifie les critères indispensables, puis classe les missions selon vos préférences.',
+    text: <><strong>Remplaçant</strong> · Indiquez vos zones de déplacement, vos créneaux, les logiciels connus et les actes acceptés.</>,
+    detail: <><strong>Cabinet</strong> · Précisez les dates, les horaires, le niveau requis, la patientèle et la rétrocession proposée.</>,
   },
   {
     key: 'matching',
     label: 'Pilotez',
     title: 'Passez le relais.',
-    text: 'Réunissez le contrat et les justificatifs, puis partagez les informations pratiques du cabinet.',
-    detail: 'Une question sur le logiciel ou les horaires ? Contactez votre confrère dans la conversation du remplacement.',
+    intro: null,
+    text: <>Partagez le <strong>contrat</strong> et les justificatifs entre médecins. Selon votre situation, joignez la licence ou l’autorisation requise et transmettez le dossier à l’Ordre.</>,
+    detail: <>Avant l’arrivée, précisez les accès, les horaires et les contacts utiles. Pendant la mission, gardez le lien par <strong>messagerie</strong>.</>,
   },
   {
     key: 'report',
     label: 'Concluez',
     title: 'Faites le point ensemble.',
-    text: 'À la fin du remplacement, confirmez les dates réalisées et vérifiez le montant de la rétrocession.',
-    detail: 'Une fois le règlement effectué, consignez-le dans le dossier pour en garder une trace commune.',
+    intro: null,
+    text: <>Confirmez les jours travaillés et vérifiez la <strong>rétrocession</strong> à partir des honoraires déclarés et du taux convenu.</>,
+    detail: <>Une fois le versement effectué par le cabinet, enregistrez le règlement. Pour le <strong>bilan de mission</strong>, faites le point sur les consultations et les transmissions.</>,
   },
 ] as const;
 
@@ -42,11 +45,12 @@ export default function Process() {
           </button>
         ))}
       </div>
-      {stages.map(({ key, title, text, detail }, index) => (
+      {stages.map(({ key, title, intro, text, detail }, index) => (
         <div key={key} role="tabpanel" className="ml-process-panel" id={`ml-panel-${key}`}
           aria-labelledby={`ml-tab-${key}`} hidden={index !== 0} tabIndex={0}>
           <div className="story">
             <h3>{title}</h3>
+            {intro && <p>{intro}</p>}
             <p>{text}</p>
             <p>{detail}</p>
           </div>

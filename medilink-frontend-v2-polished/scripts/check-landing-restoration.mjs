@@ -100,6 +100,15 @@ function assertHomepage(html) {
   const process = sectionMarkup(html, 'fonctionnement', '/');
   assert.equal([...process.matchAll(/role="tab"/g)].length, 3);
   assert.equal([...process.matchAll(/role="tabpanel"/g)].length, 3);
+  const criteria = process.slice(process.indexOf('id="ml-panel-criteria"'), process.indexOf('id="ml-panel-matching"'));
+  assert.equal([...criteria.matchAll(/class="fact"/g)].length, 6);
+  const matchText = visibleText(criteria);
+  for (const point of ['Remplaçant', 'Cabinet', 'Secteur', 'Spécialité', 'Logiciel', 'Horaires', 'Patientèle', 'Cadre', 'rétrocession', 'sous 7 jours', 'Contrat partagé']) {
+    assert.ok(matchText.includes(point), `Matchez explains ${point}`);
+  }
+  for (const point of ['Si nécessaire', 'Secrétariat', 'Règlement enregistré', '90 consultations', 'Transmissions réunies']) {
+    assert.ok(visibleText(process).includes(point), `Mission example includes ${point}`);
+  }
   const walkthrough = sectionMarkup(html, 'plateforme', '/');
   assert.doesNotMatch(walkthrough, /mobile-tour|phone-switch|<button\b/);
   const sections = { continuite: 'mission', communication: 'messages', dossier: 'documents' };
