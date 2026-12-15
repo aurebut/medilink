@@ -1,5 +1,6 @@
 'use client';
 
+import { MelyBrand } from '@/components/MelyBrand';
 import Link from 'next/link';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/components/AuthProvider';
@@ -50,7 +51,7 @@ function VerifyEmailStatus() {
   return (
     <main className="auth-page">
       <div className="auth-card form">
-        <Link className="brand" href="/"><span>Me<em style={{ fontStyle: 'italic' }}>ly</em></span></Link>
+        <Link className="brand" href="/"><MelyBrand /></Link>
         <h1>Vérification email</h1>
         {error ? <Alert type="error">{error}</Alert> : <Alert type="success">{message}</Alert>}
         {ready && !token && user && !user.emailVerified ? (

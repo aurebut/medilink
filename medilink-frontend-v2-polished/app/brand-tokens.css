@@ -38,3 +38,23 @@
   --brand-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   --brand-serif: 'Instrument Serif', Georgia, serif;
 }
+
+/* Signature identity shared by marketing and the three workspaces. */
+:root {
+  --mely-ink: #0a2039;
+  --mely-blue: #215cd1;
+  --mely-mist: #f0f8ff;
+  --mely-line: #d7e3ef;
+  --mely-copy: #435b75;
+  --mely-shadow: 0 18px 48px -30px #103d772e, 0 3px 8px #183e6a05;
+}
+html .mely-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .27em;
+  color: var(--mely-ink);
+  font: 700 var(--brand-size, 30px)/1 var(--brand-sans);
+  letter-spacing: -.055em;
+  white-space: nowrap;
+}
+html .mely-brand svg { flex: none; width: 1.33em; height: 1.33em; color: var(--mely-blue); }

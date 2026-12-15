@@ -55,7 +55,7 @@ export const candidateLanding = `
       <div class="persona-feature-copy reveal">
         <header class="section-head">
           <div class="section-kicker">02 · Échanger avec le médecin</div>
-          <h2 class="section-h" id="echanges-title">Une mission vous plaît ? <em>Parlons des détails.</em></h2>
+          <h2 class="section-h" id="echanges-title">Une mission vous plaît ? <em>Parlons des détails.</em></h2>
           <p class="section-sub">Après votre candidature, échangez directement avec le médecin dans une conversation liée au remplacement.</p>
         </header>
         <ul class="persona-benefits">

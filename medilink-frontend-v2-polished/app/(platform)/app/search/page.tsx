@@ -325,7 +325,7 @@ export default function SearchMissionsPage() {
   return (
     <>
       <PageHeader
-        title="Annonce et candidature"
+        title={<>Annonce et <em>candidature</em></>}
         description="Consultez les missions adaptées à votre profil, recherchez librement et suivez vos candidatures."
       />
 

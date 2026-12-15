@@ -1,5 +1,6 @@
 'use client';
 
+import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { api, primeApiCache, subscribeApiCache } from '@/lib/api';
@@ -237,7 +238,7 @@ export default function CandidateDashboardPage() {
           <h1>{profile?.firstName ? <>Bonjour <em>{profile.firstName}.</em></> : 'Bienvenue dans votre espace.'}</h1>
           <p>Vos missions, vos échanges et votre dossier. Tout pour préparer la suite.</p>
           <div className="overview-header-actions">
-            <LinkButton href="/app/search">Trouver une mission <span aria-hidden="true">↗</span></LinkButton>
+            <LinkButton href="/app/search">Trouver une mission <ArrowUpRight size={16} aria-hidden="true" /></LinkButton>
             <Link className="overview-text-link" href="/app/missions">Suivre mes missions <span aria-hidden="true">→</span></Link>
           </div>
         </div>
@@ -247,7 +248,7 @@ export default function CandidateDashboardPage() {
             <span className="overview-eyebrow">Mon profil</span>
             <strong>{profileName}</strong>
             {profile?.specialty || profile?.city ? <span>{[profile?.specialty, profile?.city].filter(Boolean).join(' · ')}</span> : null}
-            <span className="overview-profile-progress">Profil complété à {completionScore} % <span aria-hidden="true">↗</span></span>
+            <span className="overview-profile-progress">Profil complété à {completionScore} % <ArrowUpRight size={16} aria-hidden="true" /></span>
           </div>
         </Link>
       </header>

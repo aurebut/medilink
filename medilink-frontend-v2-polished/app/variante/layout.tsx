@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import '../brand-tokens.css';
 import './variante.css';
+import '../(public-home)/signature.css';
 
 export const metadata = {
   title: 'Mely — Le remplacement médical, simplifié',
@@ -8,5 +9,5 @@ export const metadata = {
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <html lang="fr"><body>{children}</body></html>;
+  return <html lang="fr"><body className="signature">{children}</body></html>;
 }

@@ -65,7 +65,7 @@ export function MissionActivityReports({ missionTitle, onOpenDocuments }: { miss
       <header className={styles.header}>
         <div>
           <span className={styles.eyebrow}>Le suivi du remplacement</span>
-          <h2>Le fil de l’activité.</h2>
+          <h2>Le fil de <em>l’activité.</em></h2>
           <p>{example ? 'Cabinet des Tilleuls · Médecine générale' : missionTitle}</p>
         </div>
         {example ? <span className={styles.exampleBadge}>Exemple · données fictives</span> : <span className={styles.comingBadge}>À venir</span>}

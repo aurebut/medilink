@@ -573,7 +573,7 @@ export default function RecruiterBillingPage() {
   if (!primary) {
     return (
       <>
-        <PageHeader title="Ma compta" description="Factures, dépenses et budget de vos recrutements." />
+        <PageHeader title={<>Ma <em>compta</em></>} description="Factures, dépenses et budget de vos recrutements." />
         <Card className="card-highlight">
           <h2>Aucun établissement rattaché</h2>
           <p>Créez une fiche établissement pour gérer vos factures et suivre votre budget.</p>
@@ -586,7 +586,7 @@ export default function RecruiterBillingPage() {
   return (
     <>
       <PageHeader
-        title="Ma compta"
+        title={<>Ma <em>compta</em></>}
         description="Cockpit de dépenses, suivi des paiements, factures établissement et exports pour vos missions."
       />
 

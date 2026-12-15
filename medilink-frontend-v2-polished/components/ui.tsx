@@ -1,5 +1,6 @@
 'use client';
 
+import { MelyBrand } from '@/components/MelyBrand';
 import Link from 'next/link';
 import {
   cloneElement,
@@ -191,7 +192,7 @@ export function Badge({ children, tone = 'neutral' }: { children: ReactNode; ton
   return <span className={`badge ${tone}`}>{children}</span>;
 }
 
-export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
+export function PageHeader({ title, description, actions }: { title: ReactNode; description?: string; actions?: ReactNode }) {
   return (
     <div className="page-header">
       <div>
@@ -235,7 +236,7 @@ export function PlatformSplash({ label = 'Préparation de votre espace' }: { lab
     <div className="platform-splash" role="status" aria-label={label}>
       <div className="platform-splash-panel">
         <div className="platform-splash-brand">
-          <span>Me<em>ly</em></span>
+          <MelyBrand />
         </div>
         <LoadingEmblem />
         <div className="platform-splash-copy">

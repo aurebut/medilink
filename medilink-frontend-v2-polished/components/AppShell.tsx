@@ -1,5 +1,6 @@
 'use client';
 
+import { MelyBrand } from '@/components/MelyBrand';
 import Link from 'next/link';
 import {
   Bell,
@@ -674,9 +675,7 @@ export function AppShell({
             onFocus={() => warmRoute(userHomeHref)}
             onMouseEnter={() => warmRoute(userHomeHref)}
           >
-            <span>
-              Me<em>ly</em>
-            </span>
+            <MelyBrand />
           </Link>
           {area !== 'admin' ? (
             <span className="sidebar-context">{areaLabel(area, candidateProfile, user?.role)}</span>

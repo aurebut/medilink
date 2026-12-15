@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Returning to marketing intentionally loads its isolated root document. */
 'use client';
 
+import { ArrowUpRight } from 'lucide-react';
 import { useRef, useState, type FormEvent } from 'react';
 import { apiFetch, ApiError } from '@/lib/api';
 
@@ -39,7 +40,7 @@ export default function DemoForm() {
     <span className="demo-success-icon" aria-hidden="true">✓</span>
     <h3>Merci, votre demande est bien reçue.</h3>
     <p>Notre équipe vous recontactera pour convenir d’un créneau et préparer une démo adaptée à vos besoins.</p>
-    <a className="demo-submit" href="/">Revenir à l’accueil <span aria-hidden="true">↗</span></a>
+    <a className="demo-submit" href="/">Revenir à l’accueil <span aria-hidden="true"><ArrowUpRight size={17} /></span></a>
   </div>;
   return <form onSubmit={submit} className="demo-form" aria-busy={status === 'sending'}>
     <p className="demo-required">Les champs marqués d’un * sont obligatoires.</p>
@@ -57,6 +58,6 @@ export default function DemoForm() {
     <label className="demo-consent"><input name="consent" type="checkbox" required /><span>J’accepte que Mely utilise mes coordonnées pour me recontacter au sujet de ma demande de démo. *</span></label>
     <p className="demo-privacy">Ces informations servent uniquement au traitement de votre demande. Ne renseignez aucune donnée de patient.</p>
     {status === 'error' && <p className="demo-error" role="alert">{error}</p>}
-    <button className="demo-submit" disabled={status === 'sending'} type="submit">{status === 'sending' ? 'Envoi en cours…' : 'Être recontacté(e)'}<span aria-hidden="true">↗</span></button>
+    <button className="demo-submit" disabled={status === 'sending'} type="submit">{status === 'sending' ? 'Envoi en cours…' : 'Être recontacté(e)'}<span aria-hidden="true"><ArrowUpRight size={17} /></span></button>
   </form>;
 }

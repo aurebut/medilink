@@ -1,12 +1,12 @@
 import { interfacePreview } from './landing-interface-preview';
 
-const demo = '<a class="btn btn-primary btn-lg" href="/demo">Demander une démo <span aria-hidden="true">↗</span></a>';
+const demo = '<a class="btn btn-primary btn-lg" href="/demo">Demander une démo</a>';
 
 export const establishmentLanding = `
   <section class="persona-hero" aria-labelledby="hero-title">
     <div class="persona-hero-inner">
       <div class="persona-eyebrow">Pour les médecins remplacés et les cabinets</div>
-      <h1 id="hero-title">Préparez votre remplacement.</h1>
+      <h1 id="hero-title">Préparez votre <em>remplacement.</em></h1>
       <p class="persona-hero-copy">Trouvez votre remplaçant, partagez les documents et retrouvez les comptes rendus de la mission. Un même espace, du premier échange à la rétrocession.</p>
       <div class="hero-ctas">${demo}</div>
       <div class="persona-stage"><div class="persona-photo-frame"><img src="/landing-assets/hero-medecin.png" width="1217" height="562" alt="Médecin généraliste échangeant avec une patiente dans son cabinet" fetchpriority="high" decoding="async"></div></div>
@@ -16,7 +16,7 @@ export const establishmentLanding = `
   <section class="persona-section persona-section--product" id="vivier" aria-labelledby="vivier-title"><div class="persona-section-inner">
       <header class="section-head reveal">
         <div class="section-kicker">01 · Le vivier de remplaçants</div>
-        <h2 class="section-h" id="vivier-title">Des médecins à rencontrer.</h2>
+        <h2 class="section-h" id="vivier-title">Des médecins <em>à rencontrer.</em></h2>
         <p class="section-sub">Au-delà d’un profil, voyez ce qui correspond à votre cabinet. Un clic sur « Voir pourquoi » détaille les points communs, les écarts et les conditions à confirmer.</p>
       </header>
       ${interfacePreview('candidates', 'persona-screen persona-screen--large reveal', 'Les candidatures et leurs critères de compatibilité, avec des données fictives', 'Candidatures Mely : profil sélectionné et compatibilité expliquée par spécialité, niveau, lieu, type de mission, logiciel, patientèle et rétrocession. Données fictives.', 'screenshot')}
@@ -45,7 +45,7 @@ export const establishmentLanding = `
     <div class="persona-feature-row">
       <div class="persona-feature-copy reveal">
         <div class="section-kicker">03 · L’espace documents</div>
-        <h2 id="documents-title">Le bon document,<br><em>au bon endroit</em></h2>
+        <h2 class="section-h" id="documents-title">Le bon document,<br><em>au bon endroit</em></h2>
         <p>Préparez les documents du remplacement et retrouvez les pièces partagées avec votre remplaçant, dans un espace dédié à la mission.</p>
         <ul class="persona-benefits">
           <li><h3>Un contrat à préparer ensemble</h3><p>Identités, dates et rétrocession alimentent le contrat et le courrier à l’Ordre, prêts à relire.</p></li>
@@ -61,7 +61,7 @@ export const establishmentLanding = `
     <div class="persona-feature-row persona-feature-row--reverse">
       <div class="persona-feature-copy reveal">
         <div class="section-kicker">04 · Le paiement de la rétrocession</div>
-        <h2 id="paiement-title">De l’activité déclarée<br><em>au montant à verser.</em></h2>
+        <h2 class="section-h" id="paiement-title">De l’activité déclarée<br><em>au montant à verser.</em></h2>
         <p>Retrouvez les conditions convenues et calculez la rétrocession à partir des honoraires réellement déclarés et du taux accepté.</p>
         <ul class="persona-benefits">
           <li><h3>Un calcul compréhensible</h3><p>Le nombre de consultations et leurs honoraires permettent d’estimer l’activité. Le taux convenu détermine la part du remplaçant.</p></li>

@@ -120,3 +120,121 @@ html body.persona-page .persona-feature-status { margin-top: 17px; color: var(--
   html body.persona-page .persona-price-card { padding: 30px 24px; border-radius: 20px; }
   html body.persona-page .persona-faq-demo .btn { width: 100%; max-width: 340px; }
 }
+
+/* The portrait fills the hero, with its quiet edge behind the text. */
+html body.persona-page #main-content { --persona-space: clamp(54px, 6vw, 86px); }
+html body.persona-page #main-content .persona-hero {
+  isolation: isolate;
+  margin: 0;
+  position: relative;
+  padding: clamp(76px, 8vw, 124px) 0;
+  overflow: hidden;
+  background: var(--mely-mist);
+  text-align: left;
+}
+#main-content .persona-hero .persona-hero-inner {
+  justify-items: start;
+  display: block;
+  position: static;
+  width: min(86%, 1280px);
+  max-width: none;
+  margin: auto;
+  text-align: left;
+}
+#main-content .persona-hero .persona-stage {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 58%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #0001 11%, #0009 28%, black 47%);
+}
+#main-content .persona-hero .persona-photo-frame,
+#main-content .persona-hero .persona-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  object-fit: cover;
+  object-position: center 12%;
+}
+#main-content .persona-hero .persona-photo-frame::after { content: none; }
+#main-content .persona-hero h1 {
+  margin: 22px 0 26px;
+  max-width: 56%;
+  font: 500 clamp(41px, 4.65vw, 73px)/1.08 var(--brand-sans);
+  letter-spacing: -.036em;
+  text-wrap: balance;
+  color: var(--mely-ink);
+}
+#main-content .persona-hero .persona-hero-copy { margin: 0; max-width: min(44%, 28em); font-size: clamp(17px, 1.35vw, 20px); line-height: 1.58; color: #344c65; }
+#main-content .persona-hero .hero-ctas { justify-content: start; margin: 32px 0 0; }
+body.persona-page #main-content .btn-primary {
+  min-height: 51px;
+  padding: 0 24px;
+  border-radius: 50px;
+  background: var(--mely-blue);
+  color: white;
+  font: 600 15px/1.3 var(--brand-sans);
+  letter-spacing: -.018em;
+  box-shadow: 0 4px 10px #0f4ba119;
+}
+body.persona-page #main-content .btn-primary:hover { background: #114bac; }
+body.persona-page #main-content :is(.persona-eyebrow,.section-kicker) {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--mely-blue);
+  font: 600 11px/1.55 var(--brand-sans);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  margin: 0 0 15px;
+}
+body.persona-page #main-content .persona-hero .persona-eyebrow { margin-bottom: 0; }
+body.persona-page #main-content :is(.persona-eyebrow,.section-kicker)::before { content: ''; width: 28px; height: 1px; border-radius: 0; background: currentColor; box-shadow: none; }
+body.persona-page #main-content .section-h {
+  text-wrap: balance;
+  font: 500 clamp(32px, 3.1vw, 47px)/1.11 var(--brand-sans);
+  color: var(--mely-ink);
+  letter-spacing: -.035em;
+}
+body.persona-page #main-content :is(h1, .section-h) em { font: italic 400 1.16em/.94 var(--brand-serif); letter-spacing: -.017em; color: var(--mely-blue); }
+body.persona-page #main-content .section-sub { color: var(--mely-copy); font-size: 16px; line-height: 1.7; }
+#main-content .persona-section:nth-child(odd) { background: #f4f8fc; }
+#main-content .persona-section::after, body.persona-page #main-content .faq::before { content: none; }
+#main-content .persona-benefits { counter-reset: benefit; gap: 22px; }
+#main-content .persona-benefits li { border: 0; position: relative; padding: 0 0 0 33px; counter-increment: benefit; }
+#main-content .persona-benefits li::before { content: counter(benefit, decimal-leading-zero); position: absolute; top: 2px; left: 0; color: var(--mely-blue); font: 600 13px/1.5 var(--brand-sans); }
+#main-content .persona-benefits h3 { font: 600 16px/1.4 var(--brand-sans); color: var(--mely-ink); }
+#main-content .persona-benefits p { font-size: 15px; }
+#main-content .persona-payment-example, #main-content .persona-price-card { box-shadow: var(--mely-shadow); }
+#main-content .persona-price-card h3 { font: 500 27px/1.14 var(--brand-sans); letter-spacing: -.03em; }
+#main-content :is(.persona-price strong, .persona-payment-total strong) { font: 500 clamp(42px,4.2vw,60px)/1 var(--brand-sans); letter-spacing: -.05em; }
+body.persona-page #main-content .faq { border-top: 1px solid var(--mely-line); background: white; }
+body.persona-page #main-content .faq summary { font: 500 17px/1.5 var(--brand-sans); color: var(--mely-ink); }
+@media (min-width: 701px) {
+  #main-content .persona-interface-capture picture { border-radius: 17px; overflow: hidden; border: 5px solid white; box-shadow: 0 22px 48px -20px #0f416a3b; }
+}
+@media (max-width: 850px) {
+  html body.persona-page #main-content .persona-hero {
+    --photo: min(80vw, 460px);
+    padding-block: var(--photo) 40px;
+    background: linear-gradient(var(--mely-mist) 48%, white);
+  }
+  #main-content .persona-hero .persona-hero-inner { width: min(89%,620px); }
+  #main-content .persona-hero .persona-stage { width: 100%; height: var(--photo); mask-image: linear-gradient(black 63%, transparent); }
+  #main-content .persona-hero .persona-photo-frame img { object-position: 58% center; }
+  #main-content .persona-hero .persona-eyebrow { max-width: 100%; font-size: 10px; letter-spacing: .1em; }
+  #main-content .persona-hero h1 { font-size: min(9.25vw, 58px); margin-block: 12px 20px; max-width: 100%; }
+  #main-content .persona-hero .persona-hero-copy { max-width: 100%; font-size: 16px; }
+  #main-content .persona-hero .hero-ctas { margin-top: 23px; }
+  #main-content .persona-hero .btn-primary { width: fit-content; }
+  body.persona-page #main-content .section-h {
+  text-wrap: balance; font-size: clamp(28px, 8.3vw, 38px); }
+}

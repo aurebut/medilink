@@ -1,7 +1,7 @@
 .signature {
-  --mist: #f0f8ff;
-  --ink: #0a2039;
-  --blue: #215cd1;
+  --mist: var(--mely-mist);
+  --ink: var(--mely-ink);
+  --blue: var(--mely-blue);
   --sky: #aeedff;
   --bar-height: 88px;
 }

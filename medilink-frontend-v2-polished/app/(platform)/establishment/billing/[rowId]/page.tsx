@@ -233,7 +233,7 @@ export default function RecruiterBillingMissionDetailPage() {
   if (!primary) {
     return (
       <>
-        <PageHeader title="Mission comptable" description="Accédez aux détails de facturation pour vos recrutements." actions={<LinkButton href="/establishment/billing" variant="light">Retour</LinkButton>} />
+        <PageHeader title={<>Mission <em>comptable</em></>} description="Accédez aux détails de facturation pour vos recrutements." actions={<LinkButton href="/establishment/billing" variant="light">Retour</LinkButton>} />
         <EmptyState title="Établissement introuvable" description="Veuillez créer ou sélectionner un établissement actif." action={<LinkButton href="/establishment/onboarding">Créer mon établissement</LinkButton>} />
       </>
     );
@@ -242,7 +242,7 @@ export default function RecruiterBillingMissionDetailPage() {
   if (!row) {
     return (
       <>
-        <PageHeader title="Mission comptable" description="Cette mission n'est plus disponible dans vos conversations." actions={<LinkButton href="/establishment/billing" variant="light">Retour</LinkButton>} />
+        <PageHeader title={<>Mission <em>comptable</em></>} description="Cette mission n'est plus disponible dans vos conversations." actions={<LinkButton href="/establishment/billing" variant="light">Retour</LinkButton>} />
         {error ? <Alert type="error">{error}</Alert> : null}
         <EmptyState title="Mission introuvable" description="Revenez à Ma compta pour consulter les missions disponibles." action={<LinkButton href="/establishment/billing">Retour à Ma compta</LinkButton>} />
       </>

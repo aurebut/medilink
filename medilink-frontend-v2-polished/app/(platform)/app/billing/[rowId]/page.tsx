@@ -195,7 +195,7 @@ export default function BillingMissionDetailPage() {
   if (!row) {
     return (
       <>
-        <PageHeader title="Mission comptable" description="Cette mission n'est plus disponible dans vos conversations." actions={<LinkButton href="/app/billing" variant="light">Retour</LinkButton>} />
+        <PageHeader title={<>Mission <em>comptable</em></>} description="Cette mission n'est plus disponible dans vos conversations." actions={<LinkButton href="/app/billing" variant="light">Retour</LinkButton>} />
         {error ? <Alert type="error">{error}</Alert> : null}
         <EmptyState title="Mission introuvable" description="Revenez à Ma compta pour consulter les missions disponibles." action={<LinkButton href="/app/billing">Retour à Ma compta</LinkButton>} />
       </>

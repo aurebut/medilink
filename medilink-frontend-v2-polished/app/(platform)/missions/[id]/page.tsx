@@ -1,5 +1,6 @@
 'use client';
 
+import { MelyBrand } from '@/components/MelyBrand';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -99,7 +100,7 @@ export default function MissionPage() {
       <div className="container">
         <nav className="public-nav">
           <Link href={homeHref} className="brand">
-            <span>Me<em style={{ fontStyle: 'italic' }}>ly</em></span>
+            <MelyBrand />
           </Link>
           <div className="nav-actions">
             {authLoading ? null : user ? (

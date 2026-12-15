@@ -142,7 +142,7 @@ export default function ProfilePage() {
     return (
       <>
         <PageHeader
-          title="Mon profil"
+          title={<>Mon <em>profil</em></>}
           description="Retrouvez vos informations professionnelles et vos préférences."
         />
         <Alert type="error">
@@ -290,7 +290,7 @@ export default function ProfilePage() {
   return (
     <>
       <PageHeader
-        title="Mon profil"
+        title={<>Mon <em>profil</em></>}
         description={`Identité, informations professionnelles, préférences de missions et documents vérifiables pour ${gendered(form, 'un candidat', 'une candidate')}.`}
       />
 

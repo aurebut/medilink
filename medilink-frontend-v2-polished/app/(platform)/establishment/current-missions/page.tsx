@@ -416,7 +416,7 @@ export default function EstablishmentCurrentMissionsPage() {
   return (
     <>
       <PageHeader
-        title="Missions en cours"
+        title={<>Missions <em>en cours</em></>}
         description="Suivez les missions pourvues, le candidat assigné et les détails opérationnels à garder sous la main."
       />
 

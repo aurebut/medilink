@@ -1,5 +1,6 @@
 'use client';
 
+import { ArrowUpRight } from 'lucide-react';
 import { ProfileAvatar } from '@/components/ProfileAvatar';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -260,7 +261,7 @@ export default function EstablishmentDashboardPage() {
           <p>Vos remplacements prennent forme. Retrouvez les candidatures, les échanges et les prochaines dates.</p>
           <div className="overview-header-actions">
             <EstablishmentCapabilityGate capability="create_mission">
-              <LinkButton href="/establishment/missions/new">Publier une mission <span aria-hidden="true">↗</span></LinkButton>
+              <LinkButton href="/establishment/missions/new">Publier une mission <ArrowUpRight size={16} aria-hidden="true" /></LinkButton>
             </EstablishmentCapabilityGate>
             <Link className="overview-text-link" href="/establishment/missions">Suivre mes missions <span aria-hidden="true">→</span></Link>
           </div>

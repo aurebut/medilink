@@ -37,7 +37,7 @@ for (const path of publicPages) {
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
   for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(match[1]), `${path}: missing anchor #${match[1]}`);
   for (const match of html.matchAll(/(?:src|href)="(\/(?:landing-[^"?]+|guide-assets\/[^"?]+|favicon\.svg))"/g)) checkedAssets.add(match[1]);
-  for (const match of html.matchAll(/(\/landing-assets\/interface\/[a-z-]+(?:@2x)?\.webp\?v=[a-f0-9]+)/g)) checkedAssets.add(match[1]);
+  for (const match of html.matchAll(/(\/landing-assets\/(?:persona-)?interface\/[a-z-]+(?:@2x)?\.webp\?v=[a-f0-9]+)/g)) checkedAssets.add(match[1]);
   for (const match of html.matchAll(/(\/guide-assets\/[a-z0-9-]+\.(?:webp|jpg))/g)) checkedAssets.add(match[1]);
   for (const match of html.matchAll(/<a\b[^>]*href="(\/[^"#]*)"/g)) checkedLinks.add(match[1].replaceAll('&amp;', '&'));
   if (path.startsWith('/guides/')) {

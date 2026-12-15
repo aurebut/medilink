@@ -4,7 +4,7 @@
   "capturedAt": "2026-09-22T10:00:00.000Z",
   "timezone": "Europe/Paris",
   "locale": "fr-FR",
-  "browser": "154.0.4258.37",
+  "browser": "156.0.8078.79",
   "format": "lossless WebP; native 2x image and downsampled 1x fallback",
   "source": "scripts/capture-persona-interface.mjs",
   "fixture": "scripts/fixtures/persona-interface.mjs",
@@ -34,11 +34,11 @@
       "route": "/app/search",
       "viewport": {
         "width": 1440,
-        "height": 1403
+        "height": 1400
       },
       "crop": {
         "x": 276,
-        "y": 274,
+        "y": 258,
         "width": 1132,
         "height": 1009,
         "selector": ".recommended-missions",
@@ -55,7 +55,7 @@
       "sourceScale": 2,
       "sourceFormat": "png",
       "sourceFullViewport": false,
-      "sha256": "ae0fd55e60e36f495dac5b138f23f5e2ef6012c67ac3e71edc24577e585e2d16"
+      "sha256": "aed4ea6d7c46b38a5d9e86d87085870139417900723a5801a8d10c98d574dc88"
     },
     {
       "name": "search",
@@ -63,20 +63,20 @@
       "route": "/app/search",
       "viewport": {
         "width": 390,
-        "height": 1977
+        "height": 1957
       },
       "crop": {
         "x": 14,
-        "y": 290,
+        "y": 280,
         "width": 362,
-        "height": 1567,
+        "height": 1557,
         "selector": ".recommended-missions",
         "scrollY": 0,
         "clippedBottom": false
       },
       "width": 362,
-      "height": 1567,
-      "previewHeight": 1567,
+      "height": 1557,
+      "previewHeight": 1557,
       "files": [
         "search-mobile.webp",
         "search-mobile@2x.webp"
@@ -84,7 +84,7 @@
       "sourceScale": 2,
       "sourceFormat": "png",
       "sourceFullViewport": false,
-      "sha256": "00e5ede79ccaf5aa9ae1348b3575a2c8383be8b69ac61c18ffdafbb29b3884b4"
+      "sha256": "29dc8fccc9643f32fe6375e7c26356cc71f6f041f42430e36527cc0c705d139f"
     },
     {
       "name": "offer",
@@ -96,7 +96,7 @@
       },
       "crop": {
         "x": 622,
-        "y": 378,
+        "y": 362,
         "width": 786,
         "height": 469,
         "selector": ".search-results .mission-card",
@@ -113,7 +113,7 @@
       "sourceScale": 2,
       "sourceFormat": "png",
       "sourceFullViewport": false,
-      "sha256": "7fd2c7a8690bd96565c19cfcff6d632287dec71df1c1f5c3105a856909abe0df"
+      "sha256": "e11f92ab3da9658fc2d1da3589b7fe0488b3990eb51db051665a66b4f42fd70e"
     },
     {
       "name": "offer",
@@ -121,20 +121,20 @@
       "route": "/app/search?tab=search",
       "viewport": {
         "width": 390,
-        "height": 1314
+        "height": 1294
       },
       "crop": {
         "x": 14,
-        "y": 498,
+        "y": 483,
         "width": 362,
-        "height": 696,
+        "height": 691,
         "selector": ".search-results .mission-card",
         "scrollY": 0,
         "clippedBottom": false
       },
       "width": 362,
-      "height": 696,
-      "previewHeight": 696,
+      "height": 691,
+      "previewHeight": 691,
       "files": [
         "offer-mobile.webp",
         "offer-mobile@2x.webp"
@@ -142,7 +142,7 @@
       "sourceScale": 2,
       "sourceFormat": "png",
       "sourceFullViewport": false,
-      "sha256": "4e2576c19a8b2c8150080d17de63301e93becbeb9355d4d0cfa2a68c96213946"
+      "sha256": "43d164227e6593bbe3bdbb3389aac08737707eabe3371f2e6335a97030e3d072"
     },
     {
       "name": "candidates",
@@ -150,21 +150,21 @@
       "route": "/establishment/missions?tab=applications",
       "viewport": {
         "width": 1600,
-        "height": 1807
+        "height": 1781
       },
       "crop": {
         "x": 332,
-        "y": 249,
+        "y": 236,
         "width": 1180,
-        "height": 1438,
+        "height": 1425,
         "selector": ".establishment-application-section-current",
         "scrollY": 0,
         "clippedBottom": false
       },
       "selection": "Sarah Bernard · Voir pourquoi développé",
       "width": 1180,
-      "height": 1438,
-      "previewHeight": 1438,
+      "height": 1425,
+      "previewHeight": 1425,
       "files": [
         "candidates-desktop.webp",
         "candidates-desktop@2x.webp"
@@ -172,7 +172,7 @@
       "sourceScale": 2,
       "sourceFormat": "png",
       "sourceFullViewport": false,
-      "sha256": "209c10478c2f696921b0420542310bbbdd90326a862ee549ab635391d5659f86"
+      "sha256": "188cba100441c1d816c7efa3cf78b3b930beac5e38e09873dd9933515f3b4b64"
     },
     {
       "name": "candidates",
@@ -180,21 +180,21 @@
       "route": "/establishment/missions?tab=applications",
       "viewport": {
         "width": 390,
-        "height": 2895
+        "height": 2874
       },
       "crop": {
         "x": 14,
-        "y": 350,
+        "y": 340,
         "width": 362,
-        "height": 2425,
+        "height": 2414,
         "selector": ".establishment-application-section-current",
         "scrollY": 0,
         "clippedBottom": false
       },
       "selection": "Sarah Bernard · Voir pourquoi développé",
       "width": 362,
-      "height": 2425,
-      "previewHeight": 2425,
+      "height": 2414,
+      "previewHeight": 2414,
       "files": [
         "candidates-mobile.webp",
         "candidates-mobile@2x.webp"
@@ -202,7 +202,7 @@
       "sourceScale": 2,
       "sourceFormat": "png",
       "sourceFullViewport": false,
-      "sha256": "dad4837f04964e45208bc11416fc3abd3f023914c1416e53609a22d1e6b438e7"
+      "sha256": "47ca813ed0b850f61007b4388929ff24f386672cde172fdf83b173d2a693975e"
     },
     {
       "name": "report",
@@ -214,17 +214,17 @@
       },
       "crop": {
         "x": 678,
-        "y": 272,
+        "y": 257,
         "width": 834,
-        "height": 755,
+        "height": 745,
         "selector": "[data-activity-reports]",
         "scrollY": 0,
         "clippedBottom": false
       },
       "selection": "Exemple interactif · période hebdomadaire",
       "width": 834,
-      "height": 755,
-      "previewHeight": 755,
+      "height": 745,
+      "previewHeight": 745,
       "files": [
         "report-desktop.webp",
         "report-desktop@2x.webp"
@@ -232,7 +232,7 @@
       "sourceScale": 2,
       "sourceFormat": "png",
       "sourceFullViewport": false,
-      "sha256": "66d14bddd0d6945f87b8e24eed0e1fcea7e95dcdbbe125e91a9e953d2af9a943"
+      "sha256": "a28843ce7cea5d7642c555d807fa2822653c56ceca840e438acc8ad6689524f7"
     },
     {
       "name": "report",
@@ -240,21 +240,21 @@
       "route": "/establishment/current-missions?section=reports&reportPeriod=week&reportDate=2026-09-25",
       "viewport": {
         "width": 390,
-        "height": 1875
+        "height": 1863
       },
       "crop": {
         "x": 14,
-        "y": 532,
+        "y": 522,
         "width": 362,
-        "height": 1223,
+        "height": 1221,
         "selector": "[data-activity-reports]",
         "scrollY": 0,
         "clippedBottom": false
       },
       "selection": "Exemple interactif · période hebdomadaire",
       "width": 362,
-      "height": 1223,
-      "previewHeight": 1223,
+      "height": 1221,
+      "previewHeight": 1221,
       "files": [
         "report-mobile.webp",
         "report-mobile@2x.webp"
@@ -262,7 +262,7 @@
       "sourceScale": 2,
       "sourceFormat": "png",
       "sourceFullViewport": false,
-      "sha256": "e146f1e832ad2df4b5dc9ca1b055dd3421b56acb653f14f61078301686f2553d"
+      "sha256": "34f55d4c572d0852fedf49bc47601a370cba612acfb799d82610168603e1d9f0"
     }
   ]
 }

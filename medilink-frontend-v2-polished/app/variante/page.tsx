@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Activity, ArrowRight, CalendarCheck2 } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Navigation, { Logo, Profiles } from './Navigation';
 import Questions from './Questions';
 import Process from './Process';
@@ -25,11 +25,11 @@ export default function Page() {
     <>
       <Navigation />
       <main>
-        <section className="hero">
-          <Waves />
-          <div className="wrap intro">
-            <div>
-              <p className="label"><Activity aria-hidden="true" />Médecine générale</p>
+        <section className="cover-story">
+          <Image className="consultation" src={photo} alt="Deux médecins échangent au cabinet autour d’une tablette" unoptimized priority />
+          <div className="wrap cover-content">
+            <div className="headline">
+              <p className="label">Médecine générale</p>
               <h1>Le remplacement<br /> médical, <em>simplifié.</em></h1>
               <p className="lead">Mely réunit médecins remplaçants et cabinets pour trouver, organiser et suivre chaque remplacement au même endroit.</p>
               <div className="actions"><Profiles /></div>
@@ -38,21 +38,14 @@ export default function Page() {
                 Conçu avec des médecins généralistes
               </div>
             </div>
-            <div className="visual">
-              <Image className="photo" src={photo} alt="Deux médecins échangent au cabinet autour d’une tablette" unoptimized priority />
-              <div className="notice" aria-hidden="true">
-                <span><CalendarCheck2 /></span>
-                <div><strong>Remplacement confirmé</strong>Du 12 au 16 mai · Lyon</div>
-              </div>
-            </div>
           </div>
         </section>
         <Process />
         <Walkthrough />
-        <section className="demo">
+        <section className="invitation">
           <Waves />
           <div className="wrap">
-            <h2>Préparons votre prochain remplacement.</h2>
+            <h2>Préparons votre prochain <em>remplacement.</em></h2>
             <a className="button primary" href="/demo">Demander une démo <ArrowRight /></a>
           </div>
         </section>

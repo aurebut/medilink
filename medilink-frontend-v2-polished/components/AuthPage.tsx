@@ -1,10 +1,11 @@
+import { MelyBrand } from '@/components/MelyBrand';
 import Link from 'next/link';
 import type { FormEventHandler, ReactNode } from 'react';
 
 function AuthBrand({ compact = false }: { compact?: boolean }) {
   return (
     <Link className={`auth-brand ${compact ? 'auth-brand-compact' : ''}`} href="/">
-      <span className="auth-brand-name">Me<em>ly</em></span>
+      <MelyBrand />
     </Link>
   );
 }

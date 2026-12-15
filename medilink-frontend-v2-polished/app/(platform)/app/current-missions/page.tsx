@@ -237,7 +237,7 @@ export default function CandidateCurrentMissionsPage() {
   return (
     <>
       <PageHeader
-        title="Missions en cours"
+        title={<>Missions <em>en cours</em></>}
         description="Votre suivi de mission côté candidat : départ, consignes, établissement et prochaines actions."
       />
 

@@ -155,7 +155,7 @@ export default function EstablishmentMissionsPage() {
   return (
     <>
       <PageHeader
-        title="Annonce et candidature"
+        title={<>Annonce et <em>candidature</em></>}
         description="Publiez vos missions et traitez les candidatures reçues depuis le même espace."
         actions={
           primary ? (

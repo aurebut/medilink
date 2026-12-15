@@ -253,7 +253,7 @@ export default function AdminMatchingPage() {
   return (
     <div className="admin-matching-page">
       <PageHeader
-        title="Matching intelligent"
+        title={<>Matching <em>intelligent</em></>}
         description="Analyse les profils candidats, explique les décisions de scoring et pilote les vagues de recommandations."
         actions={<Button variant="light" onClick={() => void loadMissions()}>Rafraîchir</Button>}
       />

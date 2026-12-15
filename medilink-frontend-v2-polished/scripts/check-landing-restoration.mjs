@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-// The approved Signature homepage replaces the old home. The persona pages and shared public assets still use the original styling.
+// Signature is shared by the homepage and persona pages. Keep the underlying static assets intact.
 const reference = '60c8e06';
 const base = (process.argv[2] || 'http://localhost:3100').replace(/\/$/, '');
 const pages = { '/': 'landing.html', '/remplacement-medical': 'landing-medecin.html', '/trouver-medecin-remplacant': 'landing-etablissement.html' };

@@ -1,5 +1,6 @@
 'use client';
 
+import { MelyBrand } from '@/components/MelyBrand';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/components/AuthProvider';
@@ -102,7 +103,7 @@ export default function PublicSearchPage() {
       <div className="container">
         <nav className="public-nav">
           <Link href="/" className="brand">
-            <span>Me<em style={{ fontStyle: 'italic' }}>ly</em></span>
+            <MelyBrand />
           </Link>
           <div className="nav-actions">
             {authLoading ? null : user ? (
@@ -117,7 +118,7 @@ export default function PublicSearchPage() {
         </nav>
 
         <section className="public-search-head">
-          <h1>Rechercher une mission</h1>
+          <h1>Rechercher une <em>mission</em></h1>
           <p>Parcourir les missions publiées par les établissements partenaires.</p>
 
           <div className="card public-search-form">

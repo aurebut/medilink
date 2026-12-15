@@ -273,7 +273,7 @@ export default function ApplyMissionPage() {
   return (
     <>
       <PageHeader
-        title="Postuler à la mission"
+        title={<>Postuler à la <em>mission</em></>}
         description="Relisez les informations, ajoutez un message de candidature si besoin, puis envoyez votre dossier."
         actions={<LinkButton variant="light" href={getCandidateMissionPath(mission.id)}>Voir détails de la mission</LinkButton>}
       />

@@ -181,7 +181,7 @@ export function AccountSettingsPage() {
     <>
       <div>
         <PageHeader
-          title="Paramètres du compte"
+          title={<>Paramètres du <em>compte</em></>}
           description="Email de connexion, sécurité et déconnexion de votre session Mely."
         />
 

@@ -872,7 +872,7 @@ export default function NewMissionPage() {
     return (
       <>
         <PageHeader
-          title="Créer une mission"
+          title={<>Créer une <em>mission</em></>}
           description="Un établissement est requis avant de pouvoir publier une mission."
         />
         <Card className="card-highlight">
@@ -940,7 +940,7 @@ export default function NewMissionPage() {
   return (
     <div className="new-mission-page">
       <PageHeader
-        title="Créer une mission"
+        title={<>Créer une <em>mission</em></>}
         description={selectedEstablishment ? `Établissement : ${selectedEstablishment.name}` : 'Choisissez un établissement pour rattacher la mission.'}
       />
       <div className="wizard-layout">
@@ -1118,7 +1118,7 @@ function PublicationAccessGate({
   return (
     <div className="new-mission-page">
       <PageHeader
-        title="Publier une annonce"
+        title={<>Publier une <em>annonce</em></>}
         description="Choisissez votre mode d'accès ou gérez vos brouillons avant de remplir le formulaire."
       />
 
