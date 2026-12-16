@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionTabs } from '@/components/SectionTabs';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 import type { Application, ApplicationStatus, Mission } from '@/lib/types';
@@ -171,20 +172,7 @@ export default function EstablishmentMissionsPage() {
       />
       {error ? <Alert type="error">{error}</Alert> : null}
 
-      <div className="billing-tabs" role="tablist" aria-label="Sections des annonces" style={{ marginBottom: 18 }}>
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            className={activeTab === tab.id ? 'active' : ''}
-            onClick={() => selectTab(tab.id)}
-            role="tab"
-            aria-selected={activeTab === tab.id}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      <SectionTabs label="Sections des annonces" options={tabs} active={activeTab} onSelect={selectTab} />
 
       {!primary ? (
         <Card className="card-highlight">

@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionTabs } from '@/components/SectionTabs';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { api } from '@/lib/api';
 import { agreementLabel, agreementTone, buildCalendarEventWeeks, conversationForApplication, dateKey, dateRangeKeys, isCandidateAgendaApplication, latestAgreement, missionDateValue, missionEndDateValue, sortByMissionDate, weekDayLabels } from '@/lib/candidate-workspace';
@@ -255,20 +256,7 @@ export default function CandidateAgendaPage() {
       />
       {notesError ? <Alert type="error">{notesError}</Alert> : null}
 
-      <div className="candidate-page-tabs billing-tabs" role="tablist" aria-label="Navigation de l'agenda" style={{ marginBottom: 18 }}>
-        {agendaSections.map((section) => (
-          <button
-            key={section.id}
-            type="button"
-            className={activeSection === section.id ? 'active' : ''}
-            onClick={() => setActiveSection(section.id)}
-            role="tab"
-            aria-selected={activeSection === section.id}
-          >
-            {section.label}
-          </button>
-        ))}
-      </div>
+      <SectionTabs label="Navigation de l'agenda" options={agendaSections} active={activeSection} onSelect={setActiveSection} />
 
       {activeSection === 'calendar' ? (
         <>
@@ -327,6 +315,9 @@ export default function CandidateAgendaPage() {
                             key={day.key}
                             type="button"
                             data-day-key={day.key}
+                            aria-current={day.isToday ? 'date' : undefined}
+                            aria-expanded={detailOpen && selectedDay === day.key}
+                            aria-label={`${day.date.toLocaleDateString('fr-FR', { dateStyle: 'full' })}, ${dayEvents.length} mission${dayEvents.length > 1 ? 's' : ''}${hasNote ? ', note' : ''}`}
                             className={`agenda-day ${day.inMonth ? '' : 'muted'} ${day.isToday ? 'today' : ''} ${day.isWeekend ? 'weekend' : ''} ${selectedDay === day.key ? 'selected' : ''}`}
                             onClick={() => {
                               if (selectedDay === day.key) {

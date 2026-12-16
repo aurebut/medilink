@@ -1,0 +1,54 @@
+.schedule {
+  background: white;
+  padding: clamp(18px, 2vw, 28px);
+  border: 1px solid var(--brand-line);
+  border-radius: 20px;
+  min-width: 0;
+  box-shadow: var(--mely-shadow);
+  container-type: inline-size;
+}
+.header, .navigation, .event, .header a, .navigation button { display: flex; align-items: center; }
+.header, .navigation { justify-content: space-between; gap: 6px; }
+.header { margin-bottom: 16px; }
+.header strong { font: 550 clamp(19px, 2vw, 25px)/1.2 var(--brand-sans); letter-spacing: -.035em; }
+.header a { gap: 4px; font-size: 14px; font-weight: 550; color: var(--mely-blue); min-height: 36px; }
+.header a:hover { text-decoration: underline; }
+.layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); align-items: center; gap: 4%; }
+.navigation { margin-bottom: 8px; font: 550 14px/1.4 var(--brand-sans); }
+.schedule button { color: inherit; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.navigation button { min-width: 36px; min-height: 36px; justify-content: center; border-radius: 18px; color: var(--mely-blue); }
+.navigation button:not(:has(svg)) { padding: 0 10px; }
+.navigation button:disabled { color: #a4b4c6; cursor: default; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 3px; }
+.days button { position: relative; display: grid; place-items: center; gap: 3px; border-radius: 14px; padding: 8px 0 16px; color: var(--mely-ink); }
+.days span { font-size: 12px; color: var(--mely-copy); }
+.days strong { font: 550 18px/1.2 var(--brand-sans); }
+.days i { position: absolute; bottom: 7px; background: var(--mely-blue); width: 5px; height: 5px; border-radius: 50%; }
+.days button[aria-current], .schedule button:enabled:hover { background: var(--brand-mist); color: var(--mely-blue); }
+.days button[aria-current] span, .days button[aria-pressed=true] span { color: inherit; }
+.days button[aria-pressed=true], .days button[aria-pressed=true]:hover { color: white; background: var(--mely-blue); }
+.days button[aria-pressed=true] i { background: currentColor; }
+.list { border-left: 1px solid var(--brand-line); padding-left: 7%; display: grid; gap: 8px; overflow-wrap: anywhere; min-width: 0; }
+.list > span { font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--mely-blue); text-transform: uppercase; }
+.list p { margin: 0; font-size: 16px; }
+.event { gap: 14px; color: var(--mely-ink); padding: 6px 0; }
+.event + .event { border-top: 1px solid var(--brand-line); }
+.event div { display: grid; gap: 5px; }
+.event .photo { width: 56px; height: 56px; flex: none; border-radius: 14px; }
+.event strong { font: 550 18px/1.25 var(--brand-sans); letter-spacing: -.025em; }
+.event:hover strong { color: var(--mely-blue); }
+.event span, .event small { color: var(--mely-copy); font-size: 13px; line-height: 1.4; }
+.event span { color: var(--mely-blue); font-weight: 550; }
+.event svg { flex: none; margin-left: auto; }
+@container (max-width: 680px) {
+  .header { margin-bottom: 5px; }
+  .layout { grid-template-columns: minmax(0,1fr); gap: 15px; }
+  .list { border: none; border-top: 1px solid var(--brand-line); padding: 16px 0 0; }
+  .event { gap: 10px; }
+  .event strong { font-size: 16px; }
+}
+@container (max-width: 330px) {
+  .event .photo, .header svg { display: none; }
+  .header a { font-size: 13px; }
+  .days { gap: 0; }
+}

@@ -15,8 +15,8 @@ export default function GuidesPage() {
   return <main id="main-content" className="guides-main">
     <nav aria-label="Fil d’Ariane"><ol className="guide-breadcrumb"><li><a href="/">Accueil</a></li><li aria-current="page">Guides</li></ol></nav>
     <header className="guide-header guide-index-header"><p className="guide-kicker">Le carnet du remplacement</p><h1>Le remplacement en médecine générale,<br /><em>en pratique.</em></h1><p className="guide-intro">Nos guides du remplacement en médecine générale : des repères concrets pour choisir une mission, clarifier les conditions et prendre ses marques au cabinet.</p></header>
-    <GuideCard guide={guides[0]} featured />
     <nav className="guide-collections-nav" aria-label="Thèmes des guides">{collections.map(collection => <a href={`#${collection.id}`} key={collection.id}>{collection.title} <span aria-hidden="true">↓</span></a>)}</nav>
+    <GuideCard guide={guides[0]} featured />
     {collections.map((collection, index) => <section className="guide-collection" id={collection.id} key={collection.id} aria-labelledby={`${collection.id}-title`}>
       <div className="guide-collection-heading"><span className="guide-collection-number" aria-hidden="true">0{index + 1}</span><div><h2 id={`${collection.id}-title`}>{collection.title}</h2><p>{collection.description}</p></div></div>
       <div className="editorial-grid">{guides.filter(guide => collection.topics.includes(guide.topic)).map(guide => <GuideCard guide={guide} key={guide.slug} />)}</div>

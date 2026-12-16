@@ -154,22 +154,6 @@
 :where(.workspace-shell) .workspace-design .overview-dashboard .dashboard-finance-status p { font-size: 13px; line-height: 1.75; }
 :where(.workspace-shell) .workspace-design .overview-dashboard .dashboard-finance-status .btn { margin-top: 4px; }
 
-:where(.workspace-shell) .workspace-design .overview-dashboard .dashboard-week-summary { max-width: none; }
-:where(.workspace-shell) .workspace-design .overview-dashboard .dashboard-next-event.compact { grid-template-columns: 86px minmax(0, 1fr) auto; gap: 20px; padding: 0; border: 0; border-radius: 0; background: transparent; }
-:where(.workspace-shell) .workspace-design .overview-dashboard .dashboard-date-tile { border: 1px solid var(--brand-line); border-radius: 12px; background: var(--brand-paper); box-shadow: none; }
-:where(.workspace-shell) .workspace-design .overview-dashboard .dashboard-date-tile strong { color: var(--brand-primary); font-size: 20px; font-weight: 500; }
-:where(.workspace-shell) .workspace-design .overview-dashboard .dashboard-date-tile span { color: var(--brand-muted); font-size: 11px; }
-:where(.workspace-shell) .workspace-design .overview-dashboard .overview-next-identity { display: flex; align-items: center; gap: 15px; min-width: 0; }
-:where(.workspace-shell) .workspace-design .overview-next-identity > div { min-width: 0; }
-:where(.workspace-shell) .workspace-design .overview-dashboard .overview-next-identity > div > span { display: block; color: var(--brand-muted); font-size: 10px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
-:where(.workspace-shell) .workspace-design .overview-dashboard .overview-next-identity > div > strong { display: block; margin: 5px 0; font-size: 14px; font-weight: 500; }
-:where(.workspace-shell) .workspace-design .overview-dashboard .week-panel { padding: 16px; border-color: var(--brand-line); border-radius: 14px; background: var(--brand-canvas); box-shadow: none; }
-:where(.workspace-shell) .workspace-design .overview-dashboard .week-panel-head strong { font-weight: 500; }
-:where(.workspace-shell) .workspace-design .overview-dashboard .week-day { background: var(--brand-paper); border-color: var(--brand-line); border-radius: 10px; box-shadow: none; }
-:where(.workspace-shell) .workspace-design .overview-dashboard .week-day-head span { color: var(--brand-muted); font-size: 10px; font-weight: 500; }
-:where(.workspace-shell) .workspace-design .overview-dashboard .week-day-head strong { font-weight: 500; }
-:where(.workspace-shell) .workspace-design .overview-dashboard .week-day.today { border-color: var(--brand-primary); background: var(--brand-mist); }
-:where(.workspace-shell) .workspace-design .overview-dashboard .week-day.today .week-day-head strong { color: var(--brand-primary); }
 :where(.workspace-shell) .workspace-design .overview-dashboard .dashboard-mission-list { max-height: 330px; }
 :where(.workspace-shell) .workspace-design .overview-dashboard .dashboard-list-item { padding-block: 18px; }
 :where(.workspace-shell) .workspace-design .overview-dashboard .dashboard-list-item:first-child { padding-top: 0; }
@@ -219,10 +203,6 @@
   :where(.workspace-shell) .workspace-design .overview-header-actions .btn { font-size: 12px; }
   :where(.workspace-shell) .workspace-design .overview-text-link { font-size: 12px; gap: 7px; }
   :where(.workspace-shell) .workspace-design .overview-dashboard .card { padding: 18px; }
-  :where(.workspace-shell) .workspace-design .overview-dashboard .dashboard-next-event.compact { grid-template-columns: 68px minmax(0, 1fr); gap: 14px; }
-  :where(.workspace-shell) .workspace-design .overview-dashboard .overview-next-identity { align-items: flex-start; flex-direction: column; gap: 10px; }
-  :where(.workspace-shell) .workspace-design .overview-dashboard .dashboard-next-event.compact > .btn { grid-column: 1 / -1; justify-self: stretch; }
-  :where(.workspace-shell) .workspace-design .overview-dashboard .dashboard-date-tile { align-self: start; }
   :where(.workspace-shell) .workspace-design .overview-dashboard .overview-row-photo { width: 54px; height: 54px; }
   :where(.workspace-shell) .workspace-design .overview-dashboard .overview-establishment-photo { width: 62px; }
   :where(.workspace-shell) .workspace-design .overview-dashboard .overview-mission-identity { gap: 12px; }

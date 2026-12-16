@@ -1,0 +1,42 @@
+.frame { container-type: inline-size; min-width: 0; margin-bottom: 18px; }
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--brand-line);
+  border-radius: 26px;
+  background: white;
+}
+.tabs button {
+  flex: 1 1 auto;
+  min-height: 42px;
+  border: 0;
+  border-radius: 22px;
+  padding: 9px 16px;
+  background: transparent;
+  cursor: pointer;
+  font: 550 14px/1.26 var(--brand-sans);
+  color: var(--mely-copy);
+  text-wrap: balance;
+  transition: background-color .15s, color .15s;
+}
+.tabs button:hover { color: var(--mely-blue); background: var(--mely-mist); }
+.tabs button[aria-selected=true] { color: white; background: var(--mely-ink); }
+@container (max-width: 910px) {
+  .tabs:is([data-size="5"],[data-size="6"]) { border-radius: 18px; width: 100%; }
+  .tabs:is([data-size="5"],[data-size="6"]) button { flex: 1 0 29%; padding: 7px; border-radius: 13px; }
+}
+@container (max-width: 520px) {
+  .tabs { width: 100%; border-radius: 18px; }
+  .tabs button { font-size: 13px; padding: 6px 4px; border-radius: 13px; flex-basis: 0; }
+  .tabs[data-size="4"] button { flex: 1 0 46%; }
+}
+@container (max-width: 430px) {
+  .tabs:is([data-size="5"],[data-size="6"]) button { flex: 1 0 46%; padding: 6px 4px; }
+}
+@container (max-width: 315px) {
+  .tabs button { font-size: 12px; padding-inline: 2px; }
+}

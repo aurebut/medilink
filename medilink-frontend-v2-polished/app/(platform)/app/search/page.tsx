@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionTabs } from '@/components/SectionTabs';
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { api } from '@/lib/api';
@@ -122,6 +123,14 @@ export default function SearchMissionsPage() {
   const cachedApplications = api.getSync<Application[]>('/me/applications');
   const cachedProfile = api.getSync<Profile>('/me/profile');
   const [activeTab, setActiveTab] = useState<SearchTab>('recommended');
+  function selectTab(tab: SearchTab) {
+    setActiveTab(tab);
+    const url = new URL(window.location.href);
+    if (tab === 'recommended') url.searchParams.delete('tab');
+    else url.searchParams.set('tab', tab);
+    window.history.replaceState(null, '', url);
+  }
+
   const [items, setItems] = useState<Mission[]>(cachedMissions?.items || []);
   const [total, setTotal] = useState(cachedMissions?.total || 0);
   const [page, setPage] = useState(1);
@@ -329,31 +338,7 @@ export default function SearchMissionsPage() {
         description="Consultez les missions adaptées à votre profil, recherchez librement et suivez vos candidatures."
       />
 
-      <div className="billing-tabs" role="tablist" aria-label="Sections des annonces" style={{ marginBottom: 18 }}>
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            className={activeTab === tab.id ? 'active' : ''}
-            onClick={() => {
-              setActiveTab(tab.id);
-              if (typeof window !== 'undefined') {
-                const url = new URL(window.location.href);
-                if (tab.id === 'applications' || tab.id === 'search') {
-                  url.searchParams.set('tab', tab.id);
-                } else {
-                  url.searchParams.delete('tab');
-                }
-                window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
-              }
-            }}
-            role="tab"
-            aria-selected={activeTab === tab.id}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      <SectionTabs label="Sections des annonces" options={tabs} active={activeTab} onSelect={selectTab} />
 
       {activeTab === 'recommended' ? (
         <div className="grid search-results recommended-missions">
@@ -369,7 +354,7 @@ export default function SearchMissionsPage() {
                     {plural(recommendedMissions.length, 'mission publiée', 'missions publiées')} selon votre profil.
                   </div>
                 </div>
-                <Button type="button" variant="light" onClick={() => setActiveTab('search')}>Recherche avancée</Button>
+                <Button type="button" variant="light" onClick={() => { setFiltersOpen(true); selectTab('search'); }}>Recherche avancée</Button>
               </div>
               {recommendedMissions.map((mission) => (
                 <MissionCard
@@ -616,7 +601,7 @@ export default function SearchMissionsPage() {
               title="Aucune candidature"
               description="Commence par chercher une mission."
               action={
-                <Button onClick={() => setActiveTab('search')}>
+                <Button onClick={() => selectTab('search')}>
                   Chercher une mission
                 </Button>
               }

@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionTabs } from '@/components/SectionTabs';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { ApiError, api } from '@/lib/api';
 import type { Establishment, EstablishmentBillingStatus, EstablishmentType } from '@/lib/types';
@@ -219,20 +220,7 @@ export default function EstablishmentOnboardingPage() {
   return (
     <>
       <PageHeader title="Établissement" description="Créez ou consultez votre établissement recruteur." />
-      <div className="candidate-page-tabs billing-tabs" role="tablist" aria-label="Sections établissement" style={{ marginBottom: 18 }}>
-        {visibleInfoTabs.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            className={activeTab === tab.id ? 'active' : ''}
-            onClick={() => selectTab(tab.id)}
-            role="tab"
-            aria-selected={activeTab === tab.id}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      <SectionTabs label="Sections établissement" options={visibleInfoTabs} active={activeTab} onSelect={selectTab} />
 
       {message ? <Alert type="success">{message}</Alert> : null}
       {error ? <Alert type="error">{error}</Alert> : null}

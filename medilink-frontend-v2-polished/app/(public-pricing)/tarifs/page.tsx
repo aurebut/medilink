@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Check } from 'lucide-react';
 import { pageMetadata } from '@/lib/seo';
 import '../../(public-home)/blue-editorial.css';
 import './pricing.css';
@@ -37,9 +37,13 @@ export default function PricingPage() {
       <p className="pricing-eyebrow">Les tarifs Mely</p>
       <h1>Le bon match.<br /><em>Le juste prix.</em></h1>
       <p>Gratuit pour les remplaçants.<br />Deux formules pour les médecins remplacés.</p>
+      <div className="pricing-jumps" role="group" aria-label="Aller aux tarifs">
+        <a href="#remplacant">Remplaçant <ArrowDown size={15} aria-hidden /></a>
+        <a href="#remplace">Remplacé <ArrowDown size={15} aria-hidden /></a>
+      </div>
     </header>
 
-    <section className="pricing-category pricing-category--candidate" aria-labelledby="pricing-candidate-title">
+    <section id="remplacant" className="pricing-category pricing-category--candidate" aria-labelledby="pricing-candidate-title">
       <header className="pricing-category-heading">
         <h2 id="pricing-candidate-title">Médecin <span className="pricing-title-accent">remplaçant</span></h2>
       </header>
@@ -54,7 +58,7 @@ export default function PricingPage() {
       </div>
     </section>
 
-    <section className="pricing-category pricing-category--establishment" aria-labelledby="pricing-establishment-title">
+    <section id="remplace" className="pricing-category pricing-category--establishment" aria-labelledby="pricing-establishment-title">
       <header className="pricing-category-heading">
         <h2 id="pricing-establishment-title">Médecin <span className="pricing-title-accent">remplacé</span></h2>
         <p>Un besoin ponctuel ou des remplacements toute l’année : choisissez votre formule.</p>

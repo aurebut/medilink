@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionTabs } from '@/components/SectionTabs';
 import { useEffect, useMemo, useState } from 'react';
 import { api, clearApiCache, isMockStorageUrl, subscribeApiCache } from '@/lib/api';
 import { agreementLabel, agreementNextStep, conversationForApplication, latestAgreement } from '@/lib/candidate-workspace';
@@ -171,9 +172,21 @@ export default function CandidateCurrentMissionsPage() {
   const [applications, setApplications] = useState<Application[]>([]);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeSection, setActiveSection] = useState<MissionSection>('pilotage');
+  const [applicationId, setApplicationId] = useState('');
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('section') === 'documents') setActiveSection('documents');
+    const params = new URLSearchParams(window.location.search);
+    const section = missionSections.find(item => item.id === params.get('section'));
+    if (section) setActiveSection(section.id);
+    setApplicationId(params.get('application') || '');
   }, []);
+
+  function selectSection(section: MissionSection) {
+    setActiveSection(section);
+    const url = new URL(window.location.href);
+    url.searchParams.set('section', section);
+    window.history.replaceState(null, '', url);
+  }
+
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -230,7 +243,7 @@ export default function CandidateCurrentMissionsPage() {
     return [...rows].sort((a, b) => rowPriority(a) - rowPriority(b) || missionSortValue(a) - missionSortValue(b))[0] || null;
   }, [rows]);
 
-  const selectedRow = priorityRow || rows[0] || null;
+  const selectedRow = rows.find(row => row.application.id === applicationId) || priorityRow;
 
   if (loading) return <LoadingCard label="Chargement de vos missions en cours..." />;
 
@@ -251,24 +264,28 @@ export default function CandidateCurrentMissionsPage() {
         />
       ) : (
         <>
-          <div className="candidate-page-tabs billing-tabs" role="tablist" aria-label="Sections de la mission sélectionnée">
-            {missionSections.map((section) => (
-              <button
-                key={section.id}
-                type="button"
-                className={activeSection === section.id ? 'active' : ''}
-                onClick={() => setActiveSection(section.id)}
-                role="tab"
-                aria-selected={activeSection === section.id}
-              >
-                {section.label}
-              </button>
-            ))}
-          </div>
+          {rows.length > 1 && (
+            <label className="field mission-picker">
+              <span className="label">Votre mission</span>
+              <select className="select" value={selectedRow?.application.id} onChange={event => {
+                setApplicationId(event.target.value);
+                const url = new URL(window.location.href);
+                url.searchParams.set('application', event.target.value);
+                window.history.replaceState(null, '', url);
+              }}>
+                {rows.map(({ application, startDate }) => (
+                  <option key={application.id} value={application.id}>
+                    {application.mission?.title || 'Mission'} · {application.mission?.establishment?.name || application.mission?.city} · {startDate ? formatDate(startDate) : 'Date à confirmer'}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <SectionTabs label="Sections de la mission sélectionnée" options={missionSections} active={activeSection} onSelect={selectSection} />
 
           <div className="candidate-current-layout">
             {selectedRow ? (
-              <MissionControlPanel row={selectedRow} activeSection={activeSection} />
+              <MissionControlPanel key={selectedRow.application.id} row={selectedRow} activeSection={activeSection} />
             ) : null}
           </div>
         </>

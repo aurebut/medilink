@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionTabs } from '@/components/SectionTabs';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { EstablishmentMissionHistoryList } from '@/components/EstablishmentMissionHistoryList';
 import { EstablishmentCapabilityGate } from '@/components/EstablishmentCapability';
@@ -64,6 +65,15 @@ export default function EstablishmentAgendaPage() {
   const [calendarAnimation, setCalendarAnimation] = useState<'next' | 'prev' | 'jump'>('jump');
   const [selectedDay, setSelectedDay] = useState(() => dateKey(new Date()));
   const [detailOpen, setDetailOpen] = useState(false);
+
+  useEffect(() => {
+    if (!detailOpen) return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') setDetailOpen(false);
+    }
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [detailOpen]);
   const [draftNote, setDraftNote] = useState('');
   const [noteEditing, setNoteEditing] = useState(false);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
@@ -247,20 +257,7 @@ export default function EstablishmentAgendaPage() {
         <>
 
 
-          <div className="candidate-page-tabs billing-tabs" role="tablist" aria-label="Navigation de l'agenda" style={{ marginBottom: 18 }}>
-            {agendaSections.map((section) => (
-              <button
-                key={section.id}
-                type="button"
-                className={activeSection === section.id ? 'active' : ''}
-                onClick={() => setActiveSection(section.id)}
-                role="tab"
-                aria-selected={activeSection === section.id}
-              >
-                {section.label}
-              </button>
-            ))}
-          </div>
+          <SectionTabs label="Navigation de l'agenda" options={agendaSections} active={activeSection} onSelect={setActiveSection} />
 
           {activeSection === 'calendar' ? (
             <>
@@ -311,6 +308,9 @@ export default function EstablishmentAgendaPage() {
                               <button
                                 key={day.key}
                                 type="button"
+                                aria-current={day.isToday ? 'date' : undefined}
+                                aria-expanded={detailOpen && selectedDay === day.key}
+                                aria-label={`${day.date.toLocaleDateString('fr-FR', { dateStyle: 'full' })}, ${dayRows.length} mission${dayRows.length > 1 ? 's' : ''}${hasNote ? ', note' : ''}`}
                                 className={`agenda-day ${day.isToday ? 'today' : ''} ${selectedDay === day.key ? 'selected' : ''}`}
                                 onClick={() => {
                                   setSelectedDay(day.key);

@@ -1,10 +1,11 @@
 'use client';
 
+import { DashboardWeek } from '@/components/DashboardWeek';
 import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { api, primeApiCache, subscribeApiCache } from '@/lib/api';
-import { agreementLabel, agreementNextStep, agreementTone, buildCalendarEventWeeks, buildWeekCarousel, candidateAmountLabel, conversationForApplication, dateKey, latestAgreement, missionDateValue, missionEndDateValue, weekDayLabels, weekRangeLabel } from '@/lib/candidate-workspace';
+import { agreementLabel, agreementNextStep, agreementTone, candidateAmountLabel, conversationForApplication, isCandidateAgendaApplication, latestAgreement, missionDateValue, missionEndDateValue } from '@/lib/candidate-workspace';
 import { formatDate, formatDateTime } from '@/lib/format';
 import { statusLabel } from '@/lib/labels';
 import { getCandidateMissionPath } from '@/lib/mission-links';
@@ -40,19 +41,6 @@ function formatMissionDate(application: Application) {
   const startDate = application.mission?.startDate;
   if (!startDate) return 'Date à confirmer';
   return formatDate(startDate);
-}
-
-function formatShortDate(value?: string | null) {
-  if (!value) return 'Aucune date';
-  try {
-    return new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: 'short' }).format(new Date(value));
-  } catch {
-    return value;
-  }
-}
-
-function dayNumber(value: Date) {
-  return new Intl.DateTimeFormat('fr-FR', { day: 'numeric' }).format(value);
 }
 
 function messagePreview(body?: string | null) {
@@ -173,9 +161,6 @@ export default function CandidateDashboardPage() {
         endDate: missionEndDateValue(application, agreement),
       };
     });
-    const nextAgendaItem = [...missionRows]
-      .filter((row) => row.date)
-      .sort((a, b) => new Date(a.date!).getTime() - new Date(b.date!).getTime())[0];
     const userId = profile?.userId;
     const receivedMessages = conversations.flatMap((conversation) => {
       return (conversation.messages || [])
@@ -193,17 +178,6 @@ export default function CandidateDashboardPage() {
         return bTime - aTime;
       })
       .slice(0, 3);
-    const weekCarousel = buildWeekCarousel(new Date(), 8);
-    const weekEventWeeks = buildCalendarEventWeeks(
-      weekCarousel.map((week) => week.days),
-      missionRows,
-      {
-        getKey: (row) => row.application.id,
-        getStart: (row) => row.date,
-        getEnd: (row) => row.endDate,
-        maxLanes: 2,
-      },
-    );
 
     return {
       sortedApplications,
@@ -212,11 +186,8 @@ export default function CandidateDashboardPage() {
       pendingDocuments,
       blockedDocuments,
       missionRows,
-      nextAgendaItem,
       latestReceivedMessages,
       unreadReceivedMessages,
-      weekCarousel,
-      weekEventWeeks,
       sortedConversations,
     };
   }, [applications, conversations, documents, notifications, profile?.userId]);
@@ -239,7 +210,7 @@ export default function CandidateDashboardPage() {
           <p>Vos missions, vos échanges et votre dossier. Tout pour préparer la suite.</p>
           <div className="overview-header-actions">
             <LinkButton href="/app/search">Trouver une mission <ArrowUpRight size={16} aria-hidden="true" /></LinkButton>
-            <Link className="overview-text-link" href="/app/missions">Suivre mes missions <span aria-hidden="true">→</span></Link>
+            <Link className="overview-text-link" href="/app/current-missions">Suivre mes missions <span aria-hidden="true">→</span></Link>
           </div>
         </div>
         <Link className="overview-identity overview-identity-person" href="/app/profile">
@@ -262,91 +233,21 @@ export default function CandidateDashboardPage() {
       ) : null}
 
       <div className="candidate-dashboard overview-dashboard">
-        <Card className="dashboard-week-card">
-          <div className="dashboard-section-head">
-            <div>
-              <span>Agenda</span>
-              <h2>Semaine à venir</h2>
-            </div>
-            <LinkButton variant="light" href="/app/agenda">Agenda complet</LinkButton>
-          </div>
-          <div className="dashboard-week-summary">
-            {dashboard.nextAgendaItem ? (
-              <div className="dashboard-next-event compact">
-                <div className="dashboard-date-tile">
-                  <strong>{formatShortDate(dashboard.nextAgendaItem.date)}</strong>
-                  <span>{dashboard.nextAgendaItem.application.mission?.startTime || 'Horaire à confirmer'}</span>
-                </div>
-                <div className="overview-next-identity">
-                  <ProfileAvatar
-                    src={establishmentPhoto(dashboard.nextAgendaItem.application.mission?.establishment)}
-                    name={dashboard.nextAgendaItem.application.mission?.establishment?.name || 'Établissement'}
-                    className="overview-row-photo overview-establishment-photo"
-                    decorative
-                  />
-                  <div>
-                    <span>Prochaine échéance</span>
-                    <strong>{dashboard.nextAgendaItem.application.mission?.title || 'Mission'}</strong>
-                    <p>{dashboard.nextAgendaItem.application.mission?.establishment?.name || dashboard.nextAgendaItem.application.mission?.city || 'Lieu à confirmer'}</p>
-                  </div>
-                </div>
-                <LinkButton
-                  variant="light"
-                  href={dashboard.nextAgendaItem.application.missionId ? `/app/missions/${dashboard.nextAgendaItem.application.missionId}` : '/app/agenda'}
-                >
-                  Voir
-                </LinkButton>
-              </div>
-            ) : (
-              <div className="dashboard-empty compact dashboard-week-empty">
-                <strong>Aucune date planifiée</strong>
-                <p>Vos missions datées apparaîtront dans le calendrier.</p>
-              </div>
-            )}
-          </div>
-          <div className="week-carousel" aria-label="Semaines à venir">
-            {dashboard.weekCarousel.map((week, weekIndex) => (
-              <div key={week.key} className="week-panel">
-                <div className="week-panel-head">
-                  <strong>{weekIndex === 0 ? 'Cette semaine' : weekRangeLabel(week.start)}</strong>
-                  <span>{weekIndex === 0 ? weekRangeLabel(week.start) : `${weekIndex + 1}e semaine`}</span>
-                </div>
-                <div className="week-grid">
-                  {week.days.map((day, index) => {
-                    const today = dateKey(day) === dateKey(new Date());
-                    return (
-                      <div key={dateKey(day)} className={`week-day ${today ? 'today' : ''}`}>
-                        <div className="week-day-head">
-                          <span>{weekDayLabels[index]}</span>
-                          <strong>{dayNumber(day)}</strong>
-                        </div>
-                        <div className="week-day-body" />
-                      </div>
-                    );
-                  })}
-                  <div className="week-event-layer">
-                    {dashboard.weekEventWeeks[weekIndex].segments.map((segment) => (
-                      <div
-                        key={`${segment.key}-${segment.startIndex}-${segment.endIndex}`}
-                        className={`week-span-event is-${agreementTone(segment.item.agreement?.status)} ${segment.isStart ? 'starts' : 'continues'} ${segment.isEnd ? 'ends' : 'continues'}`}
-                        style={{
-                          gridColumn: `${segment.startIndex + 1} / ${segment.endIndex + 2}`,
-                          gridRow: segment.lane + 1,
-                        }}
-                      >
-                        <strong>{segment.item.application.mission?.title || 'Mission'}</strong>
-                        <span>{segment.item.application.mission?.startTime || agreementLabel(segment.item.agreement?.status)}</span>
-                      </div>
-                    ))}
-                    {dashboard.weekEventWeeks[weekIndex].hiddenCount > 0 ? (
-                      <span className="week-span-more">+{dashboard.weekEventWeeks[weekIndex].hiddenCount}</span>
-                    ) : null}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Card>
+        <DashboardWeek
+          agenda="/app/agenda"
+          items={dashboard.missionRows
+            .filter(({ application, agreement }) => isCandidateAgendaApplication(application, agreement))
+            .map(({ application, agreement, date, endDate }) => ({
+              id: application.id,
+              href: application.missionId ? getCandidateMissionPath(application.missionId) : '/app/agenda',
+              title: application.mission?.title || 'Mission',
+              detail: application.mission?.establishment?.name || application.mission?.city || 'Lieu à confirmer',
+              photo: establishmentPhoto(application.mission?.establishment),
+              status: agreement ? agreementLabel(agreement.status) : statusLabel(application.status),
+              time: application.mission?.startTime,
+              date, endDate,
+            }))}
+        />
 
         <section className="dashboard-command-grid">
           <Card className="dashboard-focus-card dashboard-notifications">
@@ -357,7 +258,7 @@ export default function CandidateDashboardPage() {
               </div>
               <LinkButton variant="light" href="/app/notifications">Tout voir</LinkButton>
             </div>
-            <div className="dashboard-message-summary">
+            {notifications.length > 0 && <div className="dashboard-message-summary">
               <div>
                 <span>Non lues</span>
                 <strong>{dashboard.unreadNotifications.length}</strong>
@@ -366,7 +267,7 @@ export default function CandidateDashboardPage() {
                 <span>Total</span>
                 <strong>{notifications.length}</strong>
               </div>
-            </div>
+            </div>}
             {notifications.length > 0 ? (
               <div className="dashboard-notification-list">
                 {notifications.slice(0, 10).map((notification) => {

@@ -1,5 +1,6 @@
 'use client';
 
+import { SectionTabs } from '@/components/SectionTabs';
 import { useEffect, useMemo, useState } from 'react';
 import { api, clearApiCache, getApiCacheValue, getApiUrl, isMockStorageUrl, openDocumentPreviewWindow, showDocumentInPreview, subscribeApiCache } from '@/lib/api';
 import { agreementLabel, agreementNextStep, latestAgreement } from '@/lib/candidate-workspace';
@@ -532,20 +533,7 @@ export default function EstablishmentCurrentMissionsPage() {
             <div>
               {selectedRow ? (
                 <>
-                  <div className="candidate-page-tabs billing-tabs" role="tablist" aria-label="Sections de la mission sélectionnée" style={{ marginBottom: 16 }}>
-                    {missionSections.map((section) => (
-                      <button
-                        key={section.id}
-                        type="button"
-                        className={activeSection === section.id ? 'active' : ''}
-                        onClick={() => selectSection(section.id)}
-                        role="tab"
-                        aria-selected={activeSection === section.id}
-                      >
-                        {section.label}
-                      </button>
-                    ))}
-                  </div>
+                  <SectionTabs label="Sections de la mission sélectionnée" options={missionSections} active={activeSection} onSelect={selectSection} />
 
                   {loadingDetails ? (
                     <LoadingCard label="Chargement des détails de la mission..." />

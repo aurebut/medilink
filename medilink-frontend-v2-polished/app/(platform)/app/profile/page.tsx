@@ -1,5 +1,7 @@
 'use client';
 
+import { SectionTabs } from '@/components/SectionTabs';
+import { Camera, ChevronDown, ListChecks } from 'lucide-react';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { api, isMockStorageUrl } from '@/lib/api';
 import type { CandidateGender, HealthVerificationStatus, MedicalStatus, Profile } from '@/lib/types';
@@ -98,6 +100,7 @@ export default function ProfilePage() {
   const [form, setForm] = useState<ProfileForm>(cachedProfile ? { ...cachedProfile, actsPerformedText: (cachedProfile.actsPerformed || []).join(', ') } : emptyProfileForm);
   const [activeTab, setActiveTab] = useState<ProfileTab>('identity');
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
+  const [avatarFeedback, setAvatarFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
   const [avatarInputKey, setAvatarInputKey] = useState(0);
   const [loading, setLoading] = useState(!cachedProfile);
   const [saving, setSaving] = useState(false);
@@ -226,8 +229,7 @@ export default function ProfilePage() {
     if (!avatarFile) return;
 
     setUploadingAvatar(true);
-    setMessage(null);
-    setError(null);
+    setAvatarFeedback(null);
 
     try {
       const upload = await api.post<UploadResponse>('/documents/upload-url', {
@@ -248,13 +250,13 @@ export default function ProfilePage() {
       }
 
       await api.post(`/documents/${upload.documentId}/confirm-upload`, {});
-      const updated = await api.get<Profile>('/me/profile');
-      applyProfile(updated);
+      const updated = await api.reload<Profile>('/me/profile');
+      setProfile(updated);
       setAvatarFile(null);
       setAvatarInputKey((key) => key + 1);
-      setMessage('Photo de profil mise à jour.');
+      setAvatarFeedback({ type: 'success', text: 'Photo de profil mise à jour.' });
     } catch (e) {
-      setError(errorMessage(e) || 'Erreur lors du téléversement de la photo.');
+      setAvatarFeedback({ type: 'error', text: errorMessage(e) || 'Erreur lors du téléversement de la photo.' });
     } finally {
       setUploadingAvatar(false);
     }
@@ -297,57 +299,47 @@ export default function ProfilePage() {
       <div className="grid-main">
         <div className="profile-sidebar">
           <Card className="card-highlight">
-            <div className="profile-photo-panel">
-              <ProfileAvatar src={profile.avatarUrl} name={profileName} className="profile-photo-preview" />
-              <div className="profile-photo-controls">
-                <h2>Photo de profil</h2>
-                <p className="small">JPG, PNG ou WebP, 3 Mo maximum.</p>
-                <Field label="Image">
-                  <input
-                    key={avatarInputKey}
-                    className="input"
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp"
-                    onChange={(e) => setAvatarFile(e.target.files?.[0] || null)}
-                  />
-                </Field>
-                <Button type="button" disabled={!avatarFile || uploadingAvatar} onClick={uploadAvatar}>
-                  {uploadingAvatar ? 'Envoi en cours...' : 'Mettre à jour la photo'}
-                </Button>
+            <div className="profile-summary">
+              <ProfileAvatar src={profile.avatarUrl} name={profileName} className="profile-photo-preview" decorative />
+              <div>
+                <strong>{profileName}</strong>
+                <span>Profil complété à {profile.completionScore} %</span>
+                <ProgressBar value={profile.completionScore} />
               </div>
             </div>
-            <div className="divider" />
-            <h2>Complétion</h2>
-            <div className="stat">
-              <strong>{profile.completionScore}%</strong>
-              <ProgressBar value={profile.completionScore} />
-              <span>Plus votre profil est complet, plus vos candidatures sont lisibles pour les établissements.</span>
-            </div>
-            <div className="divider" />
-            <p className="small">
-              {missingPriorities.length
-                ? `À renseigner en priorité : ${missingPriorities.slice(0, 5).join(', ')}.`
-                : 'Les informations essentielles du profil sont renseignées.'}{' '}
-              Un CV validé reste nécessaire pour postuler.
-            </p>
+            <details className="profile-disclosure">
+              <summary><Camera size={17} aria-hidden />Photo de profil<ChevronDown size={16} aria-hidden /></summary>
+              <p className="small">JPG, PNG ou WebP, 3 Mo maximum.</p>
+              <Field label="Image">
+                <input key={avatarInputKey} className="input" type="file" accept="image/png,image/jpeg,image/webp"
+                  disabled={uploadingAvatar}
+                  onChange={event => {
+                    const image = event.target.files?.[0];
+                    const invalid = image && (image.size > 3 * 1024 * 1024 || !['image/png', 'image/jpeg', 'image/webp'].includes(image.type));
+                    setAvatarFeedback(invalid ? { type: 'error', text: 'Choisissez un fichier JPG, PNG ou WebP de 3 Mo maximum.' } : null);
+                    setAvatarFile(invalid ? null : image || null);
+                  }} />
+              </Field>
+              <Button type="button" disabled={!avatarFile || uploadingAvatar} onClick={uploadAvatar}>
+                {uploadingAvatar ? 'Envoi en cours...' : 'Mettre à jour la photo'}
+              </Button>
+              {avatarFeedback && <div role="status"><Alert type={avatarFeedback.type}>{avatarFeedback.text}</Alert></div>}
+            </details>
+            <details className="profile-disclosure" open={profile.completionScore < 100 && missingPriorities.length > 0}>
+              <summary><ListChecks size={17} aria-hidden />Complétion<ChevronDown size={16} aria-hidden /></summary>
+              <p className="small">Plus votre profil est complet, plus vos candidatures sont lisibles pour les établissements.</p>
+              <p className="small">
+                {missingPriorities.length
+                  ? `${profile.completionScore === 100 ? 'Champs complémentaires' : 'À renseigner en priorité'} : ${missingPriorities.slice(0, 5).join(', ')}.`
+                  : 'Les informations essentielles du profil sont renseignées.'}{' '}
+                Un CV validé reste nécessaire pour postuler.
+              </p>
+            </details>
           </Card>
         </div>
 
         <div className="profile-main-panel">
-          <div className="candidate-page-tabs billing-tabs" role="tablist" aria-label="Sections du profil">
-            {profileTabs.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                className={activeTab === tab.id ? 'active' : ''}
-                onClick={() => setActiveTab(tab.id)}
-                role="tab"
-                aria-selected={activeTab === tab.id}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+          <SectionTabs label="Sections du profil" options={profileTabs} active={activeTab} onSelect={setActiveTab} />
 
           {activeTab === 'documents' ? (
             <DocumentSection />
@@ -605,7 +597,7 @@ function profileCompletionPriorities(form: Record<string, unknown>) {
     ['présentation', form.bio],
     ['disponibilités', form.availabilityNotes],
     ['villes acceptées', form.preferredCities],
-    ['mobilité', form.mobilityOptions],
+    ['mobilité', form.mobilityRangeType],
     ['jours acceptés', form.acceptedWeekdays],
     ['créneaux acceptés', form.acceptedTimeSlots],
     ['types de missions', form.acceptedMissionTypes],

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from './AuthProvider';
-import { LoadingCard, PlatformSplash } from './ui';
+import { PlatformSplash } from './ui';
 import type { CandidateDashboardData, Conversation, CurrentUser, Establishment, EstablishmentDashboardData, UserRole } from '@/lib/types';
 import { defaultRouteForUser } from '@/lib/routes';
 import { api, primeApiCache } from '@/lib/api';
@@ -144,11 +144,8 @@ export function ProtectedRoute({ children, allowedRoles }: { children: React.Rea
     };
   }, [loading, showInitialSplash, user]);
 
-  if (loading) {
-    return showInitialSplash
-      ? <PlatformSplash label="Connexion à votre espace" />
-      : <div className="content"><LoadingCard /></div>;
-  }
+  // The initial HTML must stay identical even when this tab has already seen the splash.
+  if (loading) return <PlatformSplash label="Connexion à votre espace" />;
   if (!user) return null;
   if (user.status !== 'ACTIVE' || !user.emailVerified) return null;
   if (allowedRoles && !allowedRoles.includes(user.role)) return null;

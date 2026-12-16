@@ -1,5 +1,6 @@
 'use client';
 
+import { DashboardWeek } from '@/components/DashboardWeek';
 import { ArrowUpRight } from 'lucide-react';
 import { ProfileAvatar } from '@/components/ProfileAvatar';
 
@@ -12,16 +13,12 @@ import { statusLabel } from '@/lib/labels';
 import type { Application, Conversation, EstablishmentDashboardData, Mission } from '@/lib/types';
 import { useAutoRefresh } from '@/lib/use-auto-refresh';
 import { Alert, Badge, Button, Card, LinkButton, LoadingCard, PageHeader } from '@/components/ui';
-import { buildCalendarEventWeeks, buildWeekCarousel, dateKey, weekDayLabels, weekRangeLabel } from '@/lib/candidate-workspace';
-import { buildEstablishmentAgendaRows, establishmentMissionTone, establishmentMissionLabel } from '@/lib/establishment-agenda';
+import { dateKey } from '@/lib/candidate-workspace';
+import { buildEstablishmentAgendaRows, establishmentMissionLabel } from '@/lib/establishment-agenda';
 import { establishmentDashboardPath } from '@/lib/establishment-context';
 import { useEstablishments } from '@/components/EstablishmentSelector';
 import { EstablishmentCapabilityGate } from '@/components/EstablishmentCapability';
 import { plural, userFacingError } from '@/lib/user-facing';
-
-function dayNumber(value: Date) {
-  return new Intl.DateTimeFormat('fr-FR', { day: 'numeric' }).format(value);
-}
 
 function applicationTone(status: Application['status']) {
   if (status === 'ACCEPTED') return 'success';
@@ -39,15 +36,6 @@ function missionTone(status: Mission['status']) {
 function candidateName(application: Application) {
   const name = [application.candidate?.profile?.firstName, application.candidate?.profile?.lastName].filter(Boolean).join(' ');
   return name || application.candidate?.email || `${candidateNounCapitalized(application.candidate?.profile)} à identifier`;
-}
-
-function formatShortDate(value?: string | null) {
-  if (!value) return 'Aucune date';
-  try {
-    return new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: 'short' }).format(new Date(value));
-  } catch {
-    return value;
-  }
 }
 
 function messagePreview(body?: string | null) {
@@ -184,20 +172,6 @@ export default function EstablishmentDashboardPage() {
       }));
 
     const agendaRows = buildEstablishmentAgendaRows(missions, applications, conversations);
-    const weekCarousel = buildWeekCarousel(new Date(), 8);
-    const weekEventWeeks = buildCalendarEventWeeks(
-      weekCarousel.map((week) => week.days),
-      agendaRows,
-      {
-        getKey: (row) => row.mission.id,
-        getStart: (row) => row.date,
-        getEnd: (row) => row.endDate,
-        maxLanes: 2,
-      },
-    );
-    const nextAgendaItem = agendaRows
-      .filter((row) => row.date)
-      .sort((a, b) => new Date(a.date!).getTime() - new Date(b.date!).getTime())[0];
     const todayKey = dateKey(new Date());
     const upcomingMissions = agendaRows.filter((row) => row.date && dateKey(row.endDate || row.date) >= todayKey);
 
@@ -211,9 +185,6 @@ export default function EstablishmentDashboardPage() {
       sortedConversations,
       missionPipeline,
       agendaRows,
-      weekCarousel,
-      weekEventWeeks,
-      nextAgendaItem,
       upcomingMissions,
     };
   }, [applications, conversations, missions]);
@@ -263,7 +234,7 @@ export default function EstablishmentDashboardPage() {
             <EstablishmentCapabilityGate capability="create_mission">
               <LinkButton href="/establishment/missions/new">Publier une mission <ArrowUpRight size={16} aria-hidden="true" /></LinkButton>
             </EstablishmentCapabilityGate>
-            <Link className="overview-text-link" href="/establishment/missions">Suivre mes missions <span aria-hidden="true">→</span></Link>
+            <Link className="overview-text-link" href="/establishment/current-missions">Suivre mes missions <span aria-hidden="true">→</span></Link>
           </div>
         </div>
         <div className="overview-establishment-identity">
@@ -285,97 +256,20 @@ export default function EstablishmentDashboardPage() {
       ) : null}
 
       <div className="establishment-dashboard candidate-dashboard overview-dashboard">
-        <Card className="dashboard-week-card">
-          <div className="dashboard-section-head">
-            <div>
-              <span>Agenda</span>
-              <h2>Semaine à venir</h2>
-            </div>
-            <LinkButton variant="light" href="/establishment/agenda">Agenda complet</LinkButton>
-          </div>
-          <div className="dashboard-week-summary">
-            {dashboard.nextAgendaItem ? (
-              <div className="dashboard-next-event compact">
-                <div className="dashboard-date-tile">
-                  <strong>{formatShortDate(dashboard.nextAgendaItem.date)}</strong>
-                  <span>{dashboard.nextAgendaItem.mission.startTime || 'Horaire à confirmer'}</span>
-                </div>
-                <div className="overview-next-identity">
-                  {dashboard.nextAgendaItem.selectedApplication ? (
-                    <ProfileAvatar
-                      src={dashboard.nextAgendaItem.selectedApplication.candidate?.profile?.avatarUrl}
-                      name={candidateName(dashboard.nextAgendaItem.selectedApplication)}
-                      className="overview-row-photo"
-                      decorative
-                    />
-                  ) : null}
-                  <div>
-                    <span>Prochaine échéance</span>
-                    <strong>{dashboard.nextAgendaItem.mission.title}</strong>
-                    <p>
-                      {dashboard.nextAgendaItem.selectedApplication
-                        ? `Avec ${candidateName(dashboard.nextAgendaItem.selectedApplication)}`
-                        : 'Aucun candidat validé'}
-                    </p>
-                  </div>
-                </div>
-                <LinkButton
-                  variant="light"
-                  href={`/establishment/missions/${dashboard.nextAgendaItem.mission.id}`}
-                >
-                  Voir
-                </LinkButton>
-              </div>
-            ) : (
-              <div className="dashboard-empty compact dashboard-week-empty">
-                <strong>Aucune date planifiée</strong>
-                <p>Vos missions planifiées apparaîtront dans le calendrier.</p>
-              </div>
-            )}
-          </div>
-          <div className="week-carousel" aria-label="Semaines à venir">
-            {dashboard.weekCarousel.map((week, weekIndex) => (
-              <div key={week.key} className="week-panel">
-                <div className="week-panel-head">
-                  <strong>{weekIndex === 0 ? 'Cette semaine' : weekRangeLabel(week.start)}</strong>
-                  <span>{weekIndex === 0 ? weekRangeLabel(week.start) : `${weekIndex + 1}e semaine`}</span>
-                </div>
-                <div className="week-grid">
-                  {week.days.map((day, index) => {
-                    const today = dateKey(day) === dateKey(new Date());
-                    return (
-                      <div key={dateKey(day)} className={`week-day ${today ? 'today' : ''}`}>
-                        <div className="week-day-head">
-                          <span>{weekDayLabels[index]}</span>
-                          <strong>{dayNumber(day)}</strong>
-                        </div>
-                        <div className="week-day-body" />
-                      </div>
-                    );
-                  })}
-                  <div className="week-event-layer">
-                    {dashboard.weekEventWeeks[weekIndex].segments.map((segment) => (
-                      <div
-                        key={`${segment.key}-${segment.startIndex}-${segment.endIndex}`}
-                        className={`week-span-event is-${establishmentMissionTone(segment.item)} ${segment.isStart ? 'starts' : 'continues'} ${segment.isEnd ? 'ends' : 'continues'}`}
-                        style={{
-                          gridColumn: `${segment.startIndex + 1} / ${segment.endIndex + 2}`,
-                          gridRow: segment.lane + 1,
-                        }}
-                      >
-                        <strong>{segment.item.mission.title}</strong>
-                        <span>{segment.item.mission.startTime || establishmentMissionLabel(segment.item)}</span>
-                      </div>
-                    ))}
-                    {dashboard.weekEventWeeks[weekIndex].hiddenCount > 0 ? (
-                      <span className="week-span-more">+{dashboard.weekEventWeeks[weekIndex].hiddenCount}</span>
-                    ) : null}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Card>
+        <DashboardWeek
+          agenda="/establishment/agenda"
+          items={dashboard.agendaRows.map(row => ({
+            id: row.mission.id,
+            href: `/establishment/missions/${row.mission.id}`,
+            title: row.mission.title,
+            detail: row.selectedApplication ? `Avec ${candidateName(row.selectedApplication)}` : 'Aucun candidat validé',
+            photo: row.selectedApplication?.candidate?.profile?.avatarUrl,
+            status: establishmentMissionLabel(row),
+            time: row.mission.startTime,
+            date: row.date,
+            endDate: row.endDate,
+          }))}
+        />
 
         <section className="dashboard-command-grid">
           <Card className="dashboard-focus-card">

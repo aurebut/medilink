@@ -70,7 +70,8 @@ body .site-skip:focus { top: 10px; }
 }
 #site-nav .btn-primary:hover { background: var(--mely-blue); }
 #site-nav .nav-mobile-toggle, #site-nav .nav-mobile-panel { display: none; }
-body:has(#site-nav) :is(section[id], main[id]) { scroll-margin-top: 94px; }
+html:has(#site-nav) { scroll-padding-top: 104px; }
+body:has(#site-nav) :is(section[id], main[id]) { scroll-margin-top: 0; }
 #site-footer { position: relative; margin: 0; padding: 54px 7% 26px; border-top: 1px solid var(--mely-line); background: white; color: var(--mely-copy); }
 #site-footer::before, #site-footer::after { content: none; }
 #site-footer > div { max-width: 1280px; margin: auto; font: 400 14px/1.65 var(--brand-sans); }
@@ -85,6 +86,7 @@ body:has(#site-nav) :is(section[id], main[id]) { scroll-margin-top: 94px; }
   #site-nav .site-audiences a { padding-inline: 9px; }
 }
 @media (max-width: 1230px) {
+  html:has(#site-nav) { scroll-padding-top: 88px; }
   #site-nav .site-sections, #site-nav .site-audiences, #site-nav .site-login { display: none; }
   #site-nav { padding-inline: 5%; height: 74px; gap: 12px; }
   #site-nav .btn-primary { margin-left: auto; font-size: 14px; min-height: 41px; }
@@ -157,4 +159,11 @@ body.persona-page #main-content :is(.hero-ctas, .persona-faq-demo) .btn-primary:
   height: 15px;
   margin-left: 4px;
   background: center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13 13 3M4 3h9v9'/%3E%3C/svg%3E");
+}
+.guides-page #main-content .guide-collections-nav { margin-block: 22px 34px; }
+.guides-page #main-content .guide-collections-nav a { min-height: 44px; text-decoration: none; }
+.guides-page #main-content .guide-collections-nav a span { color: var(--mely-blue); }
+@media (max-width: 700px) {
+  .guides-page #main-content .guide-collections-nav { display: grid; gap: 0; border-top: 1px solid var(--mely-line); }
+  .guides-page #main-content .guide-collections-nav a { justify-content: space-between; background: transparent; border: 0; border-bottom: 1px solid var(--mely-line); border-radius: 0; padding: 12px 0; }
 }

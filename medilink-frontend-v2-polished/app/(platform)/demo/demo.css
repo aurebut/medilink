@@ -71,3 +71,15 @@
   .demo-nav { --brand-size: 25px; }
   .demo-back { font-size: 12px; gap: 5px; }
 }
+.demo-jump { display: none; }
+.demo-card { scroll-margin-top: 16px; }
+@media (max-width: 760px) {
+  .demo-jump { display: inline-flex; gap: 12px; align-items: center; padding: 14px 21px; margin-top: 20px; font-size: 15px; font-weight: 550; color: white; background: var(--mely-blue); border-radius: 30px; text-decoration: none; }
+  .demo-layout .demo-benefits { margin-block: 28px; gap: 20px; }
+}
+
+.demo-form .demo-interests { gap: 6px; }
+.demo-interests label { min-height: 42px; align-items: center; padding: 8px 11px; border: 1px solid var(--mely-line); border-radius: 12px; cursor: pointer; }
+.demo-interests label:has(input:checked) { color: var(--mely-blue); border-color: var(--mely-blue); background: var(--mely-mist); }
+.demo-form .demo-consent { cursor: pointer; }
+.demo-form input[type=checkbox] { width: 18px; height: 18px; }

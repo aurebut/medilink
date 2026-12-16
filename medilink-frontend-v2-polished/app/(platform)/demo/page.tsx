@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Returning to marketing intentionally loads its isolated root document. */
-import { ArrowUpRight, Stethoscope } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Stethoscope } from 'lucide-react';
 import { MelyBrand } from '@/components/MelyBrand';
 import type { Metadata } from 'next';
 import DemoForm from './DemoForm';
@@ -21,6 +21,7 @@ export default function DemoPage() {
         <p className="demo-eyebrow"><span /> DÉCOUVRONS MELY ENSEMBLE</p>
         <h1 id="demo-title">Vos remplacements,<br /><em>l’esprit plus libre.</em></h1>
         <p className="demo-lead">Et si l’on vous montrait comment simplifier votre quotidien ? Découvrez Mely à travers une démo adaptée à votre façon d’exercer.</p>
+        <a className="demo-jump" href="#demande">Demander une démo <ArrowDown size={17} aria-hidden /></a>
         <ol className="demo-benefits">
           <li><span>01</span><div><h2>Partons de vos besoins</h2><p>Votre activité, votre organisation, vos attentes.</p></div></li>
           <li><span>02</span><div><h2>Découvrez votre futur quotidien</h2><p>Matching, échanges et suivi : un parcours concret, de bout en bout.</p></div></li>
@@ -28,7 +29,7 @@ export default function DemoPage() {
         </ol>
         <div className="demo-note"><span aria-hidden="true"><Stethoscope /></span><p>Pour les médecins remplaçants,<br /><strong>les cabinets et les établissements de santé.</strong></p></div>
       </section>
-      <section className="demo-card" aria-labelledby="demo-form-title">
+      <section id="demande" tabIndex={-1} className="demo-card" aria-labelledby="demo-form-title">
         <p className="demo-card-kicker">FAISONS CONNAISSANCE</p>
         <h2 id="demo-form-title">Demander une démo</h2>
         <p className="demo-card-sub">Laissez-nous vos coordonnées. Notre équipe vous recontactera pour organiser votre présentation.</p>
