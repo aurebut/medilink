@@ -52,11 +52,13 @@
 
 .signature h1 {
   margin: 24px 0 28px;
-  font-size: min(5.45vw, 82px);
+  font-size: min(4.1vw, 60px);
   font-weight: 500;
   letter-spacing: -.019em;
   line-height: 1.07;
 }
+
+.signature h1 span { display: block; }
 
 .signature .lead {
   color: #344c65;
@@ -70,8 +72,6 @@
 .signature .actions .secondary:hover { background: white; border-color: var(--blue); }
 .signature .contributors { color: #415a72; font-size: 14px; }
 .signature .contributors img { border-color: white; }
-.signature .contributors > span { max-width: 21em; line-height: 1.45; text-wrap: balance; }
-.signature .contributors strong { font-weight: 600; color: var(--blue); }
 .explore { padding-bottom: 30px; }
 .explore a {
   display: inline-flex;
@@ -216,7 +216,7 @@
   }
   .cover-story { background: linear-gradient(var(--mist) 62%, #fff); }
   .headline .label { display: none; }
-  .signature h1 { font-size: min(10.3vw, 68px); margin-block: 0 21px; }
+  .signature h1 { font-size: min(7.6vw, 54px); margin-block: 0 21px; }
   .signature .actions { margin-block: 24px; }
   .signature .actions .button { font-size: 15px; min-height: 50px; }
   .signature .lead { max-width: 31em; }

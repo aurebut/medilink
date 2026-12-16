@@ -23,12 +23,16 @@ export default function Page() {
           <div className="wrap cover-content">
             <div className="headline">
               <p className="label">Médecine générale</p>
-              <h1 id="headline">Le remplacement<br /> médical, <em>simplifié.</em></h1>
+              <h1 id="headline">
+                La plateforme de remplacement{' '}
+                <span>conçue <em>avec</em> et <em>pour</em></span>{' '}
+                <span>les médecins généralistes</span>
+              </h1>
               <p className="lead">Mely réunit médecins remplaçants et cabinets pour trouver, préparer et suivre chaque remplacement au même endroit.</p>
               <div className="actions"><Profiles /></div>
               <div className="contributors">
                 <div>{[sarah, claire, juliette].map(person => <Image key={person.src} src={person} width={36} height={36} alt="" />)}</div>
-                <span>La plateforme de remplacement conçue <strong>avec</strong> et <strong>pour</strong> les médecins généralistes</span>
+                Conçu avec des médecins généralistes
               </div>
             </div>
           </div>

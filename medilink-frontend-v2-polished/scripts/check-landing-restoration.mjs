@@ -89,11 +89,11 @@ function assertHomepage(html) {
   assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/);
   assert.doesNotMatch(html, /(?:href|src)="\/(?:signature|landing-process\.js|landing-special\.js)"/);
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
-  assert.equal(visibleText(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] || ''), 'Le remplacement médical, simplifié.');
+  assert.equal(visibleText(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] || ''), 'La plateforme de remplacement conçue avec et pour les médecins généralistes');
   assert.match(html, /<img\b[^>]*class="consultation"[^>]*src="[^"]*hero-medecin\.[^"]+\.png[^"]*"/);
   const hero = html.match(/<section class="cover-story"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(hero);
-  assert.ok(visibleText(hero).includes('La plateforme de remplacement conçue avec et pour les médecins généralistes'));
+  assert.ok(visibleText(hero).includes('Conçu avec des médecins généralistes'));
   assert.doesNotMatch(hero, /class="booking"|Cabinet des Tilleuls|Remplacement confirmé/i);
   const links = [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(match => match[1]);
   for (const href of ['/', '/demo', '/guides', '/tarifs', '/login', '/remplacement-medical', '/trouver-medecin-remplacant', '#fonctionnement']) {
