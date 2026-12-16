@@ -70,6 +70,8 @@
 .signature .actions .secondary:hover { background: white; border-color: var(--blue); }
 .signature .contributors { color: #415a72; font-size: 14px; }
 .signature .contributors img { border-color: white; }
+.signature .contributors > span { max-width: 21em; line-height: 1.45; text-wrap: balance; }
+.signature .contributors strong { font-weight: 600; color: var(--blue); }
 .explore { padding-bottom: 30px; }
 .explore a {
   display: inline-flex;

@@ -93,6 +93,7 @@ function assertHomepage(html) {
   assert.match(html, /<img\b[^>]*class="consultation"[^>]*src="[^"]*hero-medecin\.[^"]+\.png[^"]*"/);
   const hero = html.match(/<section class="cover-story"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(hero);
+  assert.ok(visibleText(hero).includes('La plateforme de remplacement conçue avec et pour les médecins généralistes'));
   assert.doesNotMatch(hero, /class="booking"|Cabinet des Tilleuls|Remplacement confirmé/i);
   const links = [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(match => match[1]);
   for (const href of ['/', '/demo', '/guides', '/tarifs', '/login', '/remplacement-medical', '/trouver-medecin-remplacant', '#fonctionnement']) {

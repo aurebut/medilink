@@ -28,7 +28,7 @@ export default function Page() {
               <div className="actions"><Profiles /></div>
               <div className="contributors">
                 <div>{[sarah, claire, juliette].map(person => <Image key={person.src} src={person} width={36} height={36} alt="" />)}</div>
-                Conçu avec des médecins généralistes
+                <span>La plateforme de remplacement conçue <strong>avec</strong> et <strong>pour</strong> les médecins généralistes</span>
               </div>
             </div>
           </div>
