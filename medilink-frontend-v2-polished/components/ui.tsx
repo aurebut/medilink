@@ -256,11 +256,13 @@ function LoadingEmblem({ compact = false }: { compact?: boolean }) {
 }
 
 export function StatCard({
+  icon,
   label,
   value,
   helper,
   action,
 }: {
+  icon?: ReactNode;
   label: string;
   value: ReactNode;
   helper?: ReactNode;
@@ -269,6 +271,7 @@ export function StatCard({
   return (
     <Card className="stat-card">
       <div className="stat">
+        {icon}
         <span>{label}</span>
         <strong>{value}</strong>
         {helper ? <div className="small">{helper}</div> : null}

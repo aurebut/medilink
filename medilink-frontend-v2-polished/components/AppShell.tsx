@@ -1,24 +1,23 @@
 'use client';
 
+import { FirstAidKitIcon } from '@phosphor-icons/react/dist/ssr/FirstAidKit';
+import { HospitalIcon } from '@phosphor-icons/react/dist/ssr/Hospital';
+import { CalendarDotsIcon } from '@phosphor-icons/react/dist/ssr/CalendarDots';
+import { ClipboardTextIcon } from '@phosphor-icons/react/dist/ssr/ClipboardText';
+import { FileTextIcon } from '@phosphor-icons/react/dist/ssr/FileText';
+import { SquaresFourIcon } from '@phosphor-icons/react/dist/ssr/SquaresFour';
+import { ChatCircleTextIcon } from '@phosphor-icons/react/dist/ssr/ChatCircleText';
+import { MagnifyingGlassIcon } from '@phosphor-icons/react/dist/ssr/MagnifyingGlass';
+import { GearSixIcon } from '@phosphor-icons/react/dist/ssr/GearSix';
+import { SparkleIcon } from '@phosphor-icons/react/dist/ssr/Sparkle';
+import { UsersThreeIcon } from '@phosphor-icons/react/dist/ssr/UsersThree';
 import { MelyBrand } from '@/components/MelyBrand';
 import Link from 'next/link';
 import {
   Bell,
-  BriefcaseMedical,
-  Building2,
-  CalendarDays,
-  ClipboardList,
   ChevronDown,
   ChevronRight,
-  FileText,
-  LayoutDashboard,
-  MessageCircle,
-  Search,
-  Settings,
-  Sparkles,
   Trash2,
-  Users,
-  type LucideIcon,
 } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -58,36 +57,36 @@ type NavItem = {
   href: string;
   label: string;
   mobileLabel: string;
-  icon: LucideIcon;
+  icon: typeof SquaresFourIcon;
 };
 
 const candidateNav: NavItem[] = [
-  { href: '/app/dashboard', label: 'Tableau de bord', mobileLabel: 'Accueil', icon: LayoutDashboard },
-  { href: '/app/agenda', label: 'Agenda', mobileLabel: 'Agenda', icon: CalendarDays },
-  { href: '/app/current-missions', label: 'Missions en cours', mobileLabel: 'Missions', icon: BriefcaseMedical },
-  { href: '/app/search', label: 'Annonces et candidatures', mobileLabel: 'Annonces', icon: Search },
-  { href: '/app/messages', label: 'Messagerie', mobileLabel: 'Messages', icon: MessageCircle },
+  { href: '/app/dashboard', label: 'Tableau de bord', mobileLabel: 'Accueil', icon: SquaresFourIcon },
+  { href: '/app/agenda', label: 'Agenda', mobileLabel: 'Agenda', icon: CalendarDotsIcon },
+  { href: '/app/current-missions', label: 'Missions en cours', mobileLabel: 'Missions', icon: FirstAidKitIcon },
+  { href: '/app/search', label: 'Annonces et candidatures', mobileLabel: 'Annonces', icon: MagnifyingGlassIcon },
+  { href: '/app/messages', label: 'Messagerie', mobileLabel: 'Messages', icon: ChatCircleTextIcon },
 ];
 
 const establishmentNav: NavItem[] = [
-  { href: '/establishment/dashboard', label: 'Tableau de bord', mobileLabel: 'Accueil', icon: LayoutDashboard },
-  { href: '/establishment/agenda', label: 'Agenda', mobileLabel: 'Agenda', icon: CalendarDays },
-  { href: '/establishment/missions', label: 'Annonces et candidatures', mobileLabel: 'Annonces', icon: ClipboardList },
-  { href: '/establishment/current-missions', label: 'Missions en cours', mobileLabel: 'Missions', icon: BriefcaseMedical },
-  { href: '/establishment/messages', label: 'Messagerie', mobileLabel: 'Messages', icon: MessageCircle },
+  { href: '/establishment/dashboard', label: 'Tableau de bord', mobileLabel: 'Accueil', icon: SquaresFourIcon },
+  { href: '/establishment/agenda', label: 'Agenda', mobileLabel: 'Agenda', icon: CalendarDotsIcon },
+  { href: '/establishment/missions', label: 'Annonces et candidatures', mobileLabel: 'Annonces', icon: ClipboardTextIcon },
+  { href: '/establishment/current-missions', label: 'Missions en cours', mobileLabel: 'Missions', icon: FirstAidKitIcon },
+  { href: '/establishment/messages', label: 'Messagerie', mobileLabel: 'Messages', icon: ChatCircleTextIcon },
 ];
 
 const adminNav: NavItem[] = [
-  { href: '/admin/dashboard', label: 'Dashboard', mobileLabel: 'Accueil', icon: LayoutDashboard },
-  { href: '/admin/users', label: 'Utilisateurs', mobileLabel: 'Utilisateurs', icon: Users },
-  { href: '/admin/documents', label: 'Documents', mobileLabel: 'Documents', icon: FileText },
-  { href: '/admin/establishments', label: 'Établissements', mobileLabel: 'Établissements', icon: Building2 },
-  { href: '/admin/missions', label: 'Missions', mobileLabel: 'Missions', icon: BriefcaseMedical },
-  { href: '/admin/matching', label: 'Matching', mobileLabel: 'Matching', icon: Sparkles },
+  { href: '/admin/dashboard', label: 'Dashboard', mobileLabel: 'Accueil', icon: SquaresFourIcon },
+  { href: '/admin/users', label: 'Utilisateurs', mobileLabel: 'Utilisateurs', icon: UsersThreeIcon },
+  { href: '/admin/documents', label: 'Documents', mobileLabel: 'Documents', icon: FileTextIcon },
+  { href: '/admin/establishments', label: 'Établissements', mobileLabel: 'Établissements', icon: HospitalIcon },
+  { href: '/admin/missions', label: 'Missions', mobileLabel: 'Missions', icon: FirstAidKitIcon },
+  { href: '/admin/matching', label: 'Matching', mobileLabel: 'Matching', icon: SparkleIcon },
 ];
 
 const supportNav: NavItem[] = [
-  { href: '/admin/account', label: 'Mon compte', mobileLabel: 'Compte', icon: Settings },
+  { href: '/admin/account', label: 'Mon compte', mobileLabel: 'Compte', icon: GearSixIcon },
 ];
 
 const WARMED_PATH_TTL_MS = 60_000;
@@ -714,7 +713,7 @@ export function AppShell({
               >
                 <span className="nav-main">
                   <span className="nav-icon" aria-hidden="true">
-                    <Icon />
+                    <Icon weight="duotone" size={22} />
                   </span>
                   <span className="nav-label-desktop">{item.label}</span>
                 </span>
@@ -1045,7 +1044,7 @@ export function AppShell({
               >
                 <span className="nav-main">
                   <span className="nav-icon" aria-hidden="true">
-                    <Icon />
+                    <Icon weight="duotone" size={22} />
                   </span>
                   <span className="mobile-bottom-label">{item.mobileLabel}</span>
                 </span>

@@ -1,5 +1,6 @@
 'use client';
 
+import { OverviewContours } from '@/components/OverviewContours';
 import { DashboardWeek } from '@/components/DashboardWeek';
 import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -204,6 +205,7 @@ export default function CandidateDashboardPage() {
   return (
     <>
       <header className="overview-header">
+        <OverviewContours />
         <div className="overview-header-copy">
           <span className="overview-eyebrow">Votre espace médecin <span aria-hidden="true">/</span> Vue d’ensemble</span>
           <h1>{profile?.firstName ? <>Bonjour <em>{profile.firstName}.</em></> : 'Bienvenue dans votre espace.'}</h1>

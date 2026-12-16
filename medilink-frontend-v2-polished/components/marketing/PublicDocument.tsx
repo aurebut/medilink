@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- Each public journey uses an isolated root layout. */
 /* eslint-disable @next/next/no-head-element -- Shared App Router root document. */
+import { HospitalIcon } from '@phosphor-icons/react/dist/ssr/Hospital';
+import { StethoscopeIcon } from '@phosphor-icons/react/dist/ssr/Stethoscope';
 import type { ReactNode } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import Script from 'next/script';
@@ -28,7 +30,10 @@ function PublicNavigation({ variant }: { variant: PublicVariant }) {
       <a href="/guides" data-guides-link="desktop" aria-current={variant === 'guides' ? 'page' : undefined}>Guides pratiques</a>
     </div>
     {local && <div className="site-audiences" aria-label="Choisir un parcours">
-      {audiences.map(([url, label], index) => <a key={url} href={url} aria-current={index === (variant === 'candidate' ? 0 : 1) ? 'page' : undefined}>{label}</a>)}
+      {audiences.map(([url, label], index) => <a key={url} href={url} aria-current={index === (variant === 'candidate' ? 0 : 1) ? 'page' : undefined}>
+        {index === 0 ? <StethoscopeIcon weight="duotone" aria-hidden /> : <HospitalIcon weight="duotone" aria-hidden />}
+        {label}
+      </a>)}
     </div>}
     <a className="site-login" href="/login">Se connecter</a>
     <a className="btn btn-primary" href={action.href}>{action.text}<ArrowUpRight size={17} aria-hidden="true" /></a>
@@ -38,8 +43,8 @@ function PublicNavigation({ variant }: { variant: PublicVariant }) {
     <div id="mobileNavigation" className="nav-mobile-panel">
       {mobile.map(navLink)}
       {local && <a href="#faq">Questions fréquentes</a>}
-      {variant === 'candidate' && <a href={audiences[1][0]}>Je cherche un remplaçant</a>}
-      {variant === 'establishment' && <a href={audiences[0][0]}>Je cherche une mission</a>}
+      {variant === 'candidate' && <a href={audiences[1][0]}><HospitalIcon weight="duotone" aria-hidden />Je cherche un remplaçant</a>}
+      {variant === 'establishment' && <a href={audiences[0][0]}><StethoscopeIcon weight="duotone" aria-hidden />Je cherche une mission</a>}
       <a href="/guides" data-guides-link="mobile">Guides pratiques</a>
       <a href="/login">Se connecter</a>
     </div>

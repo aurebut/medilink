@@ -45,14 +45,8 @@ body .platform-splash-panel, .auth-page > .auth-card, .auth-page .auth-shell {
 }
 body .auth-page::before, body .auth-page::after, .auth-page .auth-card::before { content: none; }
 .auth-page .auth-intro { background: var(--mely-mist); padding: 34px 40px; }
-.auth-page .auth-intro::after {
-  inset: 0 0 auto;
-  height: clamp(256px, 36%, 360px);
-  background: url('/landing-assets/hero-medecin.webp') center 20% / cover no-repeat;
-  mask-image: linear-gradient(0deg,transparent 1%,black 42%), linear-gradient(130deg,transparent 4%,black 39%);
-  mask-composite: intersect;
-}
-.auth-page .auth-intro-copy { padding: clamp(176px, 21vh, 220px) 0 28px; }
+.auth-page .auth-intro::after { content: none; }
+.auth-page .auth-intro-copy { padding: 12px 0 28px; }
 .auth-page .auth-kicker, .public-mission-page .kicker, .shell .overview-header .overview-eyebrow {
   display: flex;
   align-items: center;
@@ -346,4 +340,32 @@ body .auth-page::before, body .auth-page::after, .auth-page .auth-card::before {
   .shell .workspace-design .agenda-week-row .agenda-day { min-height: 82px; }
   .shell .workspace-design .agenda-week-row:has(.agenda-span-event:nth-child(2)) .agenda-day { min-height: 110px; }
   .shell .workspace-design .agenda-week-row:has(.agenda-span-event:nth-child(3), .agenda-span-more, .agenda-note-dot) .agenda-day { min-height: 138px; }
+}
+
+/* The fan is decoration only, well behind the interactive profile link. */
+.shell .workspace-design .overview-header { isolation: isolate; }
+.shell .overview-header .overview-contours {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 66%;
+  height: 100%;
+  color: #4381dc;
+  opacity: .17;
+  mask-image: radial-gradient(ellipse 32% 30% at 75% 50%, transparent, black);
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+.shell .sidebar .sidebar-nav .sidebar-link:not(.active) .nav-icon { color: #365a83; }
+.shell > .sidebar .sidebar-nav .sidebar-link .nav-icon svg,
+.workspace-shell > .mobile-bottom-nav .mobile-bottom-link .nav-icon svg { width: 22px; height: 22px; }
+.workspace-shell > .sidebar .sidebar-nav .sidebar-link.active {
+  background: #e5f0ff;
+  color: #124ebc;
+  border-color: transparent;
+}
+.workspace-shell > .sidebar .sidebar-nav .sidebar-link.active .nav-icon { color: var(--mely-blue); }
+.admin-shell .stat > svg { color: var(--mely-blue); margin-bottom: 8px; }
+@media (max-width: 760px) {
+  .shell .overview-header .overview-contours { width: 95%; top: auto; height: 48%; opacity: .12; mask-image: none; }
 }

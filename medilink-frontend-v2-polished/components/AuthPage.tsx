@@ -1,3 +1,4 @@
+import { CalendarArt } from '@/components/marketing/CalendarArt';
 import { MelyBrand } from '@/components/MelyBrand';
 import Link from 'next/link';
 import type { FormEventHandler, ReactNode } from 'react';
@@ -30,6 +31,7 @@ export function AuthPage({
       <div className="auth-shell">
         <section className="auth-intro" aria-label="À propos de Mely">
           <AuthBrand />
+          <CalendarArt />
           <div className="auth-intro-copy">
             <span className="auth-kicker">La relève médicale, simplement</span>
             <h2>Les remplacements qui font avancer <em>la médecine de proximité.</em></h2>

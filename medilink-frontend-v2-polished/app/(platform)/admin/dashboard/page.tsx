@@ -1,5 +1,9 @@
 'use client';
 
+import { UsersThreeIcon } from '@phosphor-icons/react/dist/ssr/UsersThree';
+import { FilesIcon } from '@phosphor-icons/react/dist/ssr/Files';
+import { HospitalIcon } from '@phosphor-icons/react/dist/ssr/Hospital';
+import { FirstAidKitIcon } from '@phosphor-icons/react/dist/ssr/FirstAidKit';
 import { useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 import type { Document, Establishment, Mission, CurrentUser } from '@/lib/types';
@@ -33,10 +37,10 @@ export default function AdminDashboardPage() {
     <>
       <PageHeader title={<>Admin <em>Mely</em></>} description="Back-office de pilotage de la plateforme." />
       <div className="grid-3">
-        <StatCard label="Utilisateurs" value={counts.users} action={<LinkButton variant="secondary" href="/admin/users">Voir</LinkButton>} />
-        <StatCard label="Documents à vérifier" value={counts.documents} action={<LinkButton variant="secondary" href="/admin/documents">Vérifier</LinkButton>} />
-        <StatCard label="Établissements" value={counts.establishments} action={<LinkButton variant="secondary" href="/admin/establishments">Voir</LinkButton>} />
-        <StatCard label="Missions" value={counts.missions} action={<LinkButton variant="secondary" href="/admin/missions">Voir</LinkButton>} />
+        <StatCard icon={<UsersThreeIcon size={36} weight="duotone" aria-hidden />} label="Utilisateurs" value={counts.users} action={<LinkButton variant="secondary" href="/admin/users">Voir</LinkButton>} />
+        <StatCard icon={<FilesIcon size={36} weight="duotone" aria-hidden />} label="Documents à vérifier" value={counts.documents} action={<LinkButton variant="secondary" href="/admin/documents">Vérifier</LinkButton>} />
+        <StatCard icon={<HospitalIcon size={36} weight="duotone" aria-hidden />} label="Établissements" value={counts.establishments} action={<LinkButton variant="secondary" href="/admin/establishments">Voir</LinkButton>} />
+        <StatCard icon={<FirstAidKitIcon size={36} weight="duotone" aria-hidden />} label="Missions" value={counts.missions} action={<LinkButton variant="secondary" href="/admin/missions">Voir</LinkButton>} />
       </div>
     </>
   );

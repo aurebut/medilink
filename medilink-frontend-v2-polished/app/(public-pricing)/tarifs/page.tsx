@@ -1,4 +1,15 @@
-import { ArrowDown, ArrowUpRight, Check } from 'lucide-react';
+import { MatchArt } from '@/components/marketing/EditorialArt';
+import { MagnifyingGlassIcon } from '@phosphor-icons/react/dist/ssr/MagnifyingGlass';
+import { ChatCircleTextIcon } from '@phosphor-icons/react/dist/ssr/ChatCircleText';
+import { FilesIcon } from '@phosphor-icons/react/dist/ssr/Files';
+import { CalendarCheckIcon } from '@phosphor-icons/react/dist/ssr/CalendarCheck';
+import { WalletIcon } from '@phosphor-icons/react/dist/ssr/Wallet';
+import { ClipboardTextIcon } from '@phosphor-icons/react/dist/ssr/ClipboardText';
+import { UsersThreeIcon } from '@phosphor-icons/react/dist/ssr/UsersThree';
+import { ChatsTeardropIcon } from '@phosphor-icons/react/dist/ssr/ChatsTeardrop';
+import { SignatureIcon } from '@phosphor-icons/react/dist/ssr/Signature';
+import { CurrencyEurIcon } from '@phosphor-icons/react/dist/ssr/CurrencyEur';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { pageMetadata } from '@/lib/seo';
 import '../../(public-home)/blue-editorial.css';
 import './pricing.css';
@@ -9,38 +20,43 @@ export const metadata = pageMetadata(
   '/tarifs',
 );
 
-const candidateFeatures = [
-  ['Des missions selon vos critères', 'Affinez par ville, dates, logiciel ou rétrocession.'],
-  ['Candidatures et messagerie', 'Postulez et échangez avec le cabinet sur les conditions de la mission.'],
-  ['Un dossier documentaire partagé', 'Retrouvez le contrat à relire, vos justificatifs et les pièces de la mission.'],
-  ['Votre agenda et vos missions', 'Visualisez vos remplacements et suivez leurs étapes clés.'],
-  ['Le suivi de la rétrocession', 'Consultez les montants déclarés et le suivi du règlement.'],
+type Feature = [typeof MagnifyingGlassIcon, string, string];
+
+const candidateFeatures: Feature[] = [
+  [MagnifyingGlassIcon, 'Des missions selon vos critères', 'Affinez par ville, dates, logiciel ou rétrocession.'],
+  [ChatCircleTextIcon, 'Candidatures et messagerie', 'Postulez et échangez avec le cabinet sur les conditions de la mission.'],
+  [FilesIcon, 'Un dossier documentaire partagé', 'Retrouvez le contrat à relire, vos justificatifs et les pièces de la mission.'],
+  [CalendarCheckIcon, 'Votre agenda et vos missions', 'Visualisez vos remplacements et suivez leurs étapes clés.'],
+  [WalletIcon, 'Le suivi de la rétrocession', 'Consultez les montants déclarés et le suivi du règlement.'],
 ];
 
-const establishmentFeatures = [
-  ['Vos annonces de remplacement', 'Présentez le cabinet, les dates et les conditions d’exercice.'],
-  ['Des candidatures à comparer', 'Consultez les profils et les critères de compatibilité expliqués.'],
-  ['Une messagerie par mission', 'Convenez des conditions et préparez l’arrivée du remplaçant.'],
-  ['Les documents au même endroit', 'Préparez contrat et courrier à l’Ordre, puis partagez les pièces utiles.'],
-  ['Du calendrier à la rétrocession', 'Suivez la mission, calculez la rétrocession et consignez le règlement.'],
+const establishmentFeatures: Feature[] = [
+  [ClipboardTextIcon, 'Vos annonces de remplacement', 'Présentez le cabinet, les dates et les conditions d’exercice.'],
+  [UsersThreeIcon, 'Des candidatures à comparer', 'Consultez les profils et les critères de compatibilité expliqués.'],
+  [ChatsTeardropIcon, 'Une messagerie par mission', 'Convenez des conditions et préparez l’arrivée du remplaçant.'],
+  [SignatureIcon, 'Les documents au même endroit', 'Préparez contrat et courrier à l’Ordre, puis partagez les pièces utiles.'],
+  [CurrencyEurIcon, 'Du calendrier à la rétrocession', 'Suivez la mission, calculez la rétrocession et consignez le règlement.'],
 ];
 
-function Features({ items }: { items: string[][] }) {
-  return <ul className="pricing-features">{items.map(([title, detail]) =>
-    <li key={title}><Check aria-hidden="true" /><div><strong>{title}</strong><span>{detail}</span></div></li>
+function Features({ items }: { items: Feature[] }) {
+  return <ul className="pricing-features">{items.map(([Icon, title, detail]) =>
+    <li key={title}><Icon weight="duotone" aria-hidden="true" /><div><strong>{title}</strong><span>{detail}</span></div></li>
   )}</ul>;
 }
 
 export default function PricingPage() {
   return <main id="main-content" className="pricing-main">
     <header className="pricing-intro">
-      <p className="pricing-eyebrow">Les tarifs Mely</p>
-      <h1>Le bon match.<br /><em>Le juste prix.</em></h1>
-      <p>Gratuit pour les remplaçants.<br />Deux formules pour les médecins remplacés.</p>
-      <div className="pricing-jumps" role="group" aria-label="Aller aux tarifs">
-        <a href="#remplacant">Remplaçant <ArrowDown size={15} aria-hidden /></a>
-        <a href="#remplace">Remplacé <ArrowDown size={15} aria-hidden /></a>
+      <div>
+        <p className="pricing-eyebrow">Les tarifs Mely</p>
+        <h1>Le bon match.<br /><em>Le juste prix.</em></h1>
+        <p>Gratuit pour les remplaçants.<br />Deux formules pour les médecins remplacés.</p>
+        <div className="pricing-jumps" role="group" aria-label="Aller aux tarifs">
+          <a href="#remplacant">Remplaçant <ArrowDown size={15} aria-hidden /></a>
+          <a href="#remplace">Remplacé <ArrowDown size={15} aria-hidden /></a>
+        </div>
       </div>
+      <MatchArt />
     </header>
 
     <section id="remplacant" className="pricing-category pricing-category--candidate" aria-labelledby="pricing-candidate-title">

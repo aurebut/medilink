@@ -1,5 +1,6 @@
 'use client';
 
+import { OverviewContours } from '@/components/OverviewContours';
 import { DashboardWeek } from '@/components/DashboardWeek';
 import { ArrowUpRight } from 'lucide-react';
 import { ProfileAvatar } from '@/components/ProfileAvatar';
@@ -226,6 +227,7 @@ export default function EstablishmentDashboardPage() {
   return (
     <>
       <header className="overview-header overview-header-establishment">
+        <OverviewContours />
         <div className="overview-header-copy">
           <span className="overview-eyebrow">Votre espace établissement <span aria-hidden="true">/</span> Vue d’ensemble</span>
           <h1>{primary.name}</h1>
